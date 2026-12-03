@@ -59,7 +59,6 @@ def best_threshold_fpr(y: np.ndarray, p: np.ndarray, max_fpr: float = 0.01) -> t
         pred = (p >= thr).astype(int)
         tp = int(((pred == 1) & (y == 1)).sum())
         fp = int(((pred == 1) & (y == 0)).sum())
-        fn = int(((pred == 0) & (y == 1)).sum())
         fpr = fp / max(1, int((y == 0).sum()))
         if fpr <= max_fpr:
             tpr = tp / max(1, int((y == 1).sum()))
