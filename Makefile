@@ -30,6 +30,10 @@ ifeq ($(ATTACKS_V2),1)
 	PYTHONPATH=src $(PY) -m dw1.eval.attacks_v2 --predictions "$(ATTACK_PREDICTIONS)" --out "$(ATTACK_EVAL_OUT)"
 else ifeq ($(QR),1)
 	$(PY) scripts/validate_qr.py
+else ifeq ($(IMAGES_V2),1)
+	$(PY) scripts/images_v2.py --predictions "$(IMAGE_PREDICTIONS)" --out "$(IMAGE_EVAL_OUT)"
+else ifeq ($(VISUAL_V2),1)
+	$(PY) scripts/validate_sprint5.py --out "$(VISUAL_EVAL_OUT)"
 else
 ifeq ($(REVIEW_PACKAGE),)
 ifeq ($(LLM),5)
@@ -46,7 +50,11 @@ else
 endif
 endif
 
+endif
 EVAL_OUT ?= data/runs/sprint3/campaigns/eval
+IMAGE_PREDICTIONS ?= data/runs/sprint5/images/predictions.parquet
+IMAGE_EVAL_OUT ?= data/runs/sprint5/images
+VISUAL_EVAL_OUT ?= data/runs/sprint5/validation
 CAMPAIGN_REPORT ?= docs/notes/sprint3-campaigns.md
 
 attacks:
