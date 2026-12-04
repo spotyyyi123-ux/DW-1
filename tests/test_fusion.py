@@ -1,3 +1,5 @@
+import pytest
+
 from dw1.models.fusion import fuse
 
 UNKNOWN = {"label": "unknown", "confidence": 0.0, "evidence": [], "model_version": "test"}
@@ -33,7 +35,10 @@ def test_llm_signal_used_as_provenance_component():
     assert fused["ai_provenance"]["components"]["model"] == "fast-detectgpt"
 
 
-def test_fast_detectgpt_not_double_calibrated(tmp_path, monkeypatch):
+@pytest.mark.parametrize("signal_name,model", [
+    ("fast_detectgpt", "fast-detectgpt"), ("ru_ensemble", "ru-ensemble")
+])
+def test_fast_detectgpt_not_double_calibrated(tmp_path, monkeypatch, signal_name, model):
     import json
 
     import dw1.models.fusion as fusion
@@ -52,7 +57,7 @@ def test_fast_detectgpt_not_double_calibrated(tmp_path, monkeypatch):
 
     llm_evidence = [
         {
-            "signal": "fast_detectgpt",
+            "signal": signal_name,
             "weight": 1.0,
             "value": {"criterion": 1.0, "p_ai": 0.82, "language": "en", "calibrated": True},
         }
@@ -73,7 +78,7 @@ def test_fast_detectgpt_not_double_calibrated(tmp_path, monkeypatch):
     assert "calibrated_confidence" not in fused["ai_provenance"]
     # в компоненту оси уходит сама калиброванная LLM-вероятность
     assert fused["ai_provenance"]["components"]["ai"] == 0.82
-    assert fused["ai_provenance"]["components"]["model"] == "fast-detectgpt"
+    assert fused["ai_provenance"]["components"]["model"] == model
 
 
 def signal(label: str, conf: float, evidence=None) -> dict:

@@ -1,0 +1,14 @@
+{
+  "status": "completed",
+  "model": "cointegrated/rubert-tiny2",
+  "revision": "e8ed3b0c8bbf4fb6984c3de043bf7d2f4e5969ae",
+  "license": "MIT",
+  "pooling": "CLS + L2, официальный пример модели",
+  "max_length": 512,
+  "n_rows": 600,
+  "dimension": 312,
+  "input_sha256": "f290f457e7be4d2d28050923c7609f82550b65bfc9f6afb811badc87941cdffc",
+  "output_sha256": "53ba79de3ad7473035df03360a11ca8701ac1d179103291078d0492c4a0b10fc",
+  "gpu": "Tesla T4",
+  "torch": "2.14.1+cu130"
+}

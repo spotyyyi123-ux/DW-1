@@ -157,3 +157,18 @@ def test_direction_ignores_test_labels(scores):
     ru.loc[ru.split == "test", "label"] = 1 - ru.loc[ru.split == "test", "label"]
     after, _, _ = calibrate(ru, languages=("ru",), direction_from_train=True)
     assert before == after
+
+
+def test_ru_ensemble_has_own_name_and_preserves_intent(tmp_path, scores, monkeypatch):
+    path, calibration = artifacts(tmp_path, scores)
+    cfg = json.loads(calibration.read_text())
+    cfg["signal_name"] = "ru_ensemble"
+    calibration.write_text(json.dumps(cfg))
+    text = fixture_text("ru", "test", 1, 0)
+    baseline = BodyTextExtractor().extract({"body_text": {"text": text}})
+    monkeypatch.setenv("DW1_LLM_SCORES", str(path))
+    monkeypatch.setenv("DW1_LLM_CALIBRATION", str(calibration))
+    actual = BodyTextExtractor().extract({"body_text": {"text": text}})
+    assert actual["intent"] == baseline["intent"]
+    assert actual["ai_provenance"]["evidence"][0]["signal"] == "ru_ensemble"
+    assert LLMScoreStore(path, calibration).lookup("Незнакомое письмо") is None
