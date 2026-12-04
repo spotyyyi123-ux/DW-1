@@ -1,0 +1,16 @@
+{
+  "task": "Sprint 6 task 3 human-gold BCubed",
+  "updated": "2026-12-04",
+  "status": "deferred_missing_independent_human_annotations",
+  "human_bcubed_f1": null,
+  "received_independent_annotations": 0,
+  "required_independent_reviewers": "2–3",
+  "review_population": {"documents": 600, "clusters": 50},
+  "review_package_id": "be029c061a53aaeff24615d5cc3b83055a6166375983bdc5762d3d8a1c0a2377",
+  "user_confirmed_no_annotations": "2026-12-04",
+  "carryover_approved": true,
+  "excluded_test_file": "annotations-ui-test-only.jsonl",
+  "proxy_scores_reused_as_human_gold": false,
+  "next_step": "Collect 2–3 independent exports from prepared review pages, adjudicate disagreements, then run human-gold evaluation. No F1 until these inputs exist.",
+  "private_review_raw_text_committed": false
+}

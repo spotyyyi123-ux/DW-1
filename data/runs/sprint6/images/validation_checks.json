@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "pytest": {
+    "passed": 163
+  },
+  "ruff": "passed",
+  "mypy": {
+    "passed_source_files": 47
+  },
+  "make_eval": "passed",
+  "runtime_check": "integration_check.json",
+  "python": "3.12.14",
+  "packages": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.1.0",
+    "Pillow": "13.0.0",
+    "opencv-python-headless": "5.0.0.93",
+    "pyarrow": "26.0.0"
+  }
+}

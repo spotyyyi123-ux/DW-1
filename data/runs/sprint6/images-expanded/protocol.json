@@ -1,0 +1,20 @@
+{
+  "augmentations": [
+    "clean",
+    "resize25",
+    "crop80",
+    "resize50"
+  ],
+  "candidates": [
+    "linear_0.1",
+    "linear_1",
+    "rbf_1",
+    "rbf_10"
+  ],
+  "seed": 42,
+  "selection": "mean validation AUC on clean/resize25/crop80; tie by candidate order",
+  "calibration": "Platt on all four validation conditions, one fixed calibrator",
+  "threshold": 0.5,
+  "baseline_sha256": "c5a1bf7fa19bdab5fb55559077200fa7832909f9a70b14ab8cd5b84545fe5a9f",
+  "dataset_sha256": "037e177251114391275195d0a797a16b9c68e16042399b231d3afc5abaff5166"
+}

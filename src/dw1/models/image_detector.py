@@ -86,7 +86,10 @@ class ImageDetector:
             raise ValueError("Image detector artifact/version mismatch")
         with np.load(artifact, allow_pickle=False) as saved:
             self.params = {key: saved[key].copy() for key in saved.files}
-        for key in ("mean", "scale", "coef"):
+        kind = self.config.get("classifier_kind", "linear")
+        if kind not in {"linear", "rbf"}:
+            raise ValueError("Unknown image classifier")
+        for key in ("mean", "scale") + (("coef",) if kind == "linear" else ()):
             if self.params[key].shape != (592,) or not np.isfinite(self.params[key]).all():
                 raise ValueError("Invalid image classifier dimensions/parameters")
         if (self.params["scale"] <= 0).any():
@@ -94,12 +97,33 @@ class ImageDetector:
         for key in ("intercept", "platt_coef", "platt_intercept"):
             if self.params[key].size != 1 or not np.isfinite(self.params[key]).all():
                 raise ValueError("Invalid image calibration parameters")
+        if kind == "rbf":
+            support = self.params["support_vectors"]
+            dual = self.params["dual_coef"]
+            gamma = self.params["gamma"]
+            if (
+                support.ndim != 2
+                or support.shape[1] != 592
+                or not 1 <= support.shape[0] <= 10000
+                or dual.shape != (len(support),)
+                or gamma.shape != (1,)
+                or gamma[0] <= 0
+                or not all(np.isfinite(a).all() for a in (support, dual, gamma))
+            ):
+                raise ValueError("Invalid RBF classifier parameters")
         self.encoder = ImageEncoder(encoder_path, self.config["encoder_sha256"])
 
     def predict(self, image: Image.Image) -> dict:
         values = self.encoder.features(image)
         p = self.params
-        margin = float(((values - p["mean"]) / p["scale"]) @ p["coef"] + p["intercept"].item())
+        scaled = (values - p["mean"]) / p["scale"]
+        if self.config.get("classifier_kind", "linear") == "rbf":
+            distances = np.sum((p["support_vectors"] - scaled) ** 2, axis=1)
+            margin = float(
+                np.exp(-p["gamma"].item() * distances) @ p["dual_coef"] + p["intercept"].item()
+            )
+        else:
+            margin = float(scaled @ p["coef"] + p["intercept"].item())
         probability = float(expit(margin * p["platt_coef"].item() + p["platt_intercept"].item()))
         return dict(
             status="scored",
@@ -107,6 +131,7 @@ class ImageDetector:
             label="ai_generated" if probability >= 0.5 else "human",
             confidence=probability if probability >= 0.5 else 1 - probability,
             model_version=VERSION + ":" + self.config["model_sha256"][:12],
+            training_version=self.config.get("training_version", "images-v2"),
             calibrated=True,
             evaluation_scope="CIFAKE_32px_single_generator_subset",
             watermark_status="not_evaluated",
