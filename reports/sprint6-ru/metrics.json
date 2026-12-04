@@ -1,6 +1,6 @@
 {
-  "primary": "ensemble_tfidf_qwen",
-  "model_version": "ru-v4-tfidf-qwen-equal-v1",
+  "primary": "ensemble_rubert_tfidf_qwen",
+  "model_version": "ru-v4-tfidf-qwen-equal-v1-rubert",
   "n_input": 600,
   "n_common": 467,
   "n_excluded": 133,
@@ -39,8 +39,18 @@
   "n_test": 158,
   "qwen_train_direction": -1,
   "ru_encoder": {
-    "status": "not_run",
-    "reason": "Требуется GPU-экспорт RuBERT из Colab"
+    "status": "completed",
+    "model": "cointegrated/rubert-tiny2",
+    "revision": "e8ed3b0c8bbf4fb6984c3de043bf7d2f4e5969ae",
+    "license": "MIT",
+    "pooling": "CLS + L2, официальный пример модели",
+    "max_length": 512,
+    "n_rows": 600,
+    "dimension": 312,
+    "input_sha256": "f290f457e7be4d2d28050923c7609f82550b65bfc9f6afb811badc87941cdffc",
+    "output_sha256": "53ba79de3ad7473035df03360a11ca8701ac1d179103291078d0492c4a0b10fc",
+    "gpu": "Tesla T4",
+    "torch": "2.14.1+cu130"
   },
   "python": "3.13.5",
   "integration": {
@@ -51,7 +61,7 @@
   "hashes": {
     "benchmark.jsonl": "f290f457e7be4d2d28050923c7609f82550b65bfc9f6afb811badc87941cdffc",
     "qwen_scores.parquet": "7cb7a1f2019700bc0d65ef7a2090a1e41a481440ae1f787a4cb374bcb44a4d83",
-    "predictions.parquet": "a400120b5956ba46d15d7514ac2666b91fc13acb0759ab267b9d400c7ac7896d"
+    "predictions.parquet": "f36802084dd39c4fc332a040ee9051246a73224697b51cddf83714230b2154ec"
   },
   "metrics": {
     "sprint5_qwen_isotonic": {
@@ -147,6 +157,54 @@
         "paired_auc_delta": [
           -0.013618964172564477,
           0.11945488562739781
+        ]
+      }
+    },
+    "rubert_ru": {
+      "roc_auc": 0.579284912618246,
+      "ece": 0.09935718786584423,
+      "f1": 0.4740740740740741,
+      "brier": 0.2559523284435272,
+      "ci95": {
+        "roc_auc": [
+          0.4856813299722556,
+          0.667649955032485
+        ],
+        "ece": [
+          0.05483577570206004,
+          0.1797205048277267
+        ],
+        "f1": [
+          0.3636005726556908,
+          0.5827952538631346
+        ],
+        "paired_auc_delta": [
+          -0.14083785219141326,
+          0.10990659185971692
+        ]
+      }
+    },
+    "ensemble_rubert_tfidf_qwen": {
+      "roc_auc": 0.6030142696809363,
+      "ece": 0.0754242196466281,
+      "f1": 0.48120300751879697,
+      "brier": 0.24858469907321162,
+      "ci95": {
+        "roc_auc": [
+          0.5130888215022251,
+          0.6909777473384068
+        ],
+        "ece": [
+          0.04163910675195324,
+          0.15411936435176535
+        ],
+        "f1": [
+          0.374974593495935,
+          0.5811373873873873
+        ],
+        "paired_auc_delta": [
+          -0.10000275432728048,
+          0.11658913521816734
         ]
       }
     }
