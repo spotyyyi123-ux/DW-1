@@ -405,6 +405,7 @@ def main(argv=None) -> None:
         cmd.add_argument("--out", type=Path, default=Path("data/runs/sprint4/attacks") / ("package" if name == "prepare" else "status"))
         if name == "prepare":
             cmd.add_argument("--provenance", type=Path, required=True)
+            cmd.add_argument("--expected-messages", type=int, default=600)
         else:
             cmd.add_argument("--models", type=Path, default=Path("data/runs/sprint4/attacks/models.json"))
     cmd = sub.add_parser("score")
@@ -412,7 +413,8 @@ def main(argv=None) -> None:
         cmd.add_argument("--" + name, type=Path, required=True)
     args = parser.parse_args(argv)
     if args.command == "prepare":
-        result = prepare(args.benchmark, args.provenance, args.out)
+        result = prepare(args.benchmark, args.provenance, args.out,
+                         expected_messages=args.expected_messages)
     elif args.command == "score":
         result = score(args.package, args.external, args.models, args.semantic_review, args.out)
     else:
