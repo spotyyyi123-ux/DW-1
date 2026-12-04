@@ -1,0 +1,31 @@
+{
+  "feature_version": "resnet18-pool-fft16-phash64-v1",
+  "training_version": "images-v3-augmented-v1",
+  "classifier_kind": "rbf",
+  "model_sha256": "6c9100c7fc1054a56b888df578fe394f79f5a1981ab60d510563cb0976c9a0e9",
+  "encoder_sha256": "3b4d048057854022232aa20bf68262e31718ab7119a17f920b8a2dc1433f824b",
+  "selected": "rbf_10",
+  "protocol": {
+    "augmentations": [
+      "clean",
+      "resize25",
+      "crop80",
+      "resize50"
+    ],
+    "candidates": [
+      "linear_0.1",
+      "linear_1",
+      "rbf_1",
+      "rbf_10"
+    ],
+    "seed": 42,
+    "selection": "mean validation AUC on clean/resize25/crop80; tie by candidate order",
+    "calibration": "Platt on all four validation conditions, one fixed calibrator",
+    "threshold": 0.5,
+    "baseline_sha256": "c5a1bf7fa19bdab5fb55559077200fa7832909f9a70b14ab8cd5b84545fe5a9f",
+    "dataset_sha256": "0cceede544191aac3df0f32a7bfcff0ec31eb8ee731871af9f9fdf3e6475905c"
+  },
+  "baseline_sha256": "c5a1bf7fa19bdab5fb55559077200fa7832909f9a70b14ab8cd5b84545fe5a9f",
+  "training_script_sha256": "f2c5db8881683ce32ad80937277e50cde5b1884a230cbea7e01479eff9489370",
+  "predictions_sha256": "4cac44e6a104afa4ce66308b4621c8dd5f3cf208e546c252066aecb69dc16f5b"
+}

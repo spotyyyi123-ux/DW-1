@@ -1,0 +1,45 @@
+{
+  "trials": [
+    {
+      "candidate": "linear_0.1",
+      "validation_auc": {
+        "clean": 0.9188999999999999,
+        "resize25": 0.7949999999999998,
+        "crop80": 0.8854,
+        "resize50": 0.8936
+      },
+      "selection_score": 0.8664333333333332
+    },
+    {
+      "candidate": "linear_1",
+      "validation_auc": {
+        "clean": 0.9000999999999999,
+        "resize25": 0.7892,
+        "crop80": 0.8579,
+        "resize50": 0.8825
+      },
+      "selection_score": 0.8490666666666665
+    },
+    {
+      "candidate": "rbf_1",
+      "validation_auc": {
+        "clean": 0.9436,
+        "resize25": 0.8112999999999999,
+        "crop80": 0.9233,
+        "resize50": 0.9117
+      },
+      "selection_score": 0.8927333333333333
+    },
+    {
+      "candidate": "rbf_10",
+      "validation_auc": {
+        "clean": 0.9360999999999999,
+        "resize25": 0.8331999999999999,
+        "crop80": 0.9175,
+        "resize50": 0.9128999999999999
+      },
+      "selection_score": 0.8956
+    }
+  ],
+  "chosen": 3
+}

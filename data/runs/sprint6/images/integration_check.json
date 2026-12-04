@@ -1,0 +1,53 @@
+{
+  "status": "passed",
+  "checks": 6,
+  "tolerance": 1e-06,
+  "model_sha256": "52ec49cadd62acddd785372ada5fd36cc5831083bb10d1bc7ea88f9f71134e21",
+  "predictions_sha256": "edd47fa62da11625e5a82ca2a5b775fc9501f016600d14fb72370ca21ff1cba2",
+  "max_absolute_error": 1.7496004645067842e-12,
+  "intent": "unknown",
+  "records": [
+    {
+      "image_id": "test/REAL/0000 (5).jpg",
+      "attack": "clean",
+      "expected": 0.028502213487334664,
+      "runtime": 0.02850221348728706,
+      "absolute_error": 4.760428162775554e-14
+    },
+    {
+      "image_id": "test/REAL/0000 (5).jpg",
+      "attack": "resize25",
+      "expected": 0.18973559339172877,
+      "runtime": 0.18973559339106255,
+      "absolute_error": 6.662170815019408e-13
+    },
+    {
+      "image_id": "test/REAL/0000 (5).jpg",
+      "attack": "crop80",
+      "expected": 0.3758140856952207,
+      "runtime": 0.37581408569404545,
+      "absolute_error": 1.1752265827169595e-12
+    },
+    {
+      "image_id": "test/FAKE/0 (10).jpg",
+      "attack": "clean",
+      "expected": 0.8561795454583492,
+      "runtime": 0.8561795454584382,
+      "absolute_error": 8.903988657493755e-14
+    },
+    {
+      "image_id": "test/FAKE/0 (10).jpg",
+      "attack": "resize25",
+      "expected": 0.8497609148204153,
+      "runtime": 0.8497609148186657,
+      "absolute_error": 1.7496004645067842e-12
+    },
+    {
+      "image_id": "test/FAKE/0 (10).jpg",
+      "attack": "crop80",
+      "expected": 0.5594425174108126,
+      "runtime": 0.5594425174105313,
+      "absolute_error": 2.8133051444001467e-13
+    }
+  ]
+}

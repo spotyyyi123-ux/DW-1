@@ -1,0 +1,7 @@
+{
+  "policy": "Choose pilot or expanded recipe by mean clean/resize25/crop80 validation AUC only; never choose by test AUC",
+  "tie": "pilot",
+  "pilot_test_already_observed": true,
+  "reason_for_expansion": "Pilot validation resize25 AUC 0.8332 below target; add 600 public train originals, fixed validation/test",
+  "additional_search_after_expansion": false
+}

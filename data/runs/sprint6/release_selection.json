@@ -1,0 +1,17 @@
+{
+  "policy_file": "release_policy.json",
+  "test_scores_used": false,
+  "selected": "images-expanded",
+  "choices": [
+    {
+      "run": "images-pilot",
+      "candidate": "rbf_10",
+      "validation_selection_score": 0.8956
+    },
+    {
+      "run": "images-expanded",
+      "candidate": "rbf_10",
+      "validation_selection_score": 0.9135333333333334
+    }
+  ]
+}
