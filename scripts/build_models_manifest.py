@@ -67,7 +67,6 @@ def intent_training() -> list[str]:
 
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
-    import joblib
 
     prov_texts = provenance_training()
     intent_texts = intent_training()
