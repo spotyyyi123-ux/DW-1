@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "src"))
 
-from scripts.attacks_v2 import read_json, read_rows, verify_models  # noqa: E402
+from scripts.attacks_v2 import read_rows, verify_models  # noqa: E402
 
 
 def tpr_fpr(y: np.ndarray, p: np.ndarray, thr: float) -> tuple[float, float]:
