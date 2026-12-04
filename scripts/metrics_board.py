@@ -119,6 +119,18 @@ def board() -> list[dict]:
         rows.append({"task": "RU", "method": "Qwen2.5-0.5B, train_direction (Sprint 5)",
                      "auc": after5.get("roc_auc"), "f1": after5.get("f1"),
                      "ece": after5.get("ece"), "n": cell5.get("n_test")})
+    # RU v4 (Sprint 6): методы из reports/sprint6-ru/metrics.json
+    ru6 = read_json(ROOT / "reports/sprint6-ru/metrics.json", {})
+    for label, key in (
+        ("RU TF-IDF (Sprint 6)", "tfidf_ru"),
+        ("RU ensemble TF-IDF+Qwen (Sprint 6)", "ensemble_tfidf_qwen"),
+        ("RU ensemble RuBERT+TF-IDF+Qwen (Sprint 6)", "ensemble_rubert_tfidf_qwen"),
+    ):
+        cell = (ru6.get("metrics") or {}).get(key) or {}
+        if cell:
+            rows.append({"task": "RU", "method": label, "auc": cell.get("roc_auc"),
+                         "f1": cell.get("f1"), "ece": cell.get("ece"),
+                         "n": ru6.get("n_test")})
     llm3 = read_json(ROOT / "reports/sprint3-llm/metrics.json", {})
     for det in ("gptneo", "qwen"):
         cell = ((llm3.get(det) or {}).get("ru") or {}).get("after") or {}
@@ -127,13 +139,24 @@ def board() -> list[dict]:
                          "auc": cell.get("roc_auc"), "f1": cell.get("f1"),
                          "ece": cell.get("ece")})
 
-    # Images (CIFAKE): clean + resize25 + crop80
-    im = read_json(ROOT / "data/runs/sprint5/images/metrics.json", {})
-    for m in im.get("metrics", []):
-        if m.get("attack") in ("clean", "resize25", "crop80"):
-            rows.append({"task": "images", "method": f"CIFAKE {m['attack']}",
-                         "auc": m.get("auc"), "f1": m.get("f1"), "ece": m.get("ece"),
-                         "n": m.get("n")})
+    # Images: v3 (Sprint 6) с дельтой от v2, если есть
+    im3 = read_json(ROOT / "data/runs/sprint6/images/metrics.json", {})
+    if im3.get("metrics"):
+        for m in im3["metrics"]:
+            if m.get("attack") in ("clean", "resize25", "crop80"):
+                v3 = m.get("v3") or {}
+                v2 = m.get("v2") or {}
+                rows.append({"task": "images",
+                             "method": f"CIFAKE v3 {m['attack']} (v2 {v2.get('auc')} → {v3.get('auc')})",
+                             "auc": v3.get("auc"), "f1": v3.get("f1"),
+                             "ece": v3.get("ece"), "n": v3.get("n")})
+    else:
+        im = read_json(ROOT / "data/runs/sprint5/images/metrics.json", {})
+        for m in im.get("metrics", []):
+            if m.get("attack") in ("clean", "resize25", "crop80"):
+                rows.append({"task": "images", "method": f"CIFAKE {m['attack']}",
+                             "auc": m.get("auc"), "f1": m.get("f1"), "ece": m.get("ece"),
+                             "n": m.get("n")})
 
     # QR: raw vs v2
     qr = read_json(ROOT / "reports/sprint5-qr/metrics.json", {})
