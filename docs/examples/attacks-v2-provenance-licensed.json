@@ -1,0 +1,21 @@
+{
+  "purpose": "sprint4-attacks-v2",
+  "external_allowed": true,
+  "internal_customer_data": false,
+  "approved_by": "Сергей (тимлид, владелец данных)",
+  "approved_at": "2026-12-04",
+  "sources": {
+    "llmgen": {
+      "external_allowed": true,
+      "license": "Apache-2.0",
+      "evidence": "https://huggingface.co/datasets/Dizzzy0x00/LLMGen-Phishing-Email-Dataset; data/datasheet.csv",
+      "public_dataset": true
+    },
+    "nazario": {
+      "external_allowed": true,
+      "license": "CC-BY-4.0",
+      "evidence": "https://monkey.org/~jose/phishing/; data/datasheet.csv",
+      "public_dataset": true
+    }
+  }
+}

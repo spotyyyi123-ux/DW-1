@@ -81,5 +81,26 @@
   участнику напрямую; в публичный GitHub сырые письма не выкладываются.
 - Сборка: `python scripts/build_campaign_review_inputs.py` +
   `python -m dw1.campaigns.review --campaigns ... --documents ... --provenance ...`.
+## Лицензионный subset для внешнего прогона атак v2 (2026-12-04)
+
+Для `sprint4-attacks-v2` собран набор только из источников с подтверждёнными лицензиями
+(seven-phishing и Enron **не входят** — «на проверке» / приватность, только локально):
+
+| Источник | Что | Писем | Лицензия |
+|---|---|---:|---|
+| LLMGen-Phishing (label=1) | AI-фишинг | 200 | Apache-2.0 |
+| LLMGen-Phishing (label=0) | AI-легитимные | 100 | Apache-2.0 |
+| Nazario (2023–25) | человеческий фишинг | 90 | CC-BY-4.0 |
+
+- Сборка: `data/sprint2/bench_attacks_licensed/` (390 писем + `labels.csv`).
+- Provenance под протокол атак v2: `docs/examples/attacks-v2-provenance-licensed.json`
+  (`external_allowed: true`, `approved_by`, по-источниковые лицензии).
+- Пакет: `python scripts/attacks_v2.py prepare --benchmark data/sprint2/bench_attacks_licensed
+  --provenance docs/examples/attacks-v2-provenance-licensed.json
+  --out data/runs/sprint6/attacks/package --expected-messages 390`
+  → 390 писем, 1 200 запросов на LLM-перефраз (только AI-письма), `package.zip`.
+- Дубли тел удалены по точному хэшу; `verify_package` и `verify_models` проходят
+  (утечки обучающих текстов нет).
+
 - Email-бенчмарк для детектора: `python scripts/prepare_email_llm_benchmark.py`
   → `data/sprint2/llm_benchmark_emails.jsonl` (текст = body, сид-сплиты 70/15/15).
