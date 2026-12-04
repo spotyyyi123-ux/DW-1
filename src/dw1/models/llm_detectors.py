@@ -80,6 +80,9 @@ class LLMScoreStore:
             raise ValueError("Не совпадает версия LLM-детектора")
         if self.config.get("schema_version") != 1:
             raise ValueError("Неизвестная версия формата калибровки")
+        self.signal_name = self.config.get("signal_name", "fast_detectgpt")
+        if self.signal_name not in {"fast_detectgpt", "ru_ensemble"}:
+            raise ValueError("Неизвестный тип детектора")
         for cfg in self.config["languages"].values():
             if cfg.get("score_direction", 1) not in {-1, 1}:
                 raise ValueError("Некорректное направление калибровки")
@@ -118,7 +121,7 @@ class LLMScoreStore:
             "model_version": self.model_version + ":" + self.config["calibration_version"],
             "evidence": [
                 {
-                    "signal": "fast_detectgpt",
+                    "signal": self.signal_name,
                     "weight": 1.0,
                     "value": dict(
                         criterion=float(row.criterion),

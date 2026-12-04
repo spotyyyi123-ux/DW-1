@@ -46,7 +46,7 @@ def main():
     args.out.parent.mkdir(parents=True, exist_ok=True)
     temporary = args.out.with_suffix(".tmp.npz")
     np.savez_compressed(temporary, embeddings=matrix,
-                        text_sha256=np.array([row["text_sha256"] for row in rows]))
+                        text_sha256=np.array([row["text_sha256"] for row in rows], dtype="U64"))
     temporary.replace(args.out)
     manifest = {
         "status": "completed", "model": MODEL, "revision": REVISION, "license": "MIT",

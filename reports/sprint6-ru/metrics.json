@@ -1,0 +1,157 @@
+{
+  "primary": "ensemble_tfidf_qwen",
+  "model_version": "ru-v4-tfidf-qwen-equal-v1",
+  "n_input": 600,
+  "n_common": 467,
+  "n_excluded": 133,
+  "split_counts": [
+    {
+      "split": "test",
+      "label": 0,
+      "n": 77
+    },
+    {
+      "split": "test",
+      "label": 1,
+      "n": 81
+    },
+    {
+      "split": "train",
+      "label": 0,
+      "n": 72
+    },
+    {
+      "split": "train",
+      "label": 1,
+      "n": 79
+    },
+    {
+      "split": "validation",
+      "label": 0,
+      "n": 77
+    },
+    {
+      "split": "validation",
+      "label": 1,
+      "n": 81
+    }
+  ],
+  "n_test": 158,
+  "qwen_train_direction": -1,
+  "ru_encoder": {
+    "status": "not_run",
+    "reason": "Требуется GPU-экспорт RuBERT из Colab"
+  },
+  "python": "3.13.5",
+  "integration": {
+    "checked_texts": 158,
+    "mode": "exact_hash_cache",
+    "signal": "ru_ensemble"
+  },
+  "hashes": {
+    "benchmark.jsonl": "f290f457e7be4d2d28050923c7609f82550b65bfc9f6afb811badc87941cdffc",
+    "qwen_scores.parquet": "7cb7a1f2019700bc0d65ef7a2090a1e41a481440ae1f787a4cb374bcb44a4d83",
+    "predictions.parquet": "a400120b5956ba46d15d7514ac2666b91fc13acb0759ab267b9d400c7ac7896d"
+  },
+  "metrics": {
+    "sprint5_qwen_isotonic": {
+      "roc_auc": 0.5968414301747635,
+      "ece": 0.05807073792188731,
+      "f1": 0.5147058823529411,
+      "brier": 0.2432266283886902,
+      "ci95": {
+        "roc_auc": [
+          0.5068624281609195,
+          0.6821535427423981
+        ],
+        "ece": [
+          0.021489983281194336,
+          0.13531499566713984
+        ],
+        "f1": [
+          0.3966906526075805,
+          0.6153846153846154
+        ],
+        "paired_auc_delta": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "tfidf_ru": {
+      "roc_auc": 0.6611351611351611,
+      "ece": 0.04686100875373825,
+      "f1": 0.515625,
+      "brier": 0.2246661096946433,
+      "ci95": {
+        "roc_auc": [
+          0.5900540219189413,
+          0.7364107878642762
+        ],
+        "ece": [
+          0.029167630037625868,
+          0.13028602241142817
+        ],
+        "f1": [
+          0.4,
+          0.6174545992893802
+        ],
+        "paired_auc_delta": [
+          -0.0357489959839357,
+          0.17651602144184397
+        ]
+      }
+    },
+    "qwen_platt": {
+      "roc_auc": 0.5968414301747635,
+      "ece": 0.058070668726507846,
+      "f1": 0.5147058823529411,
+      "brier": 0.2432265201954264,
+      "ci95": {
+        "roc_auc": [
+          0.5068624281609195,
+          0.6821535427423981
+        ],
+        "ece": [
+          0.021490094282969642,
+          0.13531489670838148
+        ],
+        "f1": [
+          0.3966906526075805,
+          0.6153846153846154
+        ],
+        "paired_auc_delta": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "ensemble_tfidf_qwen": {
+      "roc_auc": 0.6483886483886483,
+      "ece": 0.04303743062091661,
+      "f1": 0.5986394557823129,
+      "brier": 0.22701657214337875,
+      "ci95": {
+        "roc_auc": [
+          0.5618322000971345,
+          0.7230764762932987
+        ],
+        "ece": [
+          0.018771549198564177,
+          0.1240499906787339
+        ],
+        "f1": [
+          0.4925373134328358,
+          0.6887417218543046
+        ],
+        "paired_auc_delta": [
+          -0.013618964172564477,
+          0.11945488562739781
+        ]
+      }
+    }
+  },
+  "target_met": false,
+  "ru_email_transfer": "not_evaluated_no_licensed_ru_emails",
+  "protocol": "train: fit; validation: isotonic; test: metrics only; threshold=0.5; equal weights"
+}
