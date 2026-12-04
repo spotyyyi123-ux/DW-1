@@ -161,8 +161,23 @@ def board() -> list[dict]:
         with open(att, encoding="utf-8") as f:
             for r in csv.DictReader(f):
                 worst = max(worst, float(r["degradation_intent_pct"]))
-        rows.append({"task": "attacks", "method": "intent max degradation (7 атак)",
+        rows.append({"task": "attacks", "method": "intent max degradation (7 атак, 600)",
                      "degradation_pct": round(worst, 2)})
+
+    # Атаки v2: локальная часть на лицензионном subset (390 писем)
+    partial = read_json(ROOT / "data/runs/sprint6/attacks/partial_eval.json", {})
+    prow = partial.get("rows") or []
+    if prow:
+        clean = next((r for r in prow if r["attack"] == "clean"), None)
+        base_intent = clean["intent_tpr"] if clean else None
+        worst = min(prow, key=lambda r: r["intent_tpr"])
+        drop = round(100 * (base_intent - worst["intent_tpr"]), 2) if base_intent else None
+        rows.append({
+            "task": "attacks",
+            "method": f"v2 локально (390): худшая intent-атака {worst['attack']}",
+            "intent_tpr": worst["intent_tpr"], "intent_drop_pp": drop,
+            "prov_tpr": worst["prov_tpr"],
+        })
 
     rows.extend(stack_emails())
     return rows
@@ -188,6 +203,9 @@ def main() -> int:
             detail = f"{r.get('correct')}/{r.get('total')} ({r.get('accuracy')})"
         elif r.get("task") == "campaigns":
             detail = f"BCubed F1 {r.get('bcubed_f1')} · P {r.get('precision')} · R {r.get('recall')}"
+        elif "intent_drop_pp" in r:
+            detail = (f"intent TPR {r.get('intent_tpr')} · падение {r.get('intent_drop_pp')} п.п. · "
+                      f"prov TPR {r.get('prov_tpr')}")
         else:
             detail = f"деградация {r.get('degradation_pct')}%"
         lines.append(f"| {r.get('task')} | {r.get('method')} | {detail} |")
