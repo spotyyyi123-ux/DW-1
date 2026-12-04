@@ -14,7 +14,8 @@
 | QR | QR v2 | 33/36 (0.9167) |
 | campaigns | BCubed baseline | BCubed F1 0.9 · P 0.9294 · R 0.8724 |
 | campaigns | BCubed LSH+HDBSCAN | BCubed F1 0.6891 · P 0.5408 · R 0.9494 |
-| attacks | intent max degradation (7 атак) | деградация 0.8% |
+| attacks | intent max degradation (7 атак, 600) | деградация 0.8% |
+| attacks | v2 локально (390): худшая intent-атака homoglyphs_zerowidth | intent TPR 0.3276 · падение 13.36 п.п. · prov TPR 0.9667 |
 | emails | stack (LR на train) | AUC 1.0 · F1 1.0 · ECE 0.0511 · n=23 |
 | emails | stack @ FPR<=1% (thr=0.48) | AUC 1.0 · F1 1.0 · ECE 0.0511 · n=23 |
 
