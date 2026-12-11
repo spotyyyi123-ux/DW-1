@@ -1,0 +1,17 @@
+{
+  "pytest": 174,
+  "ruff": "pass",
+  "mypy_src": "pass",
+  "runtime_fusion": "integration_check.json",
+  "replayed_population_rows": 96999,
+  "make_eval": "pass",
+  "python": "3.12.14",
+  "packages": {
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "pandas": "3.1.0",
+    "joblib": "1.6.0",
+    "pyarrow": "26.0.0"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "rule": "maximum AUC on identical audited validation, ties by order (char, char_word, equal_stack_average)",
+  "selected": "equal_stack_average",
+  "validation_n": 1998,
+  "trial_results": [
+    {
+      "name": "char",
+      "auc": 0.8944719438877755,
+      "earlier_selection": {
+        "trials": [
+          {
+            "leaves": 15,
+            "rate": 0.1,
+            "rounds": 300,
+            "validation_auc": 0.894683
+          },
+          {
+            "leaves": 31,
+            "rate": 0.08,
+            "rounds": 400,
+            "validation_auc": 0.8944850000000001
+          },
+          {
+            "leaves": 63,
+            "rate": 0.07,
+            "rounds": 430,
+            "validation_auc": 0.891018
+          }
+        ],
+        "chosen": {
+          "leaves": 15,
+          "rate": 0.1,
+          "rounds": 300,
+          "validation_auc": 0.894683
+        },
+        "baseline_auc": 0.823782
+      }
+    },
+    {
+      "name": "char_word",
+      "auc": 0.8945350701402807,
+      "earlier_selection": {
+        "trials": [
+          {
+            "leaves": 15,
+            "rate": 0.1,
+            "rounds": 300,
+            "validation_auc": 0.894243486973948
+          },
+          {
+            "leaves": 31,
+            "rate": 0.08,
+            "rounds": 400,
+            "validation_auc": 0.8945350701402807
+          },
+          {
+            "leaves": 63,
+            "rate": 0.07,
+            "rounds": 430,
+            "validation_auc": 0.8917665330661323
+          }
+        ],
+        "chosen": {
+          "leaves": 31,
+          "rate": 0.08,
+          "rounds": 400,
+          "validation_auc": 0.8945350701402807
+        },
+        "baseline_auc": 0.8234559118236473
+      }
+    },
+    {
+      "name": "equal_stack_average",
+      "auc": 0.8968857715430862,
+      "earlier_selection": {
+        "recipe": "average of uncalibrated margins"
+      }
+    }
+  ],
+  "audit_sha256": "ea83a3ac63044ad6f836ac835b0d06fb22670af12eebcdf62f2138aca87adab3",
+  "prior_development_metrics_seen": true,
+  "final_confirmation_scores_used": false
+}

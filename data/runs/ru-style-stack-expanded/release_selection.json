@@ -1,0 +1,36 @@
+{
+  "selected": "new_char_1",
+  "validation_n": 1996,
+  "trial_results": [
+    {
+      "name": "pair_0",
+      "auc": 0.8966787148594378
+    },
+    {
+      "name": "pair_1",
+      "auc": 0.8983453815261044
+    },
+    {
+      "name": "new_char_1",
+      "auc": 0.898516064257028
+    },
+    {
+      "name": "new_word_1",
+      "auc": 0.8977028112449799
+    },
+    {
+      "name": "pair_2",
+      "auc": 0.8975522088353414
+    },
+    {
+      "name": "new_char_2",
+      "auc": 0.8979979919678713
+    },
+    {
+      "name": "new_word_2",
+      "auc": 0.897710843373494
+    }
+  ],
+  "audit_sha256": "dc0d72776c45dc7c875317a4155a7175a1da006963e72ccba0d57ec83a3f59b2",
+  "new_test_scores_used": false
+}

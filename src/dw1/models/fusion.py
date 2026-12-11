@@ -255,7 +255,7 @@ def fuse(signals: dict) -> dict:
     # Если экстрактор body_text дал вероятность от обученной модели — она
     # точнее эвристического голосования, используем её как компоненту оси.
     # Калиброванный RU-ансамбль не выдаём за Fast-DetectGPT.
-    calibrated_models = {"fast-detectgpt", "ru-ensemble", "ru-word-char"}
+    calibrated_models = {"fast-detectgpt", "ru-ensemble", "ru-word-char", "ru-style-stack"}
     llm_signal = flags.get("ru_detector", flags.get("ru_ensemble", flags.get("fast_detectgpt")))
     if isinstance(llm_signal, dict):
         llm_p = llm_signal.get("p_ai")
@@ -268,6 +268,8 @@ def fuse(signals: dict) -> dict:
                 if "ru_ensemble" in flags
                 else "fast-detectgpt"
             )
+            if "ru_detector" in flags and llm_signal.get("model_version") == "ru-style-stack-v2":
+                prov_axis["components"]["model"] = "ru-style-stack"
             prov_axis["components"]["llm_language"] = llm_signal.get("language")
 
     model_p_ai = flags.get("model_p_ai")

@@ -1,0 +1,40 @@
+PYTHONPATH=src ../DW-1/.venv/Scripts/python.exe -m scripts.evaluate_ru_style --run "data/runs/ru-style-stack-release"
+{
+  "dataset": "CoAT public labeled validation remainder",
+  "n": 4992,
+  "target_auc": 0.9,
+  "target_met": false,
+  "baseline": {
+    "roc_auc": 0.8295875601926164,
+    "ece": 0.026406671080342045,
+    "f1": 0.7420594780497674,
+    "brier": 0.16801047325134277
+  },
+  "candidate": {
+    "roc_auc": 0.8982526484751204,
+    "ece": 0.017508559590478614,
+    "f1": 0.7990226023213195,
+    "brier": 0.12886624470254804
+  },
+  "ci95": {
+    "roc_auc": [
+      0.8903957850661333,
+      0.9056584059464224
+    ],
+    "ece": [
+      0.0131394358724529,
+      0.029276851132127513
+    ],
+    "f1": [
+      0.7872031733256334,
+      0.8109021527364065
+    ],
+    "paired_auc_delta": [
+      0.060758596248256656,
+      0.07653938170613585
+    ]
+  },
+  "predictions_sha256": "b4a21df4b5cffdc45703be271582334e34d0a15e6c8eb87c4d8a0d19ad85fce6",
+  "model_sha256": "9a0004a290c13ad97dcb1639736d8548d73af2d2d66a620a056b0812ee9fb5f9",
+  "scope": "New held-out texts in CoAT; no evaluation on real RU email"
+}

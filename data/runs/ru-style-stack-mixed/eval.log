@@ -1,0 +1,50 @@
+PYTHONPATH=src ../DW-1/.venv/Scripts/python.exe -m scripts.evaluate_ru_style --run "data/runs/ru-style-stack-mixed"
+{
+  "dataset": "CoAT public labeled validation remainder",
+  "n": 5987,
+  "target_auc": 0.9,
+  "target_met": false,
+  "baseline": {
+    "roc_auc": 0.8171793351249445,
+    "ece": 0.02374177213973833,
+    "f1": 0.7287615148413511,
+    "brier": 0.1733783334493637
+  },
+  "candidate": {
+    "roc_auc": 0.8956738416667207,
+    "ece": 0.014791369369032081,
+    "f1": 0.7950396141922149,
+    "brier": 0.13087255448852042
+  },
+  "ci95": {
+    "roc_auc": [
+      0.8883484498076704,
+      0.9034018209003228
+    ],
+    "ece": [
+      0.011587039866310808,
+      0.02705365564494747
+    ],
+    "f1": [
+      0.7832105251292747,
+      0.8067916049561102
+    ],
+    "paired_auc_delta": [
+      0.07013195448642554,
+      0.08599844897199037
+    ]
+  },
+  "predictions_sha256": "7c98e4aa669d55c069d891286aa067d6f74d4c90e89afc8fbaa7d47b92dfd1d7",
+  "model_sha256": "afbffda86bb1d4ac415edb7970be898563adab58e6bfd1bb6e52ac598a17b266",
+  "scope": "New held-out texts in CoAT; no evaluation on real RU email",
+  "earlier_stack": {
+    "roc_auc": 0.8964709605667747,
+    "ece": 0.01659375953420283,
+    "f1": 0.7960965588084232,
+    "brier": 0.1303072506540712
+  },
+  "paired_auc_delta_vs_earlier_stack_ci95": [
+    -0.0017153756420796667,
+    0.0001461554152393712
+  ]
+}
