@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -30,7 +31,7 @@ def prepare(raw: Path, legacy: Path, out: Path):
     frame, removed = remove_near_leaks(frame.reset_index(drop=True))
     frame["group_id"] = frame.text.map(fingerprint)
     frame["text_sha256"] = frame.text.map(
-        lambda t: __import__("hashlib").sha256(t.replace("\r\n", "\n").strip().encode()).hexdigest())
+        lambda t: hashlib.sha256(t.replace("\r\n", "\n").strip().encode()).hexdigest())
     frame["source"], frame["language"] = "coat", "ru"
     out.mkdir(parents=True, exist_ok=True)
     target = out / "coat_fresh.parquet"

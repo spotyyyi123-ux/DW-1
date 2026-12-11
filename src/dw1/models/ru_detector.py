@@ -64,6 +64,15 @@ class RussianDetector:
         if self.inputs != {"input_ids", "attention_mask"}:
             raise ValueError("Неизвестные входы ONNX")
         self.manifest = manifest
+        self.calibration = None
+        calibration = directory / "calibration.json"
+        if calibration.is_file():
+            config = json.loads(calibration.read_text(encoding="utf-8"))
+            if (config.get("model_sha256") != manifest["sha256"]["model.onnx"]
+                    or not np.isfinite([config["coefficient"], config["intercept"]]).all()
+                    or config["coefficient"] <= 0):
+                raise ValueError("Некорректная калибровка RU-модели")
+            self.calibration = config
 
     def normalize(self, text: str) -> str:
         result = text[:self.config["max_chars"]]
@@ -89,12 +98,19 @@ class RussianDetector:
         if not is_russian(text):
             return None
         probability = float(self.predict([text])[0])
+        if self.calibration:
+            clipped = np.clip(probability, 1e-7, 1 - 1e-7)
+            z = self.calibration["coefficient"] * np.log(clipped / (1 - clipped))
+            z += self.calibration["intercept"]
+            probability = float(1 / (1 + np.exp(-np.clip(z, -700, 700))))
         label = "ai_generated" if probability >= 0.5 else "human"
         return dict(label=label, confidence=max(probability, 1 - probability),
                     model_version=VERSION, evidence=[dict(
                         signal="ru_detector", weight=1.0, value=dict(
-                            p_ai=probability, language="ru", calibrated=False,
+                            p_ai=probability, language="ru", calibrated=bool(self.calibration),
                             inference="onnx_cpu", max_tokens=512,
+                            calibration_source=(self.calibration["source"]
+                                                if self.calibration else None),
                             scope="general_ru_text_not_validated_on_emails",
                             model_version=VERSION))])
 
@@ -105,13 +121,19 @@ def _load(directory: str, mtime: int) -> RussianDetector:
 
 
 def ru_signal(text: str) -> dict | None:
-    directory = os.environ.get("DW1_RU_MODEL_DIR")
+    directory = os.environ.get("DW1_RU_MODEL_DIR", str(
+        Path(__file__).resolve().parents[3] / "data/models/ru-v5"))
     if not directory or not is_russian(text):
         return None
     try:
         manifest = Path(directory) / "manifest.json"
-        return _load(directory, manifest.stat().st_mtime_ns).signal(text)
-    except (OSError, ValueError, KeyError, ImportError) as exc:
+        if not manifest.is_file():
+            return None
+        calibration = Path(directory) / "calibration.json"
+        mtime = max(manifest.stat().st_mtime_ns,
+                    calibration.stat().st_mtime_ns if calibration.is_file() else 0)
+        return _load(directory, mtime).signal(text)
+    except Exception as exc:  # Ошибка необязательного движка не отключает ось intent.
         log.warning("RU-детектор не подключён: %s", exc)
         return None
 
