@@ -1,0 +1,44 @@
+{
+  "seed": 20261211,
+  "dataset": "RussianNLP/coat",
+  "revision": "a2698e9e441144d39bedbc1d5812bb6351102d06",
+  "license": "Apache-2.0",
+  "excluded_legacy_ids": 600,
+  "cross_split_near_duplicates_removed": 2,
+  "counts": [
+    {
+      "split": "test",
+      "label": 0,
+      "n": 1000
+    },
+    {
+      "split": "test",
+      "label": 1,
+      "n": 1000
+    },
+    {
+      "split": "train",
+      "label": 0,
+      "n": 10000
+    },
+    {
+      "split": "train",
+      "label": 1,
+      "n": 10000
+    },
+    {
+      "split": "validation",
+      "label": 0,
+      "n": 998
+    },
+    {
+      "split": "validation",
+      "label": 1,
+      "n": 1000
+    }
+  ],
+  "sha256": "56de77c20606789469e5838d39d6ab5976e27d8b4f86c3c7b51e930b394556e2",
+  "limitations": [
+    "Исходные группы вариантов CoAT неизвестны; LSH приближённый."
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "dataset": "iitolstykh/LLMTrace_classification",
+  "license": "Apache-2.0",
+  "seed": 20261211,
+  "source_sha256": {
+    "valid": "6de4113cfa8b86b758689f933552b5739a43cfe76fd979c415838fda16114323",
+    "test": "6d4431a85a70916ba7af5c19f062eed6c277183d7b4bb5c6cea42f520e717f48"
+  },
+  "sha256": "18c0e59d785d681e7267e58e22f8d4f64a6330c6cff6cbe541a6e8514572f8b6",
+  "excluded_overlaps_with_train_or_calibration": {
+    "validation": 0,
+    "test": 0
+  },
+  "counts": [
+    {
+      "split": "test",
+      "label": 0,
+      "n": 1000
+    },
+    {
+      "split": "test",
+      "label": 1,
+      "n": 1000
+    },
+    {
+      "split": "validation",
+      "label": 0,
+      "n": 500
+    },
+    {
+      "split": "validation",
+      "label": 1,
+      "n": 500
+    }
+  ],
+  "note": "Исходный test; корпус знаком автору готовой модели, это репликация."
+}

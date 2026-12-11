@@ -7,6 +7,7 @@ import json
 import logging
 import os
 import re
+import sys
 from functools import lru_cache
 from pathlib import Path
 
@@ -17,6 +18,13 @@ REVISION = "2dad4ea50f8b2c5eb3b08d64c2472ba52bab179c"
 VERSION = f"ru-mini-frida-onnx@{REVISION}"
 FILES = ("model.onnx", "tokenizer.json", "inference.json", "config.json", "README.md")
 log = logging.getLogger(__name__)
+
+
+def utf8_console() -> None:
+    """Windows с перенаправленным stdout тоже должен печатать русские результаты."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
 
 
 def sha256(path: Path) -> str:
@@ -64,6 +72,7 @@ class RussianDetector:
         if self.inputs != {"input_ids", "attention_mask"}:
             raise ValueError("Неизвестные входы ONNX")
         self.manifest = manifest
+        self.version = VERSION
         self.calibration = None
         calibration = directory / "calibration.json"
         if calibration.is_file():
@@ -73,6 +82,7 @@ class RussianDetector:
                     or config["coefficient"] <= 0):
                 raise ValueError("Некорректная калибровка RU-модели")
             self.calibration = config
+            self.version += ":platt-" + sha256(calibration)[:12]
 
     def normalize(self, text: str) -> str:
         result = text[:self.config["max_chars"]]
@@ -105,14 +115,14 @@ class RussianDetector:
             probability = float(1 / (1 + np.exp(-np.clip(z, -700, 700))))
         label = "ai_generated" if probability >= 0.5 else "human"
         return dict(label=label, confidence=max(probability, 1 - probability),
-                    model_version=VERSION, evidence=[dict(
+                    model_version=self.version, evidence=[dict(
                         signal="ru_detector", weight=1.0, value=dict(
                             p_ai=probability, language="ru", calibrated=bool(self.calibration),
                             inference="onnx_cpu", max_tokens=512,
                             calibration_source=(self.calibration["source"]
                                                 if self.calibration else None),
                             scope="general_ru_text_not_validated_on_emails",
-                            model_version=VERSION))])
+                            model_version=self.version))])
 
 
 @lru_cache(maxsize=2)
@@ -139,6 +149,7 @@ def ru_signal(text: str) -> dict | None:
 
 
 def main():
+    utf8_console()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model-dir", type=Path, default=Path("data/models/ru-v5"))
     parser.add_argument("--text-file", type=Path, required=True)

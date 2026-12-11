@@ -9,7 +9,7 @@ from pathlib import Path
 import pandas as pd
 from prepare_w1 import clean_exact, fingerprint, remove_near_leaks
 
-from dw1.models.ru_detector import sha256
+from dw1.models.ru_detector import sha256, utf8_console
 
 COAT_REVISION = "a2698e9e441144d39bedbc1d5812bb6351102d06"
 
@@ -48,6 +48,7 @@ def prepare(raw: Path, legacy: Path, out: Path):
 
 
 def main():
+    utf8_console()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--raw", type=Path, required=True)
     parser.add_argument("--legacy-ids", type=Path, default=Path("reports/ru-v5/legacy_ids.json"))

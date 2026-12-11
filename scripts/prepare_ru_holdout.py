@@ -8,7 +8,7 @@ from pathlib import Path
 import pandas as pd
 
 from dw1.models.llm_detectors import text_hash
-from dw1.models.ru_detector import sha256
+from dw1.models.ru_detector import sha256, utf8_console
 
 
 def prepare(raw: Path, out: Path):
@@ -63,6 +63,7 @@ def prepare(raw: Path, out: Path):
 
 
 def main():
+    utf8_console()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--raw", type=Path, required=True)
     parser.add_argument("--out", type=Path, default=Path("data/runs/ru-v5"))

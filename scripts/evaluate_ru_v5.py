@@ -13,7 +13,7 @@ from sklearn.metrics import accuracy_score, confusion_matrix, f1_score, roc_auc_
 from threadpoolctl import threadpool_limits
 
 from dw1.eval.llm_calibration import expected_calibration_error
-from dw1.models.ru_detector import VERSION, RussianDetector, sha256
+from dw1.models.ru_detector import VERSION, RussianDetector, sha256, utf8_console
 
 
 def summarize(y, p):
@@ -126,6 +126,7 @@ def run(root: Path, model_dir: Path):
 
 
 def main():
+    utf8_console()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path("data/runs/ru-v5"))
     parser.add_argument("--model-dir", type=Path, default=Path("data/models/ru-v5"))
