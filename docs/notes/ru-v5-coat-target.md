@@ -1,5 +1,10 @@
 # RU v5 — проверка цели 0,90 на CoAT
 
+Продолжение экспериментов, общий результат и разрез по длине приведены в
+[сводке по CoAT](../../reports/ru-v5/coat-target.md).
+
+## Первые три эксперимента
+
 Расширенный CPU-ансамбль показал лучший точечный результат. Ни один вариант не достиг ROC-AUC 0,90 на своём отложенном тесте.
 
 | Эксперимент | n test | Предыдущая модель | Новая модель | 95% ДИ прироста |
@@ -26,3 +31,37 @@ make eval RU_CPU=4
 Эквиваленты для Windows заданы в Makefile: `scripts/evaluate_ru_coat_expanded.py`, `scripts/evaluate_ru_coat_embeddings.py` и `scripts/evaluate_ru_coat_profiles.py`. Каждый следующий шаг использует артефакты предыдущих локальных запусков. Для тестов вывода можно указать каталог экспериментальной модели через `DW1_RU_ENSEMBLE_DIR`.
 
 Артефакты: [расширенный ансамбль](../../reports/ru-v5/coat-expanded.metrics.json), [эмбеддинги](../../reports/ru-v5/coat-embeddings.metrics.json), [частотные профили](../../reports/ru-v5/coat-profiles.metrics.json). Локальные Parquet-файлы не содержат исходного текста. ROC-AUC на русской почте этим экспериментом не измерен.
+
+## Лексика и предсказуемость токенов
+
+В лексический ансамбль добавлены символьные n-граммы, словоформы и пропуски между словами.
+Окончания и служебные слова дают признаки последовательности, менее зависимые от темы.
+Для причинной модели ruGPT3 Small рассчитываются вероятность, ранг и энтропия для каждой
+третьей позиции в первых 64 токенах. Стекинг объединяет эти признаки с Mini-FRIDA,
+расширенной стилометрией и лексическими моделями.
+
+После запуска `RU_CPU=1…4` выполните:
+
+```bash
+make eval RU_CPU=5
+hf download onnx-community/rugpt3small_based_on_gpt2-ONNX tokenizer.json onnx/model_quantized.onnx --revision 90cff9a5ab6afbf331c6b73516fb7346b9330da2 --local-dir data/models/rugpt3small
+make eval RU_CPU=6
+make eval RU_CPU=7
+PYTHONPATH=src python scripts/report_ru_coat_target.py --raw data/raw/coat --lexical data/runs/ru-v5/coat-lexical --surprisal data/runs/ru-v5/coat-surprisal --lexical-large data/runs/ru-v5/coat-lexical-large --out reports/ru-v5/coat-target.md
+```
+
+Для Windows используйте соответствующие вызовы Python из Makefile. Данные оценки — публичный
+[CoAT](https://huggingface.co/datasets/RussianNLP/coat) (CC BY 4.0).
+Весам ruGPT3 Small соответствует [публикация авторов](https://aclanthology.org/2024.lrec-main.45/),
+где указана лицензия MIT. [ONNX-экспорт](https://huggingface.co/onnx-community/rugpt3small_based_on_gpt2-ONNX/tree/90cff9a5ab6afbf331c6b73516fb7346b9330da2)
+скачивается отдельно по фиксированной ревизии. SHA-256 исходных файлов и оценок хранится
+в JSON метрик. Тексты и веса не публикуются в ветке.
+
+Шаг 7 увеличивает обучающую выборку лексики до 110 000 текстов. Его отдельный тест
+исключает зарезервированные ID шага 6. Вариант ruGPT остался экспериментом оценки:
+динамическое квантование меняет оценку при переходе от пакета к одиночному тексту.
+
+Для запуска приложения с лексическим ансамблем задайте `DW1_RU_ENSEMBLE_DIR` каталогом
+`data/runs/ru-v5/coat-lexical-large` и `DW1_RU_MODEL_DIR` каталогом исходного Mini-FRIDA.
+Оценка используется только в оси
+происхождения текста. Для воспроизведения нужны зависимости `.[ru,ru-embeddings]`.
