@@ -26,9 +26,9 @@ from dw1.models.ru_cpu_ensemble import EXPANDED_VERSION, MAX_CHARS, component_sc
 SEED = 20261212
 
 
-def build_splits(
-    raw: Path, legacy_ids: Path, *seen: Path, seed: int = SEED, stack_per_class: int = 800,
-) -> tuple[pd.DataFrame, dict]:
+def read_coat_pools(
+    raw: Path, legacy_ids: Path, seen: tuple[Path, ...],
+) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
     excluded = set(json.loads(legacy_ids.read_text(encoding="utf-8")))
     previous = pd.concat(
         [pd.read_parquet(path, columns=["id", "fingerprint", "split"]) for path in seen],
@@ -46,12 +46,29 @@ def build_splits(
     forbidden = set(train.fingerprint) | set(previous.fingerprint)
     test = clean_exact(test.loc[~test.id.isin(excluded | set(previous.id) | set(train.id))])
     test = test.loc[~test.fingerprint.isin(forbidden)]
+    return train, test, {
+        "revision": REVISION,
+        "seen_test_ids_excluded": len(previous),
+        "legacy_ids_excluded": len(excluded),
+        "input_sha256": {
+            (path.name if path in {train_path, test_path} else f"prior-{i - 1}"):
+            hashlib.sha256(path.read_bytes()).hexdigest()
+            for i, path in enumerate((train_path, test_path, *seen))
+        },
+    }
+
+
+def build_splits(
+    raw: Path, legacy_ids: Path, *seen: Path, seed: int = SEED, stack_per_class: int = 800,
+    test_per_class: int = 1300, train_per_class: int = 22000,
+) -> tuple[pd.DataFrame, dict]:
+    train, test, audit = read_coat_pools(raw, legacy_ids, seen)
     bucket = train.fingerprint.map(lambda value: int(value[:8], 16) % 20)
     groups = [
-        ("train", train.loc[bucket >= 4], 22000),
+        ("train", train.loc[bucket >= 4], train_per_class),
         ("stack", train.loc[bucket < 2], stack_per_class),
         ("selection", train.loc[(bucket >= 2) & (bucket < 4)], 800),
-        ("test", test, 1300),
+        ("test", test, test_per_class),
     ]
     frame = pd.concat([
         pool.groupby("label").sample(n=count, random_state=seed).assign(split=split)
@@ -64,18 +81,7 @@ def build_splits(
     frame["split"] = frame.pop("role")
     if frame.id.duplicated().any() or frame.fingerprint.duplicated().any():
         raise ValueError("Overlapping CoAT benchmark rows")
-    return frame.reset_index(drop=True), {
-        "revision": REVISION,
-        "seed": seed,
-        "seen_test_ids_excluded": len(previous),
-        "legacy_ids_excluded": len(excluded),
-        "near_duplicates_removed": removed,
-        "input_sha256": {
-            (path.name if path in {train_path, test_path} else f"prior-{i - 1}"):
-            hashlib.sha256(path.read_bytes()).hexdigest()
-            for i, path in enumerate((train_path, test_path, *seen))
-        },
-    }
+    return frame.reset_index(drop=True), {**audit, "seed": seed, "near_duplicates_removed": removed}
 
 
 def fit_candidates(
