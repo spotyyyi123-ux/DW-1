@@ -1,0 +1,50 @@
+{
+  "dataset": "RussianNLP/coat",
+  "license": "Apache-2.0",
+  "revision": "a2698e9e441144d39bedbc1d5812bb6351102d06",
+  "raw_sha256": {
+    "train": "6a4df1b6fd9aeebb29157d731ab3bfe697b4a6fe68a9115e93fbd0263f52ab2d",
+    "validation": "369844cd5ee46ffabbdf0bbbc1617ac89a298b637dd2d87bd4663aa0f6a3a506"
+  },
+  "near_cross_split_removed": 0,
+  "seed": 20261211,
+  "counts": [
+    {
+      "split": "test",
+      "label": 0,
+      "n": 1000
+    },
+    {
+      "split": "test",
+      "label": 1,
+      "n": 1000
+    },
+    {
+      "split": "train",
+      "label": 0,
+      "n": 24000
+    },
+    {
+      "split": "train",
+      "label": 1,
+      "n": 23999
+    },
+    {
+      "split": "validation",
+      "label": 0,
+      "n": 1000
+    },
+    {
+      "split": "validation",
+      "label": 1,
+      "n": 1000
+    }
+  ],
+  "limitations": [
+    "CoAT source-pair IDs unknown; approximate near-duplicate filtering can miss matches",
+    "Known public benchmark, not real RU mail; old sprint test differs"
+  ],
+  "expansion_seed": 20261218,
+  "expanded_from_population_sha256": "2a5c6b82e8a2190aecc52b4e576a80e58498c2e749134ff2c3de104254bd1ddf",
+  "extra_near_removed": 1
+}

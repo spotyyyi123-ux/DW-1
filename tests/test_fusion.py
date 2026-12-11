@@ -36,7 +36,8 @@ def test_llm_signal_used_as_provenance_component():
 
 
 @pytest.mark.parametrize("signal_name,model", [
-    ("fast_detectgpt", "fast-detectgpt"), ("ru_ensemble", "ru-ensemble")
+    ("fast_detectgpt", "fast-detectgpt"), ("ru_ensemble", "ru-ensemble"),
+    ("ru_detector", "ru-word-char")
 ])
 def test_fast_detectgpt_not_double_calibrated(tmp_path, monkeypatch, signal_name, model):
     import json

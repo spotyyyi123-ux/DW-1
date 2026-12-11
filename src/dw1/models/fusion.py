@@ -16,6 +16,7 @@
 
 Отказ от ответа: ``rejection=true``, только если ни одна ось не получила голосов.
 """
+
 from __future__ import annotations
 
 import json
@@ -29,11 +30,7 @@ CALIBRATION_VERSION = "isotonic-sprint2"
 REJECTION_THRESHOLD = 0.6
 
 CALIBRATION_PATH = (
-    Path(__file__).resolve().parents[3]
-    / "data"
-    / "runs"
-    / "sprint2"
-    / "calibration_metrics.json"
+    Path(__file__).resolve().parents[3] / "data" / "runs" / "sprint2" / "calibration_metrics.json"
 )
 
 _CALIBRATION: dict | None = None
@@ -258,14 +255,18 @@ def fuse(signals: dict) -> dict:
     # Если экстрактор body_text дал вероятность от обученной модели — она
     # точнее эвристического голосования, используем её как компоненту оси.
     # Калиброванный RU-ансамбль не выдаём за Fast-DetectGPT.
-    calibrated_models = {"fast-detectgpt", "ru-ensemble"}
-    llm_signal = flags.get("ru_ensemble", flags.get("fast_detectgpt"))
+    calibrated_models = {"fast-detectgpt", "ru-ensemble", "ru-word-char"}
+    llm_signal = flags.get("ru_detector", flags.get("ru_ensemble", flags.get("fast_detectgpt")))
     if isinstance(llm_signal, dict):
         llm_p = llm_signal.get("p_ai")
         if isinstance(llm_p, (int, float)) and 0.0 <= float(llm_p) <= 1.0:
             prov_axis["components"]["ai"] = round(float(llm_p), 4)
             prov_axis["components"]["model"] = (
-                "ru-ensemble" if "ru_ensemble" in flags else "fast-detectgpt"
+                "ru-word-char"
+                if "ru_detector" in flags
+                else "ru-ensemble"
+                if "ru_ensemble" in flags
+                else "fast-detectgpt"
             )
             prov_axis["components"]["llm_language"] = llm_signal.get("language")
 
@@ -279,10 +280,7 @@ def fuse(signals: dict) -> dict:
         prov_axis["components"]["model"] = "tfidf-svd-histgb"
 
     model_p_malicious = flags.get("model_p_malicious")
-    if (
-        isinstance(model_p_malicious, (int, float))
-        and 0.0 <= float(model_p_malicious) <= 1.0
-    ):
+    if isinstance(model_p_malicious, (int, float)) and 0.0 <= float(model_p_malicious) <= 1.0:
         intent_axis["components"]["malicious"] = round(float(model_p_malicious), 4)
         intent_axis["components"]["model"] = "tfidf-svd-histgb-intent"
 

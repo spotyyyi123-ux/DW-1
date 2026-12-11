@@ -1,0 +1,19 @@
+{
+  "seed": 20261211,
+  "candidates": [
+    "linear_0.01",
+    "linear_0.1",
+    "linear_1",
+    "nb_0.1",
+    "nb_1"
+  ],
+  "selection": "max raw validation AUC, ties first",
+  "calibration": "positive Platt on validation only",
+  "threshold": 0.5,
+  "train_per_class": 24000,
+  "pilot_test_already_observed": true,
+  "val_per_class": 1000,
+  "test_per_class": 1000,
+  "features": "word1-2 max40k + char3-5 max80k; min_df3; sublinear; float32",
+  "test": "official labeled validation; official hidden-label test excluded"
+}

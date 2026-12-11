@@ -30,6 +30,9 @@ ifeq ($(ATTACKS_V2),1)
 	PYTHONPATH=src $(PY) -m dw1.eval.attacks_v2 --predictions "$(ATTACK_PREDICTIONS)" --out "$(ATTACK_EVAL_OUT)"
 else ifeq ($(QR),1)
 	$(PY) scripts/validate_qr.py
+else ifeq ($(RU_WORD_CHAR),1)
+	$(PY) scripts/train_ru_detector.py --evaluate --out "$(RU_WORD_CHAR_OUT)"
+	$(PY) scripts/confirm_ru_detector.py --evaluate --run "$(RU_WORD_CHAR_OUT)"
 else ifeq ($(IMAGES_V3),1)
 	$(PY) scripts/images_v3.py --predictions "$(IMAGE_V3_PREDICTIONS)" --baseline "$(IMAGE_V3_BASELINE)" --out "$(IMAGE_V3_OUT)"
 else ifeq ($(IMAGES_V2),1)
@@ -55,6 +58,7 @@ endif
 endif
 
 EVAL_OUT ?= data/runs/sprint3/campaigns/eval
+RU_WORD_CHAR_OUT ?= data/runs/ru-word-char-expanded
 IMAGE_PREDICTIONS ?= data/runs/sprint5/images/predictions.parquet
 IMAGE_V3_PREDICTIONS ?= data/runs/sprint6/images/predictions.parquet
 IMAGE_V3_BASELINE ?= data/runs/sprint5/images/predictions.parquet

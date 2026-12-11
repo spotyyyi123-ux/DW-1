@@ -1,0 +1,25 @@
+{
+  "model_version": "ru-word-char-v1",
+  "model_sha256": "a3f678a19a294b8de93d391620cebacf323827e11aaba82f6b766c7c6da6d971",
+  "protocol": {
+    "seed": 20261211,
+    "candidates": [
+      "linear_0.01",
+      "linear_0.1",
+      "linear_1",
+      "nb_0.1",
+      "nb_1"
+    ],
+    "selection": "max raw validation AUC, ties first",
+    "calibration": "positive Platt on validation only",
+    "threshold": 0.5,
+    "train_per_class": 24000,
+    "pilot_test_already_observed": true,
+    "val_per_class": 1000,
+    "test_per_class": 1000,
+    "features": "word1-2 max40k + char3-5 max80k; min_df3; sublinear; float32",
+    "test": "official labeled validation; official hidden-label test excluded"
+  },
+  "training_script_sha256": "f52644646af689d71c732e40f345697f1614903e5c92d44ad284bd85ad38aa5c",
+  "predictions_sha256": "86156cd364fb3cd5a9cd9c82d01e8591c58a7b65187ac5ac92890e95332839ad"
+}

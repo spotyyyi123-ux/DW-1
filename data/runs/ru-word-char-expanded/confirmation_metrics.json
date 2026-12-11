@@ -1,0 +1,30 @@
+{
+  "n": 1999,
+  "target_auc": 0.8,
+  "roc_auc": 0.8232322322322323,
+  "ece": 0.026132358954426303,
+  "f1": 0.734229576008273,
+  "brier": 0.1703491049248086,
+  "ci95": {
+    "roc_auc": [
+      0.8068058214202525,
+      0.8424645758750217
+    ],
+    "ece": [
+      0.02198519338269334,
+      0.0488368826826813
+    ],
+    "f1": [
+      0.7136760182405574,
+      0.7555443877193232
+    ],
+    "paired_auc_delta": [
+      0.0,
+      0.0
+    ]
+  },
+  "model_sha256": "a3f678a19a294b8de93d391620cebacf323827e11aaba82f6b766c7c6da6d971",
+  "predictions_sha256": "801b95b40de5bdff4e01470c41be2b782af2e57320910cfc87b8053a8058e0e2",
+  "scope": "Previously unscored CoAT texts; same dataset/domains/generators, not RU emails or out-of-domain evidence",
+  "target_met": true
+}

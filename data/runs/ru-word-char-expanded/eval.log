@@ -1,0 +1,90 @@
+../DW-1/.venv/Scripts/python.exe scripts/train_ru_detector.py --evaluate --out "data/runs/ru-word-char-expanded"
+{
+  "status": "measured",
+  "target_auc": 0.8,
+  "target_met": true,
+  "n_test": 2000,
+  "metrics": {
+    "word_baseline": {
+      "roc_auc": 0.7333759999999999,
+      "ece": 0.0315097469405331,
+      "f1": 0.6574358974358975,
+      "brier": 0.20727048491743844,
+      "ci95": {
+        "roc_auc": [
+          0.7122753588587333,
+          0.7554825280590143
+        ],
+        "ece": [
+          0.023208233688836167,
+          0.055108886880107774
+        ],
+        "f1": [
+          0.6331750310186968,
+          0.6815305426759042
+        ],
+        "paired_auc_delta": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "word_char": {
+      "roc_auc": 0.814184,
+      "ece": 0.041037922402839336,
+      "f1": 0.7155304971809329,
+      "brier": 0.17490267796218315,
+      "ci95": {
+        "roc_auc": [
+          0.7954923958029404,
+          0.832785370087742
+        ],
+        "ece": [
+          0.03112040426561175,
+          0.06122785129466583
+        ],
+        "f1": [
+          0.6931280048666575,
+          0.7389151119251779
+        ],
+        "paired_auc_delta": [
+          0.0658857662000909,
+          0.09545632433810232
+        ]
+      }
+    }
+  },
+  "predictions_sha256": "86156cd364fb3cd5a9cd9c82d01e8591c58a7b65187ac5ac92890e95332839ad",
+  "scope": "Public CoAT; different split/population from Sprint6. No direct improvement claim vs old 0.661; no RU email validation"
+}
+../DW-1/.venv/Scripts/python.exe scripts/confirm_ru_detector.py --evaluate --run "data/runs/ru-word-char-expanded"
+{
+  "n": 1999,
+  "target_auc": 0.8,
+  "roc_auc": 0.8232322322322323,
+  "ece": 0.026132358954426303,
+  "f1": 0.734229576008273,
+  "brier": 0.1703491049248086,
+  "ci95": {
+    "roc_auc": [
+      0.8068058214202525,
+      0.8424645758750217
+    ],
+    "ece": [
+      0.02198519338269334,
+      0.0488368826826813
+    ],
+    "f1": [
+      0.7136760182405574,
+      0.7555443877193232
+    ],
+    "paired_auc_delta": [
+      0.0,
+      0.0
+    ]
+  },
+  "model_sha256": "a3f678a19a294b8de93d391620cebacf323827e11aaba82f6b766c7c6da6d971",
+  "predictions_sha256": "801b95b40de5bdff4e01470c41be2b782af2e57320910cfc87b8053a8058e0e2",
+  "scope": "Previously unscored CoAT texts; same dataset/domains/generators, not RU emails or out-of-domain evidence",
+  "target_met": true
+}
