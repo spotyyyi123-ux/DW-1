@@ -1,12 +1,19 @@
 import importlib
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import pytest
 
 from dw1.extractors import body_text
 from dw1.models import fusion
-from dw1.models.ru_cpu_ensemble import EMBEDDING_VERSION, EXPANDED_VERSION, PROFILE_VERSION
+from dw1.models.ru_coat_surprisal import OUTPUT_SIZE, describe_logits
+from dw1.models.ru_cpu_ensemble import (
+    EMBEDDING_VERSION,
+    EXPANDED_VERSION,
+    LEXICAL_VERSION,
+    PROFILE_VERSION,
+)
 
 
 def test_ru_candidate_selection_uses_validation_only(monkeypatch):
@@ -61,7 +68,9 @@ def test_ru_cpu_ensemble_is_opt_in_and_preserves_intent(monkeypatch):
     assert result["ai_provenance"]["components"]["model"] == "ru-cpu-coat-stack-v1"
 
 
-@pytest.mark.parametrize("version", [EXPANDED_VERSION, EMBEDDING_VERSION, PROFILE_VERSION])
+@pytest.mark.parametrize("version", [
+    EXPANDED_VERSION, EMBEDDING_VERSION, PROFILE_VERSION, LEXICAL_VERSION,
+])
 def test_expanded_model_keeps_its_own_fusion_version(version):
     signal = {
         "label": "human",
@@ -78,3 +87,15 @@ def test_expanded_model_keeps_its_own_fusion_version(version):
 
     assert provenance["components"]["model"] == version
     assert provenance["components"]["ai"] == 0.2
+
+
+def test_causal_surprisal_uses_observed_token_rank():
+    logits = np.array([[8.0, 0.0, -8.0], [-8.0, 8.0, 0.0]])
+    plausible = describe_logits(logits, np.array([0, 1]))
+    unlikely = describe_logits(logits, np.array([2, 0]))
+
+    assert plausible.shape == (OUTPUT_SIZE,)
+    assert plausible[0] < unlikely[0]
+    assert plausible[-2] == 1
+    assert unlikely[-2] == 0
+    np.testing.assert_allclose(plausible, describe_logits(logits + 50, np.array([0, 1])))
