@@ -24,7 +24,7 @@ from pathlib import Path
 
 import numpy as np
 
-from dw1.models.ru_cpu_ensemble import EMBEDDING_VERSION, EXPANDED_VERSION, PROFILE_VERSION, VERSION
+from dw1.models.ru_cpu_ensemble import ENSEMBLE_VERSIONS, VERSION
 
 FUSION_VERSION = "fusion-heuristic-v2"
 CALIBRATION_VERSION = "isotonic-sprint2"
@@ -260,10 +260,7 @@ def fuse(signals: dict) -> dict:
     # Если экстрактор body_text дал вероятность от обученной модели — она
     # точнее эвристического голосования, используем её как компоненту оси.
     # Калиброванный RU-ансамбль не выдаём за Fast-DetectGPT.
-    calibrated_models = {
-        "fast-detectgpt", "ru-ensemble", VERSION, EXPANDED_VERSION,
-        EMBEDDING_VERSION, PROFILE_VERSION,
-    }
+    calibrated_models = {"fast-detectgpt", "ru-ensemble", *ENSEMBLE_VERSIONS}
     model_names = {
         "ru_ensemble": "ru-ensemble",
         "fast_detectgpt": "fast-detectgpt",
@@ -279,7 +276,7 @@ def fuse(signals: dict) -> dict:
             prov_axis["components"]["llm_language"] = llm_signal.get("language")
             if llm_key == "ru_cpu_ensemble":
                 version = llm_signal.get("model_version")
-                if version in {EXPANDED_VERSION, EMBEDDING_VERSION, PROFILE_VERSION}:
+                if version in ENSEMBLE_VERSIONS:
                     prov_axis["components"]["model"] = version
                 prov_axis["components"]["calibration_scope"] = llm_signal.get("calibration_scope")
 

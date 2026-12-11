@@ -19,6 +19,9 @@ VERSION = "ru-cpu-coat-stack-v1"
 EXPANDED_VERSION = "ru-cpu-coat-stack-v2"
 EMBEDDING_VERSION = "ru-cpu-coat-stack-v3"
 PROFILE_VERSION = "ru-cpu-coat-stack-v4"
+LEXICAL_VERSION = "ru-cpu-coat-stack-v5"
+EMBEDDING_VERSIONS = {EMBEDDING_VERSION, PROFILE_VERSION, LEXICAL_VERSION}
+ENSEMBLE_VERSIONS = frozenset({VERSION, EXPANDED_VERSION, *EMBEDDING_VERSIONS})
 MAX_CHARS = 6000
 WORDS = re.compile(r"[^\W\d_]+")
 SENTENCES = re.compile(r"[.!?…]+")
@@ -65,11 +68,11 @@ def _load(
     receipt = json.loads((artifact_dir / "ensemble.manifest.json").read_text(encoding="utf-8"))
     weights = artifact_dir / "ensemble.joblib"
     version = receipt["version"]
-    if (version not in {VERSION, EXPANDED_VERSION, EMBEDDING_VERSION, PROFILE_VERSION}
+    if (version not in ENSEMBLE_VERSIONS
             or receipt["sklearn"] != sklearn.__version__
             or receipt["sha256"] != sha256(weights)):
         raise ValueError("Incompatible or damaged RU ensemble bundle")
-    if version in {EMBEDDING_VERSION, PROFILE_VERSION}:
+    if version in EMBEDDING_VERSIONS:
         detector: RussianDetector | FridaEmbeddings = FridaEmbeddings(onnx_dir)
     else:
         detector = RussianDetector(onnx_dir)
@@ -80,10 +83,12 @@ def _load(
     classifiers: tuple[str, ...] = ("word_char", "style") if version == VERSION else (
         "lexical", "nbsvm", "stylometry",
     )
-    if version in {EMBEDDING_VERSION, PROFILE_VERSION}:
+    if version in EMBEDDING_VERSIONS:
         classifiers += ("embedding_linear", "embedding_tree")
     if version == PROFILE_VERSION:
         classifiers += ("profile_model",)
+    if version == LEXICAL_VERSION:
+        classifiers += ("lexical_stack",)
     for key in (*classifiers, "stack"):
         if list(bundle[key].classes_) != [0, 1]:
             raise ValueError("Invalid RU ensemble classes")
@@ -102,7 +107,12 @@ def ru_cpu_signal(text: str) -> dict | None:
             (onnx / "manifest.json").stat().st_mtime_ns,
         )
         if version != VERSION:
-            from dw1.models.ru_coat_features import FEATURES, expanded_components, profile_matrix
+            from dw1.models.ru_coat_features import (
+                FEATURES,
+                expanded_components,
+                expanded_style,
+                profile_matrix,
+            )
 
             columns = bundle["columns"]
             names = FEATURES
@@ -117,7 +127,14 @@ def ru_cpu_signal(text: str) -> dict | None:
                 names = [*FEATURES, "embedding_linear", "embedding_tree"]
             else:
                 components = np.column_stack((components, detector.predict([text])))
-            if version == PROFILE_VERSION:
+            if version == LEXICAL_VERSION:
+                from dw1.models.ru_coat_lexical import lexical_features
+
+                terms = lexical_features(bundle["extra_lexical"], [text])
+                features = np.column_stack((components, terms))
+                if bundle["lexical_style"]:
+                    features = np.column_stack((features, [expanded_style(text)]))
+            elif version == PROFILE_VERSION:
                 profiles = profile_matrix(bundle["profiles"], [text])
                 features = np.column_stack((components, [np.log1p(len(text))], profiles))
             else:
@@ -127,7 +144,11 @@ def ru_cpu_signal(text: str) -> dict | None:
                 raise ValueError("Invalid RU v1 feature encoder")
             lexical = component_scores(bundle["word_char"], bundle["style"], [text])
             features = np.column_stack((lexical, detector.predict([text])))
-        classifier = bundle["profile_model"] if version == PROFILE_VERSION else bundle["stack"]
+        classifier_key = {
+            PROFILE_VERSION: "profile_model",
+            LEXICAL_VERSION: "lexical_stack",
+        }.get(version, "stack")
+        classifier = bundle[classifier_key]
         p_ai = float(classifier.predict_proba(features)[0, 1])
         if not 0 <= p_ai <= 1:
             raise ValueError("Invalid RU ensemble probability")
