@@ -1,0 +1,49 @@
+{
+  "dataset": "CoAT public labeled validation remainder",
+  "n": 7979,
+  "target_auc": 0.9,
+  "target_met": false,
+  "baseline": {
+    "roc_auc": 0.8197409058568988,
+    "ece": 0.017194057399014147,
+    "f1": 0.726991890848243,
+    "brier": 0.1724390983581543
+  },
+  "candidate": {
+    "roc_auc": 0.8991669927522301,
+    "ece": 0.011482123604617108,
+    "f1": 0.7943828910074723,
+    "brier": 0.12843695591984003
+  },
+  "ci95": {
+    "roc_auc": [
+      0.8928793027970273,
+      0.9051469744440066
+    ],
+    "ece": [
+      0.008944918025733647,
+      0.02076160153684733
+    ],
+    "f1": [
+      0.7846116855067534,
+      0.8046766262931869
+    ],
+    "paired_auc_delta": [
+      0.07222487358853495,
+      0.08680917872086015
+    ]
+  },
+  "predictions_sha256": "3c2a920079a0d224e91b9e5bee400fc25d07e79c3f3d281193edabe8cf850c2c",
+  "model_sha256": "b4d40d064062bce2728622248bdbf81e8c5b6fc6cce72b1ef3aaaf5eeb0f5517",
+  "scope": "New held-out texts in CoAT; no evaluation on real RU email",
+  "earlier_stack": {
+    "roc_auc": 0.8965437946105784,
+    "ece": 0.011750790637627117,
+    "f1": 0.7929878834751225,
+    "brier": 0.13009115582475303
+  },
+  "paired_auc_delta_vs_earlier_stack_ci95": [
+    0.0015917966156729275,
+    0.0037497708405844787
+  ]
+}

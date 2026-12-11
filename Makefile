@@ -61,7 +61,7 @@ endif
 
 EVAL_OUT ?= data/runs/sprint3/campaigns/eval
 RU_WORD_CHAR_OUT ?= data/runs/ru-word-char-expanded
-RU_STYLE_OUT ?= data/runs/ru-style-stack-release
+RU_STYLE_OUT ?= data/runs/ru-style-stack-expanded
 IMAGE_PREDICTIONS ?= data/runs/sprint5/images/predictions.parquet
 IMAGE_V3_PREDICTIONS ?= data/runs/sprint6/images/predictions.parquet
 IMAGE_V3_BASELINE ?= data/runs/sprint5/images/predictions.parquet

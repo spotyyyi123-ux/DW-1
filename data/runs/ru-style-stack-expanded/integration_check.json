@@ -1,0 +1,32 @@
+[
+  {
+    "id": "coat-196588",
+    "probability_error": 0.0,
+    "same_intent": true
+  },
+  {
+    "id": "coat-102535",
+    "probability_error": 0.0,
+    "same_intent": true
+  },
+  {
+    "id": "coat-103173",
+    "probability_error": 0.0,
+    "same_intent": true
+  },
+  {
+    "id": "coat-96844",
+    "probability_error": 0.0,
+    "same_intent": true
+  },
+  {
+    "id": "coat-27014",
+    "probability_error": 0.0,
+    "same_intent": true
+  },
+  {
+    "id": "coat-98788",
+    "probability_error": 0.0,
+    "same_intent": true
+  }
+]

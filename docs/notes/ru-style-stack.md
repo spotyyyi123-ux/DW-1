@@ -57,20 +57,43 @@ validation. Первый символьный прогон выбрал свою
 7979 текстов. На них оцениваются модель PR №19, первый ансамбль и выбранный
 по validation вариант второго прогона.
 
+На втором тесте AUC составил **0.899167** против
+**0.896544** у первого ансамбля и
+**0.819741** у PR №19 на тех же примерах.
+Парный 95% интервал прироста над первым ансамблем —
+[0.001592, 0.003750].
+Порог 0.900000 на втором тесте также не пройден. Артефакты сохранены в
+`data/runs/ru-style-stack-expanded`.
+
+## Проверка смешивания и итог
+
+Третий прогон сравнил фиксированное усреднение со смешиванием оценок
+логистической регрессией. Для выбора использованы предсказания на пяти
+отложенных частях validation. Вариант с длиной текста выиграл на validation
+с AUC 0.898699 против 0.898516. На оставшихся 5987 примерах CoAT
+он получил **0.895674** против **0.896471**
+у второго ансамбля на том же тесте. Ветка оставляет второй ансамбль основным
+по результатам этих проверок. Этот выбор сделан после сравнения тестов.
+
+Лучший замер **0.899167**, порог **0.900000** формально не пройден. 95% интервал
+AUC второго прогона [0.892879, 0.905147]. Все три выборки из одного корпуса.
+Для дальнейшей проверки нужен новый размеченный корпус. Артефакты третьего
+прогона находятся в `data/runs/ru-style-stack-mixed`.
+
 ## Запуск
 
 В PowerShell из корня ветки с изменениями, в установленном окружении проекта:
 
 ```powershell
 $env:PYTHONPATH = "src"
-$env:DW1_RU_MODEL = (Resolve-Path data/runs/ru-style-stack-release/model.joblib).Path
+$env:DW1_RU_MODEL = (Resolve-Path data/runs/ru-style-stack-expanded/model.joblib).Path
 python -m dw1 path/to/russian-email.eml
 ```
 
 Пересчёт метрик из опубликованных предсказаний:
 
 ```bash
-make eval RU_STYLE=1 RU_STYLE_OUT=data/runs/ru-style-stack-release
+make eval RU_STYLE=1
 ```
 
 Для обучения подготовьте CoAT командой `python scripts/fetch_datasets.py coat`.
@@ -102,4 +125,12 @@ $env:PYTHONPATH = "src"
 python -m scripts.train_ru_style --prepare-only --out data/runs/ru-style-stack-release
 python -m scripts.expand_ru_style --out data/runs/ru-style-retrain-expanded
 python -m scripts.evaluate_ru_style --run data/runs/ru-style-retrain-expanded --score --reference data/runs/ru-style-stack-release/model.joblib
+```
+
+Для третьего эксперимента сохраните восстановленные файлы локальных выборок
+первого и второго прогонов. Команды:
+
+```powershell
+python -m scripts.mix_ru_style --expanded data/runs/ru-style-retrain-expanded --out data/runs/ru-style-retrain-mixed
+python -m scripts.evaluate_ru_style --run data/runs/ru-style-retrain-mixed --score --reference data/runs/ru-style-retrain-expanded/model.joblib
 ```

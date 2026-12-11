@@ -1,0 +1,20 @@
+{
+  "selected": "length_mix",
+  "validation_n": 1996,
+  "trial_results": [
+    {
+      "name": "equal_margin",
+      "auc": 0.898516064257028
+    },
+    {
+      "name": "linear_mix",
+      "auc": 0.8976014056224899
+    },
+    {
+      "name": "length_mix",
+      "auc": 0.8986987951807229
+    }
+  ],
+  "audit_sha256": "ce1e574a86d863b3adbafc6a1c7e456abe9bd1f5c3565b96f814f86773f400c2",
+  "new_test_scores_used": false
+}

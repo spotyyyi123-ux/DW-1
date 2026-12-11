@@ -1,0 +1,21 @@
+{
+  "test_observed_from_earlier_round": true,
+  "target_auc": 0.9,
+  "candidates": [
+    [
+      15,
+      290,
+      0.1,
+      2.0
+    ],
+    [
+      31,
+      400,
+      0.08,
+      3.0
+    ]
+  ],
+  "merge": "equal margin average",
+  "selection": "max AUC on fixed audited validation only, ties by trial order",
+  "previous_models_test_inaccessible_during_selection": true
+}

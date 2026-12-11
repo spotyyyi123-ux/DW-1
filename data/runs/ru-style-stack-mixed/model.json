@@ -1,0 +1,8 @@
+{
+  "model_version": "ru-style-stack-v2",
+  "model_sha256": "afbffda86bb1d4ac415edb7970be898563adab58e6bfd1bb6e52ac598a17b266",
+  "component_sha256": [
+    "b4d40d064062bce2728622248bdbf81e8c5b6fc6cce72b1ef3aaaf5eeb0f5517",
+    "9a0004a290c13ad97dcb1639736d8548d73af2d2d66a620a056b0812ee9fb5f9"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "dataset": "RussianNLP/coat",
+  "license": "Apache-2.0",
+  "revision": "a2698e9e441144d39bedbc1d5812bb6351102d06",
+  "raw_sha256": {
+    "train": "6a4df1b6fd9aeebb29157d731ab3bfe697b4a6fe68a9115e93fbd0263f52ab2d",
+    "validation": "369844cd5ee46ffabbdf0bbbc1617ac89a298b637dd2d87bd4663aa0f6a3a506"
+  },
+  "seed": 20261222,
+  "population_counts": {
+    "confirmation": 8000,
+    "profile": 57999,
+    "stack": 56000,
+    "validation": 2000
+  },
+  "observed_prior_test_ids_excluded": true
+}

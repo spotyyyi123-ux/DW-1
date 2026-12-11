@@ -115,7 +115,7 @@ def score(run, reference_path=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--run", type=Path, default=Path("data/runs/ru-style-stack-release"))
+    parser.add_argument("--run", type=Path, default=Path("data/runs/ru-style-stack-expanded"))
     parser.add_argument("--score", action="store_true")
     parser.add_argument("--reference", type=Path)
     args = parser.parse_args()

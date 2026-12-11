@@ -1,0 +1,10 @@
+{
+  "prior_tests_observed": true,
+  "candidate_set": [
+    "equal_margin",
+    "linear_mix",
+    "length_mix"
+  ],
+  "selection": "max AUC on previous audited validation; fitted mixers use 5-fold OOF",
+  "final_test": "remaining independent CoAT validation IDs; seed 20261223, 3000 per class"
+}

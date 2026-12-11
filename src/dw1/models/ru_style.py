@@ -176,12 +176,28 @@ def feature_rows(texts, word_model, profiles):
 
 
 def stack_margin(bundle, features):
+    if "meta" in bundle:
+        return bundle["meta"].decision_function(mix_inputs(bundle, features, bundle["mix_lengths"]))
     main = bundle["stack"].decision_function(features)
     if "char_stack" in bundle:
         char = bundle["char_stack"]
-        second = char.decision_function(features[:, :char.n_features_in_])
+        second = char.decision_function(features[:, : char.n_features_in_])
         return (main + second) / 2
     return main
+
+
+def mix_inputs(bundle, features, lengths):
+    models = [bundle["stack"], bundle["char_stack"], bundle["earlier_char_stack"]]
+    margins = np.column_stack(
+        [
+            features[:, 0],
+            *[model.decision_function(features[:, : model.n_features_in_]) for model in models],
+        ]
+    )
+    if not lengths:
+        return margins
+    log_length = features[:, 1, None]
+    return np.column_stack([margins, log_length, margins * log_length])
 
 
 def stack_prediction(bundle, texts):
