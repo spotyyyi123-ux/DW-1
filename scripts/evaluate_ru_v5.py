@@ -64,6 +64,8 @@ def score(model, frame, path):
 
 def run(root: Path, model_dir: Path):
     model = RussianDetector(model_dir)
+    if model.manifest.get("variant", "pretrained") != "pretrained":
+        raise ValueError("Для дообученной модели нужен отдельный протокол оценки адаптации")
     coat = pd.read_json(root / "coat.jsonl", lines=True)
     old = pd.read_parquet(root / "qwen_scores.parquet")
     # Тот же состав, что в Sprint 6, без удаления неудобных коротких текстов сверх прежнего фильтра.

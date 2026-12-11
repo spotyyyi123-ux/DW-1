@@ -104,3 +104,17 @@ def test_russian_filter():
     assert is_russian(TEXT)
     assert not is_russian("Привет!")
     assert not is_russian("English text without Cyrillic characters")
+
+
+def test_adapted_weights_keep_separate_provenance(model_dir):
+    training = model_dir / "training.json"
+    training.write_text('{"synthetic_fixture": true}', encoding="utf-8")
+    manifest_path = model_dir / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest.update(variant="coat-adapted", training_sha256=sha256(training))
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    actual = RussianDetector(model_dir).signal(TEXT)
+    assert actual["model_version"].startswith("ru-frida-coat-adapted@")
+    training.write_text('{"tampered": true}', encoding="utf-8")
+    with pytest.raises(ValueError, match="манифест дообучения"):
+        RussianDetector(model_dir)
