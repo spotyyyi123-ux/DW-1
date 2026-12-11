@@ -1,0 +1,8 @@
+{
+  "target_auc": 0.9,
+  "validation_rule": "Choose the best tree configuration within each recipe by development AUC. Compare the chosen recipes and an equal average of their margins on the same audited validation rows. Choose the highest AUC. Use char if tied.",
+  "calibration": "Refit one positive Platt calibration on audited validation for the selected recipe.",
+  "final": "Evaluate one fixed selected model on the pre-sampled, audited CoAT confirmation rows. Score the prior model on identical rows. No further fitting from confirmation outcomes.",
+  "old_PR19_test_observed": true,
+  "new_confirmation_observed_at_freeze": false
+}

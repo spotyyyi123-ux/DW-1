@@ -1,0 +1,17 @@
+{
+  "rule": "Jaccard >= .8 on 5 normalized word shingles with deterministic exact prefix search",
+  "validation_excluded": [
+    50530,
+    84918
+  ],
+  "confirmation_excluded": [
+    95058,
+    95063,
+    95540,
+    96669,
+    98668,
+    100083,
+    104262,
+    235454
+  ]
+}

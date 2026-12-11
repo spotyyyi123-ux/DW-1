@@ -33,6 +33,8 @@ else ifeq ($(QR),1)
 else ifeq ($(RU_WORD_CHAR),1)
 	$(PY) scripts/train_ru_detector.py --evaluate --out "$(RU_WORD_CHAR_OUT)"
 	$(PY) scripts/confirm_ru_detector.py --evaluate --run "$(RU_WORD_CHAR_OUT)"
+else ifeq ($(RU_STYLE),1)
+	PYTHONPATH=src $(PY) -m scripts.evaluate_ru_style --run "$(RU_STYLE_OUT)"
 else ifeq ($(IMAGES_V3),1)
 	$(PY) scripts/images_v3.py --predictions "$(IMAGE_V3_PREDICTIONS)" --baseline "$(IMAGE_V3_BASELINE)" --out "$(IMAGE_V3_OUT)"
 else ifeq ($(IMAGES_V2),1)
@@ -59,6 +61,7 @@ endif
 
 EVAL_OUT ?= data/runs/sprint3/campaigns/eval
 RU_WORD_CHAR_OUT ?= data/runs/ru-word-char-expanded
+RU_STYLE_OUT ?= data/runs/ru-style-stack-release
 IMAGE_PREDICTIONS ?= data/runs/sprint5/images/predictions.parquet
 IMAGE_V3_PREDICTIONS ?= data/runs/sprint6/images/predictions.parquet
 IMAGE_V3_BASELINE ?= data/runs/sprint5/images/predictions.parquet
