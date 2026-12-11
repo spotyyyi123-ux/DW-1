@@ -1,6 +1,7 @@
 """Дообучение RU-детектора на публичном CoAT только во внешней CUDA-среде."""
 from __future__ import annotations
 
+import argparse
 import json
 import random
 import subprocess
@@ -21,19 +22,27 @@ COAT_REVISION = "a2698e9e441144d39bedbc1d5812bb6351102d06"
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=Path("data/runs/ru-v5"))
+    parser.add_argument("--cap", type=int, default=10000)
+    parser.add_argument("--epochs", type=int, default=3)
+    parser.add_argument("--lr", type=float, default=2e-5)
+    parser.add_argument("--initial", type=Path)
+    args = parser.parse_args()
     if not torch.cuda.is_available():
         raise RuntimeError("Дообучение запускается только на внешнем GPU")
     seed = 20261211
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
-    root = Path("data/runs/ru-v5")
+    root = args.root
     raw = Path("data/raw/coat/binary")
     for split in ["train", "validation"]:
         hf_hub_download(repo_id="RussianNLP/coat", repo_type="dataset", revision=COAT_REVISION,
                         filename=f"binary/{split}-00000-of-00001.parquet",
                         local_dir=raw.parent, token=False)
-    subprocess.run([sys.executable, "scripts/prepare_ru_v5.py", "--raw", str(raw)], check=True)
+    subprocess.run([sys.executable, "scripts/prepare_ru_v5.py", "--raw", str(raw),
+                    "--out", str(root), "--cap", str(args.cap)], check=True)
     frame = pd.read_parquet(root / "coat_fresh.parquet")
     # Test не используется ни для выбора эпохи, ни для ранней остановки.
     train = frame[frame.split == "train"].reset_index(drop=True)
@@ -51,8 +60,9 @@ def main():
     tokenizer = AutoTokenizer.from_pretrained(REPO, revision=REVISION, token=False,
                                                trust_remote_code=False)
     model = AutoModelForSequenceClassification.from_pretrained(
-        REPO, revision=REVISION, use_safetensors=True, token=False,
-        trust_remote_code=False).to("cuda")
+        str(args.initial) if args.initial else REPO,
+        **({} if args.initial else dict(revision=REVISION, token=False)),
+        use_safetensors=True, trust_remote_code=False).to("cuda")
 
     def collate(rows):
         encoded = tokenizer([normalize(row["text"]) for row in rows], truncation=True,
@@ -64,11 +74,11 @@ def main():
                               shuffle=True, collate_fn=collate)
     val_loader = DataLoader(val[["text", "label"]].to_dict("records"), batch_size=32,
                             collate_fn=collate)
-    optimizer = torch.optim.AdamW(model.parameters(), lr=2e-5, weight_decay=0.01)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0.01)
     scaler = torch.amp.GradScaler("cuda")
     history, best = [], -1.0
     checkpoint = root / "checkpoint"
-    for epoch in range(3):
+    for epoch in range(args.epochs):
         model.train()
         for step, (inputs, labels) in enumerate(train_loader):
             optimizer.zero_grad(set_to_none=True)
@@ -116,7 +126,8 @@ def main():
     from onnxruntime.quantization import QuantType, quantize_dynamic
     quantize_dynamic(str(onnx_path), str(root / "adapted_int8.onnx"), weight_type=QuantType.QInt8)
     (root / "training.json").write_text(json.dumps(dict(
-        seed=seed, base_repo=REPO, base_revision=REVISION, epochs=3, lr=2e-5,
+        seed=seed, base_repo=REPO, base_revision=REVISION, epochs=args.epochs, lr=args.lr,
+        initial=str(args.initial) if args.initial else None,
         batch_size=16, max_length=512, history=history,
         selection="maximum validation AUC; test never used",
         n_train=len(train), n_validation=len(val), gpu=torch.cuda.get_device_name(0)), indent=2))

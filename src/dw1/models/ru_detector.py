@@ -49,6 +49,9 @@ class RussianDetector:
         manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
         if manifest.get("repo") != REPO or manifest.get("revision") != REVISION:
             raise ValueError("Неизвестная версия RU-модели")
+        variant = manifest.get("variant", "pretrained")
+        if variant not in {"pretrained", "coat-adapted"}:
+            raise ValueError("Неизвестный вариант RU-модели")
         for name in FILES:
             if sha256(directory / name) != manifest["sha256"].get(name):
                 raise ValueError(f"Повреждён файл RU-модели: {name}")
@@ -73,6 +76,11 @@ class RussianDetector:
             raise ValueError("Неизвестные входы ONNX")
         self.manifest = manifest
         self.version = VERSION
+        if variant == "coat-adapted":
+            training = directory / "training.json"
+            if sha256(training) != manifest.get("training_sha256"):
+                raise ValueError("Не совпадает манифест дообучения")
+            self.version = "ru-frida-coat-adapted@" + manifest["sha256"]["model.onnx"][:16]
         self.calibration = None
         calibration = directory / "calibration.json"
         if calibration.is_file():
@@ -122,6 +130,7 @@ class RussianDetector:
                             calibration_source=(self.calibration["source"]
                                                 if self.calibration else None),
                             scope="general_ru_text_not_validated_on_emails",
+                            variant=self.manifest.get("variant", "pretrained"),
                             model_version=self.version))])
 
 

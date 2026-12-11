@@ -14,7 +14,7 @@ from dw1.models.ru_detector import sha256, utf8_console
 COAT_REVISION = "a2698e9e441144d39bedbc1d5812bb6351102d06"
 
 
-def prepare(raw: Path, legacy: Path, out: Path):
+def prepare(raw: Path, legacy: Path, out: Path, cap=10000):
     excluded = set(json.loads(legacy.read_text(encoding="utf-8")))
     train = clean_exact(pd.read_parquet(raw / "train-00000-of-00001.parquet"))
     train = train[~train.id.isin(excluded)].copy()
@@ -23,10 +23,11 @@ def prepare(raw: Path, legacy: Path, out: Path):
     fresh = clean_exact(pd.read_parquet(raw / "validation-00000-of-00001.parquet"))
     fresh = fresh[~fresh.id.isin(excluded)].assign(split="test")
     parts = []
-    for frame, split, cap in [(train, "train", 10000), (train, "validation", 1000),
+    for frame, split, limit in [(train, "train", cap), (train, "validation", 1000),
                               (fresh, "test", 1000)]:
         selected = frame[frame.split == split]
-        parts.append(selected.groupby("label", group_keys=False).sample(n=cap, random_state=20261211))
+        parts.append(selected.groupby("label", group_keys=False).sample(
+            n=limit, random_state=20261211))
     frame = clean_exact(pd.concat(parts, ignore_index=True))
     frame, removed = remove_near_leaks(frame.reset_index(drop=True))
     frame["group_id"] = frame.text.map(fingerprint)
@@ -53,8 +54,9 @@ def main():
     parser.add_argument("--raw", type=Path, required=True)
     parser.add_argument("--legacy-ids", type=Path, default=Path("reports/ru-v5/legacy_ids.json"))
     parser.add_argument("--out", type=Path, default=Path("data/runs/ru-v5"))
+    parser.add_argument("--cap", type=int, default=10000)
     args = parser.parse_args()
-    prepare(args.raw, args.legacy_ids, args.out)
+    prepare(args.raw, args.legacy_ids, args.out, args.cap)
 
 
 if __name__ == "__main__":
