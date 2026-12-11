@@ -1,0 +1,25 @@
+{
+  "trials": [
+    {
+      "candidate": "linear_0.01",
+      "validation_auc": 0.800905
+    },
+    {
+      "candidate": "linear_0.1",
+      "validation_auc": 0.823782
+    },
+    {
+      "candidate": "linear_1",
+      "validation_auc": 0.799898
+    },
+    {
+      "candidate": "nb_0.1",
+      "validation_auc": 0.82083
+    },
+    {
+      "candidate": "nb_1",
+      "validation_auc": 0.8196509999999999
+    }
+  ],
+  "chosen": 1
+}

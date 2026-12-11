@@ -1,0 +1,7 @@
+{
+  "candidate_grid": "linear C .01/.1/1; supervised NB-weighted linear C .1/1",
+  "choose": "Compare expanded best validation AUC with pilot validation AUC .794325; ties pilot",
+  "pilot_test_observed": true,
+  "selection_uses_test": false,
+  "final_confirmation": "2000 additional official-validation texts, fixed seed20261218; exclude all prior population IDs/exact/near duplicates; one evaluation after validation selection, no retuning"
+}

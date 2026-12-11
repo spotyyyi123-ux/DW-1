@@ -1,0 +1,7 @@
+{
+  "pytest": "172 passed",
+  "ruff": "passed",
+  "mypy_src": "45 files passed",
+  "mypy_with_new_scripts": "47 files passed with follow-imports=silent (legacy prepare_w1 has unrelated type errors)",
+  "integration": "integration_check.json"
+}

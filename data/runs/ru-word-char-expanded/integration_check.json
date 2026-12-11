@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "message_id": "coat-104227",
+      "absolute_error": 0.0,
+      "intent_unchanged": true
+    },
+    {
+      "message_id": "coat-236428",
+      "absolute_error": 0.0,
+      "intent_unchanged": true
+    },
+    {
+      "message_id": "coat-9994",
+      "absolute_error": 0.0,
+      "intent_unchanged": true
+    },
+    {
+      "message_id": "coat-235855",
+      "absolute_error": 0.0,
+      "intent_unchanged": true
+    },
+    {
+      "message_id": "coat-101224",
+      "absolute_error": 0.0,
+      "intent_unchanged": true
+    },
+    {
+      "message_id": "coat-102418",
+      "absolute_error": 0.0,
+      "intent_unchanged": true
+    }
+  ],
+  "validation_and_test_unchanged": true
+}

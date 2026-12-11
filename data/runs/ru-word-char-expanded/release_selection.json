@@ -1,0 +1,9 @@
+{
+  "selected": "expanded",
+  "validation_only": true,
+  "pilot_validation_auc": 0.794325,
+  "expanded": {
+    "candidate": "linear_0.1",
+    "validation_auc": 0.823782
+  }
+}
