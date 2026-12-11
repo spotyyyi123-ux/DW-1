@@ -1,0 +1,58 @@
+{
+  "dataset": "RussianNLP/coat",
+  "audit": {
+    "revision": "a2698e9e441144d39bedbc1d5812bb6351102d06",
+    "seed": 20261216,
+    "seen_test_ids_excluded": 11992,
+    "legacy_ids_excluded": 600,
+    "near_duplicates_removed": 9,
+    "input_sha256": {
+      "coat-train.parquet": "6a4df1b6fd9aeebb29157d731ab3bfe697b4a6fe68a9115e93fbd0263f52ab2d",
+      "coat-validation.parquet": "369844cd5ee46ffabbdf0bbbc1617ac89a298b637dd2d87bd4663aa0f6a3a506",
+      "prior-1": "09431fb5efe541cdaa33c26c11f0298a8e83966523b446548d68d28a2a2197f0",
+      "prior-2": "9776c7c11396ddfe0074069cc476699ac35aab3949835ee5605405b1ff3329ad",
+      "prior-3": "f6086178863850e9312eb5081d840dab08f4bb2b0adba373e3f68464d73ce7fd",
+      "prior-4": "5cf343ad4b755ae4b70c9e923f9e89db9437d45b98d9975259199bd5410d7f4c",
+      "prior-5": "56c376ed40e35d2f13ce852d2c325df9581f367ef4bbcbe0d63c1462d6bf5f81"
+    }
+  },
+  "split_counts": {
+    "selection": 1595,
+    "stack": 3000,
+    "test": 4396,
+    "train": 44000
+  },
+  "validation_auc": {
+    "expanded_reference": 0.8842877358490566,
+    "lexical_reference": 0.892938679245283,
+    "linear": 0.902119496855346,
+    "tree": 0.8988427672955974,
+    "surprisal_only": 0.5418286163522013
+  },
+  "selected_on_validation": "linear",
+  "target_auc": 0.9,
+  "target_met": false,
+  "test": {
+    "surprisal": {
+      "roc_auc": 0.8955011177347243,
+      "f1_at_0_5": 0.8009153318077803,
+      "brier": 0.13135182933713005
+    },
+    "lexical_reference": {
+      "roc_auc": 0.8977510763371418,
+      "f1_at_0_5": 0.7934349355216882,
+      "brier": 0.12979859372652292
+    },
+    "expanded_reference": {
+      "roc_auc": 0.8797868024507368,
+      "f1_at_0_5": 0.7772093023255814,
+      "brier": 0.14096379330133743
+    }
+  },
+  "causal_files": {
+    "tokenizer.json": "bace5a9e4a9ef304608936eec1147d02b6735a32479dc7116e9b5f87363f307d",
+    "onnx/model_quantized.onnx": "a555000211c440f8e907627b572b74c5548870a8706fca9edf7a5cc169e232d2"
+  },
+  "predictions_sha256": "57182cdacc257fbf988032170b941368d9b853b0feba3e0ddb17012d4cbd6a62",
+  "model_sha256": "d74dcd42c753c8683d719b8b68911ffe221424ca58dbea0ba98f00b4ed1b2ddd"
+}
