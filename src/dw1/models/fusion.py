@@ -258,16 +258,22 @@ def fuse(signals: dict) -> dict:
     # Если экстрактор body_text дал вероятность от обученной модели — она
     # точнее эвристического голосования, используем её как компоненту оси.
     # Калиброванный RU-ансамбль не выдаём за Fast-DetectGPT.
-    calibrated_models = {"fast-detectgpt", "ru-ensemble"}
-    llm_signal = flags.get("ru_ensemble", flags.get("fast_detectgpt"))
+    calibrated_models = {"fast-detectgpt", "ru-ensemble", "ru-cpu-coat-stack-v1"}
+    model_names = {
+        "ru_ensemble": "ru-ensemble",
+        "fast_detectgpt": "fast-detectgpt",
+        "ru_cpu_ensemble": "ru-cpu-coat-stack-v1",
+    }
+    llm_key = next((key for key in model_names if key in flags), "")
+    llm_signal = flags.get(llm_key)
     if isinstance(llm_signal, dict):
         llm_p = llm_signal.get("p_ai")
         if isinstance(llm_p, (int, float)) and 0.0 <= float(llm_p) <= 1.0:
             prov_axis["components"]["ai"] = round(float(llm_p), 4)
-            prov_axis["components"]["model"] = (
-                "ru-ensemble" if "ru_ensemble" in flags else "fast-detectgpt"
-            )
+            prov_axis["components"]["model"] = model_names[llm_key]
             prov_axis["components"]["llm_language"] = llm_signal.get("language")
+            if llm_key == "ru_cpu_ensemble":
+                prov_axis["components"]["calibration_scope"] = llm_signal.get("calibration_scope")
 
     model_p_ai = flags.get("model_p_ai")
     if (
