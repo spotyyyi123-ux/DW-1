@@ -36,6 +36,8 @@ else ifeq ($(IMAGES_V2),1)
 	$(PY) scripts/images_v2.py --predictions "$(IMAGE_PREDICTIONS)" --out "$(IMAGE_EVAL_OUT)"
 else ifeq ($(VISUAL_V2),1)
 	$(PY) scripts/validate_sprint5.py --out "$(VISUAL_EVAL_OUT)"
+else ifeq ($(RU_CPU),1)
+	PYTHONPATH=src $(PY) scripts/evaluate_ru_v5_cpu.py --raw "$(RU_V5_RAW)" --model-dir "$(RU_V5_MODEL)" --out "$(RU_V5_OUT)"
 else
 ifeq ($(REVIEW_PACKAGE),)
 ifeq ($(LLM),6)
@@ -55,6 +57,9 @@ endif
 endif
 
 EVAL_OUT ?= data/runs/sprint3/campaigns/eval
+RU_V5_RAW ?= data/raw/coat
+RU_V5_MODEL ?= data/models/ru-v5
+RU_V5_OUT ?= data/runs/ru-v5/cpu-evaluation
 IMAGE_PREDICTIONS ?= data/runs/sprint5/images/predictions.parquet
 IMAGE_V3_PREDICTIONS ?= data/runs/sprint6/images/predictions.parquet
 IMAGE_V3_BASELINE ?= data/runs/sprint5/images/predictions.parquet
