@@ -1,0 +1,126 @@
+{
+  "model_version": "ru-mini-frida-onnx@2dad4ea50f8b2c5eb3b08d64c2472ba52bab179c",
+  "model": {
+    "repo": "toiletsandpaper/russian-ai-text-detector-mini-frida",
+    "revision": "2dad4ea50f8b2c5eb3b08d64c2472ba52bab179c",
+    "license": "MIT",
+    "sha256": {
+      "model.onnx": "bbdaadb7ebd2301143dcaff61023f68386693fdc7683d6acdfc3d538853d1ce9",
+      "tokenizer.json": "b6a9f282c732603652189b1fc2f32a2e2578b43927c5cf44a2e3585631419bb0",
+      "inference.json": "12778b46972075ecd01e73d260fb658e255021aef64c3e0555fa471d088391d7",
+      "config.json": "631e808e4354860e5fe0b5feb81c433a16d1f64abbcfea7311c4a0217e4f6887",
+      "README.md": "ba8e0973c3ad41af50fd45c2a95be32b48eecf5cff0857ce35d00a0a1fe08290"
+    }
+  },
+  "metrics": {
+    "coat_legacy": {
+      "raw": {
+        "n": 158,
+        "roc_auc": 0.6094276094276094,
+        "accuracy": 0.5759493670886076,
+        "f1": 0.5179856115107914,
+        "ece": 0.3816430693372257,
+        "false_positive_rate": 0.2857142857142857,
+        "confusion_matrix": [
+          [
+            55,
+            22
+          ],
+          [
+            45,
+            36
+          ]
+        ]
+      },
+      "calibrated": {
+        "n": 158,
+        "roc_auc": 0.6094276094276094,
+        "accuracy": 0.569620253164557,
+        "f1": 0.5277777777777778,
+        "ece": 0.062097868863836087,
+        "false_positive_rate": 0.3246753246753247,
+        "confusion_matrix": [
+          [
+            52,
+            25
+          ],
+          [
+            43,
+            38
+          ]
+        ]
+      },
+      "ci95": {
+        "roc_auc": [
+          0.5189552408325829,
+          0.6959261873073691
+        ],
+        "ece": [
+          0.03469775115936623,
+          0.1507112908023046
+        ]
+      },
+      "n_calibration": 158,
+      "target_met": false
+    },
+    "llmtrace": {
+      "raw": {
+        "n": 2000,
+        "roc_auc": 0.992426,
+        "accuracy": 0.9355,
+        "f1": 0.9384835479256081,
+        "ece": 0.05829998886436316,
+        "false_positive_rate": 0.113,
+        "confusion_matrix": [
+          [
+            887,
+            113
+          ],
+          [
+            16,
+            984
+          ]
+        ]
+      },
+      "calibrated": {
+        "n": 2000,
+        "roc_auc": 0.992426,
+        "accuracy": 0.953,
+        "f1": 0.9540566959921799,
+        "ece": 0.036928173077478935,
+        "false_positive_rate": 0.07,
+        "confusion_matrix": [
+          [
+            930,
+            70
+          ],
+          [
+            24,
+            976
+          ]
+        ]
+      },
+      "ci95": {
+        "roc_auc": [
+          0.9891533189015772,
+          0.9950463917133835
+        ],
+        "ece": [
+          0.02987276973050299,
+          0.04509296668967571
+        ]
+      },
+      "n_calibration": 1000,
+      "target_met": true
+    }
+  },
+  "protocol": "fixed external model; Platt on validation; threshold 0.5; test only report",
+  "platform": "ONNX CPU: Windows/Linux/macOS",
+  "ru_emails_evaluated": false,
+  "hashes": {
+    "coat.jsonl": "f290f457e7be4d2d28050923c7609f82550b65bfc9f6afb811badc87941cdffc",
+    "qwen_scores.parquet": "7cb7a1f2019700bc0d65ef7a2090a1e41a481440ae1f787a4cb374bcb44a4d83",
+    "llmtrace_holdout.parquet": "18c0e59d785d681e7267e58e22f8d4f64a6330c6cff6cbe541a6e8514572f8b6",
+    "predictions.parquet": "cd049914af59cdbea73639f4a9bb0f3f51f8b26e3c44c318f1ed95d636288a01"
+  }
+}

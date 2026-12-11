@@ -1,0 +1,6 @@
+{
+  "legacy_text_overlap_with_new_train": 0,
+  "llmtrace_test_text_overlap_with_new_train": 0,
+  "train_test_group_overlap": 0,
+  "method": "exact full-text SHA-256 and declared fingerprint groups; not a guarantee against semantic paraphrases"
+}

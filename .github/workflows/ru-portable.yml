@@ -1,0 +1,20 @@
+name: RU detector portability
+on: [push, pull_request]
+jobs:
+  ru-cpu:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e ".[dev,ru]"
+      - run: python -m pytest tests/test_ru_detector.py -q
+        env:
+          PYTHONPATH: src
+      - run: python scripts/fetch_ru_detector.py
+      - run: python -m dw1.models.ru_detector --text-file examples/ru_demo.txt

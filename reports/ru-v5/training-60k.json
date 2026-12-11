@@ -1,0 +1,24 @@
+{
+  "seed": 20261211,
+  "base_repo": "toiletsandpaper/russian-ai-text-detector-mini-frida",
+  "base_revision": "2dad4ea50f8b2c5eb3b08d64c2472ba52bab179c",
+  "epochs": 2,
+  "lr": 1e-05,
+  "initial": "data/runs/ru-v5/checkpoint",
+  "batch_size": 16,
+  "max_length": 512,
+  "history": [
+    {
+      "epoch": 1,
+      "validation_auc": 0.8845778894472361
+    },
+    {
+      "epoch": 2,
+      "validation_auc": 0.8892170854271357
+    }
+  ],
+  "selection": "maximum validation AUC; test never used",
+  "n_train": 60000,
+  "n_validation": 1995,
+  "gpu": "Tesla T4"
+}

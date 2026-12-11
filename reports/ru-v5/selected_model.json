@@ -1,0 +1,10 @@
+{
+  "selected": "coat_60k",
+  "validation_auc": {
+    "coat_20k": 0.8622341708542713,
+    "coat_60k": 0.8868954773869346
+  },
+  "n_common_validation": 1995,
+  "common_validation_ids_sha256": "b2b78f7d7ca31949aa78036ae86cdc1011a8c925e94f961c7c3ce0be34afc6e9",
+  "rule": "max validation AUC; test labels not consulted"
+}

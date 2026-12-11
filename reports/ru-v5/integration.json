@@ -1,0 +1,9 @@
+{
+  "message": "synthetic_unlabelled_integration_only",
+  "new_text_not_in_legacy_cache": true,
+  "intent_unchanged": true,
+  "evidence_schema": "valid",
+  "provenance_model": "ru-onnx",
+  "p_ai": 0.9612,
+  "elapsed_seconds": 0.21276420800131746
+}

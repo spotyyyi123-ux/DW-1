@@ -1,0 +1,8 @@
+{
+  "coefficient": 0.5765152500124423,
+  "intercept": -1.878362812749263,
+  "model_sha256": "bbdaadb7ebd2301143dcaff61023f68386693fdc7683d6acdfc3d538853d1ce9",
+  "source": "llmtrace",
+  "method": "Platt(validation)",
+  "n_validation": 1000
+}

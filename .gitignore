@@ -11,6 +11,7 @@ venv/
 
 # Данные и артефакты (обновляются скриптами; в git только datasheet.csv и splits.yaml)
 data/raw/
+data/models/
 data/runs/
 data/processed/
 reports/

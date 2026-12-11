@@ -38,7 +38,12 @@ else ifeq ($(VISUAL_V2),1)
 	$(PY) scripts/validate_sprint5.py --out "$(VISUAL_EVAL_OUT)"
 else
 ifeq ($(REVIEW_PACKAGE),)
-ifeq ($(LLM),6)
+ifeq ($(RU_ADAPT),1)
+	PYTHONPATH=src $(PY) scripts/evaluate_ru_adaptation.py
+	PYTHONPATH=src $(PY) scripts/report_ru_v5.py
+else ifeq ($(RU),1)
+	PYTHONPATH=src $(PY) scripts/evaluate_ru_v5.py
+else ifeq ($(LLM),6)
 	PYTHONPATH=src $(PY) scripts/evaluate_sprint6_ru.py $(if $(RUBERT),--with-rubert,)
 else ifeq ($(LLM),5)
 	PYTHONPATH=src $(PY) scripts/evaluate_sprint5_ru.py

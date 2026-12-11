@@ -1,0 +1,278 @@
+{
+  "selection": {
+    "selected": "coat_60k",
+    "validation_auc": {
+      "coat_20k": 0.8622341708542713,
+      "coat_60k": 0.8868954773869346
+    },
+    "n_common_validation": 1995,
+    "common_validation_ids_sha256": "b2b78f7d7ca31949aa78036ae86cdc1011a8c925e94f961c7c3ce0be34afc6e9",
+    "rule": "max validation AUC; test labels not consulted"
+  },
+  "model_version": "ru-frida-coat-adapted@ea3e6c8f9d6a92f0:platt-e3c83c0a7a99",
+  "model": {
+    "repo": "toiletsandpaper/russian-ai-text-detector-mini-frida",
+    "revision": "2dad4ea50f8b2c5eb3b08d64c2472ba52bab179c",
+    "variant": "coat-adapted",
+    "license": "MIT",
+    "training_sha256": "a06ae2e70c329eeba2614548dfa3607ae31483a1d9e8880d32682559a3dbd04d",
+    "sha256": {
+      "model.onnx": "ea3e6c8f9d6a92f0f06e28bc77f116bf2c51c5dfec94204cb2d778225b979789",
+      "tokenizer.json": "b6a9f282c732603652189b1fc2f32a2e2578b43927c5cf44a2e3585631419bb0",
+      "inference.json": "938768418188e38989bead986c6889cef2e097cd5ef3c9add8834daf5e78b2e3",
+      "config.json": "631e808e4354860e5fe0b5feb81c433a16d1f64abbcfea7311c4a0217e4f6887",
+      "README.md": "5972b7ca62b026268e94234179995282208eca876ec4ce88091cd0f50bd4a679"
+    },
+    "archive_sha256": "95e9d0503f018dc0ad85ede1c59ea6b3b53c84cfc0f30807a00f7f704ae2802c",
+    "split_sha256": "61e53903952de2c35a072450dab581a2d07d1d84bb36e285dbf55a16cbc96121"
+  },
+  "calibration": {
+    "coefficient": 0.6085956674482581,
+    "intercept": -0.0721888932885374,
+    "model_sha256": "ea3e6c8f9d6a92f0f06e28bc77f116bf2c51c5dfec94204cb2d778225b979789",
+    "source": "coat_fresh_validation",
+    "method": "Platt(validation)",
+    "n_validation": 1995
+  },
+  "metrics": {
+    "coat_fresh": {
+      "raw": {
+        "n": 2000,
+        "roc_auc": 0.8823199999999999,
+        "accuracy": 0.787,
+        "f1": 0.780638516992791,
+        "ece": 0.06778810025838773,
+        "false_positive_rate": 0.184,
+        "confusion_matrix": [
+          [
+            816,
+            184
+          ],
+          [
+            242,
+            758
+          ]
+        ]
+      },
+      "calibrated": {
+        "n": 2000,
+        "roc_auc": 0.8823199999999999,
+        "accuracy": 0.7885,
+        "f1": 0.7774855339295108,
+        "ece": 0.02160374525376165,
+        "false_positive_rate": 0.162,
+        "confusion_matrix": [
+          [
+            838,
+            162
+          ],
+          [
+            261,
+            739
+          ]
+        ]
+      },
+      "ci95": {
+        "roc_auc": [
+          0.8683914380210657,
+          0.8959957964866001
+        ],
+        "ece": [
+          0.018087350495846904,
+          0.0428387182853781
+        ]
+      }
+    },
+    "coat_legacy": {
+      "raw": {
+        "n": 158,
+        "roc_auc": 0.9140612473945807,
+        "accuracy": 0.8291139240506329,
+        "f1": 0.8301886792452831,
+        "ece": 0.07575713508801976,
+        "false_positive_rate": 0.15584415584415584,
+        "confusion_matrix": [
+          [
+            65,
+            12
+          ],
+          [
+            15,
+            66
+          ]
+        ]
+      },
+      "calibrated": {
+        "n": 158,
+        "roc_auc": 0.9140612473945807,
+        "accuracy": 0.8354430379746836,
+        "f1": 0.8333333333333334,
+        "ece": 0.054740115146037584,
+        "false_positive_rate": 0.12987012987012986,
+        "confusion_matrix": [
+          [
+            67,
+            10
+          ],
+          [
+            16,
+            65
+          ]
+        ]
+      },
+      "ci95": {
+        "roc_auc": [
+          0.8691690079587265,
+          0.9530101715578763
+        ],
+        "ece": [
+          0.04520541357978421,
+          0.12089182239772034
+        ]
+      }
+    },
+    "llmtrace_transfer": {
+      "raw": {
+        "n": 2000,
+        "roc_auc": 0.88475,
+        "accuracy": 0.818,
+        "f1": 0.814663951120163,
+        "ece": 0.13191374921338256,
+        "false_positive_rate": 0.164,
+        "confusion_matrix": [
+          [
+            836,
+            164
+          ],
+          [
+            200,
+            800
+          ]
+        ]
+      },
+      "calibrated": {
+        "n": 2000,
+        "roc_auc": 0.88475,
+        "accuracy": 0.8195,
+        "f1": 0.8151561699948797,
+        "ece": 0.09464522169574219,
+        "false_positive_rate": 0.157,
+        "confusion_matrix": [
+          [
+            843,
+            157
+          ],
+          [
+            204,
+            796
+          ]
+        ]
+      },
+      "ci95": {
+        "roc_auc": [
+          0.8704514029930689,
+          0.8988463392241279
+        ],
+        "ece": [
+          0.08334408220691124,
+          0.11347279500146194
+        ]
+      }
+    },
+    "pretrained_coat_fresh": {
+      "raw": {
+        "n": 2000,
+        "roc_auc": 0.6469389999999999,
+        "accuracy": 0.6095,
+        "f1": 0.5869910100475939,
+        "ece": 0.3272031727951815,
+        "false_positive_rate": 0.336,
+        "confusion_matrix": [
+          [
+            664,
+            336
+          ],
+          [
+            445,
+            555
+          ]
+        ]
+      },
+      "calibrated": {
+        "n": 2000,
+        "roc_auc": 0.6469389999999999,
+        "accuracy": 0.605,
+        "f1": 0.5961145194274029,
+        "ece": 0.018958823528523773,
+        "false_positive_rate": 0.373,
+        "confusion_matrix": [
+          [
+            627,
+            373
+          ],
+          [
+            417,
+            583
+          ]
+        ]
+      }
+    },
+    "linear_coat_fresh": {
+      "raw": {
+        "n": 2000,
+        "roc_auc": 0.796766,
+        "accuracy": 0.7105,
+        "f1": 0.6979655712050078,
+        "ece": 0.030833808799889638,
+        "false_positive_rate": 0.248,
+        "confusion_matrix": [
+          [
+            752,
+            248
+          ],
+          [
+            331,
+            669
+          ]
+        ]
+      },
+      "calibrated": {
+        "n": 2000,
+        "roc_auc": 0.796766,
+        "accuracy": 0.7125,
+        "f1": 0.6972090573986308,
+        "ece": 0.028868286249937515,
+        "false_positive_rate": 0.237,
+        "confusion_matrix": [
+          [
+            763,
+            237
+          ],
+          [
+            338,
+            662
+          ]
+        ]
+      }
+    }
+  },
+  "emails_evaluated": false,
+  "paired_auc_delta_ci95": {
+    "vs_pretrained": [
+      0.21213648997187318,
+      0.2595891952237734
+    ],
+    "vs_linear": [
+      0.06788555439743914,
+      0.1017307370045847
+    ]
+  },
+  "fresh_target_met": false,
+  "legacy_target_met": true,
+  "pretrained_reference": "reports/ru-v5/metrics.json",
+  "hashes": {
+    "small_data": "56de77c20606789469e5838d39d6ab5976e27d8b4f86c3c7b51e930b394556e2",
+    "large_data": "80b7b4b48f4bd8504bb23f139aefaabe668ba9f87ce061ae9e93990b675350a2",
+    "predictions": "4aa81f3ab32e314d94db2ce91ebf0c224b3000596b652da6eda7039747aa11bb"
+  }
+}
