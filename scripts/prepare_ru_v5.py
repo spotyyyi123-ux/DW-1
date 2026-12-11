@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+from importlib.metadata import version
 from pathlib import Path
 
 import pandas as pd
@@ -15,6 +16,8 @@ COAT_REVISION = "a2698e9e441144d39bedbc1d5812bb6351102d06"
 
 
 def prepare(raw: Path, legacy: Path, out: Path, cap=10000):
+    if version("datasketch") != "1.6.5":
+        raise ValueError("Для воспроизведения LSH установите datasketch==1.6.5")
     excluded = set(json.loads(legacy.read_text(encoding="utf-8")))
     train = clean_exact(pd.read_parquet(raw / "train-00000-of-00001.parquet"))
     train = train[~train.id.isin(excluded)].copy()
@@ -38,6 +41,7 @@ def prepare(raw: Path, legacy: Path, out: Path, cap=10000):
     target = out / "coat_fresh.parquet"
     frame.drop(columns="fingerprint").to_parquet(target, index=False)
     manifest = dict(seed=20261211, dataset="RussianNLP/coat", revision=COAT_REVISION,
+                    datasketch_version=version("datasketch"),
                     license="Apache-2.0", excluded_legacy_ids=len(excluded),
                     cross_split_near_duplicates_removed=removed,
                     counts=frame.groupby(["split", "label"]).size().rename("n")

@@ -93,6 +93,19 @@ CI (GitHub Actions) гоняет ruff + mypy + pytest на каждый push.
 
 ## Документация
 
+Русский CPU-детектор (Windows/Linux/macOS):
+
+```console
+python -m pip install -e ".[ru]"
+python scripts/fetch_ru_detector.py
+python -m dw1.models.ru_detector --text-file examples/ru_demo.txt
+```
+
+После скачивания работает локально без GPU и Colab.
+[Итоговые RU-результаты](reports/ru-v5/report.md) и
+[варианты модели, установка и воспроизведение](docs/notes/ru-v5.md).
+Результаты LLMTrace и CoAT оцениваются отдельно; единый порог качества для любой почты не заявлен.
+
 - [SPEC.md](docs/SPEC.md) — ТЗ, архитектура, контракты, метрики;
 - [SPRINT-2.md](docs/SPRINT-2.md) — закрытый спринт; [SPRINT-3.md](docs/SPRINT-3.md) — план;
 - [sprint2-report.md](docs/sprint2-report.md) — отчёт Sprint 2 (текст + шпаргалка);

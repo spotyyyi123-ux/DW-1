@@ -13,6 +13,7 @@ from sklearn.metrics import accuracy_score, confusion_matrix, f1_score, roc_auc_
 from threadpoolctl import threadpool_limits
 
 from dw1.eval.llm_calibration import expected_calibration_error
+from dw1.models.llm_detectors import text_hash
 from dw1.models.ru_detector import VERSION, RussianDetector, sha256, utf8_console
 
 
@@ -44,12 +45,16 @@ def intervals(frame, p):
 
 
 def score(model, frame, path):
+    if not frame.text.map(text_hash).equals(frame.text_sha256):
+        raise ValueError("SHA-256 не соответствует исходному тексту")
+    metadata = frame.drop(columns="text").reset_index(drop=True)
     if path.is_file():
         cached = pd.read_parquet(path)
         if (cached.attrs.get("model_sha256") == model.manifest["sha256"]["model.onnx"]
-                and cached.text_sha256.tolist() == frame.text_sha256.tolist()):
+                and set(metadata.columns) <= set(cached.columns)
+                and cached[metadata.columns].reset_index(drop=True).equals(metadata)):
             return cached
-    output = frame.drop(columns="text").copy()
+    output = metadata.copy()
     values = []
     start = time.monotonic()
     for i in range(0, len(frame), 8):

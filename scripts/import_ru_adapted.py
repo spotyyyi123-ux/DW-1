@@ -33,8 +33,22 @@ def import_model(archive: Path, expected: str, base: Path, out: Path, benchmark:
         for name in allowed:
             (out / name).write_bytes(z.read(name))
     for name in FILES:
-        if name != "model.onnx":
+        if name not in {"model.onnx", "README.md"}:
             shutil.copy2(base / name, out / name)
+    inference = json.loads((out / "inference.json").read_text(encoding="utf-8"))
+    inference["weights"] = "int8"
+    (out / "inference.json").write_text(json.dumps(inference, ensure_ascii=False, indent=2),
+                                         encoding="utf-8")
+    shutil.copy2(base / "README.md", out / "UPSTREAM_MODEL_CARD.md")
+    (out / "README.md").write_text(
+        "# DW-1 · CoAT-adapted mini-frida\n\n"
+        f"Base: {REPO}@{REVISION}, MIT.\n"
+        f"Additional CoAT training: {training['n_train']} examples; "
+        f"validation: {training['n_validation']}.\n"
+        "These are modified weights. Upstream benchmark scores do not describe this export.\n"
+        "See training.json and reports/ru-v5/adaptation_report.md for measured results.\n"
+        "The upstream model card and its license declaration are retained in "
+        "UPSTREAM_MODEL_CARD.md.\n", encoding="utf-8")
     manifest = dict(repo=REPO, revision=REVISION, variant="coat-adapted", license="MIT",
                     training_sha256=sha256(out / "training.json"),
                     sha256={name: sha256(out / name) for name in FILES},

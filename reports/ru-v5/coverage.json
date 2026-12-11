@@ -1,0 +1,10 @@
+{
+  "llmtrace": {
+    "n_model_test": 2000,
+    "n_body_path_eligible": 1983
+  },
+  "coat_fresh": {
+    "n_model_test": 2000,
+    "n_body_path_eligible": 2000
+  }
+}

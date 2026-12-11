@@ -1,0 +1,8 @@
+{
+  "coefficient": 0.6085956674482581,
+  "intercept": -0.0721888932885374,
+  "model_sha256": "ea3e6c8f9d6a92f0f06e28bc77f116bf2c51c5dfec94204cb2d778225b979789",
+  "source": "coat_fresh_validation",
+  "method": "Platt(validation)",
+  "n_validation": 1995
+}

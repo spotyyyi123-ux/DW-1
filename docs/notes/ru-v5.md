@@ -82,9 +82,29 @@ CUDA GPU. Готовится 20 000 train-текстов, отдельная val
 test 2000 из исходной validation CoAT. Старые 600 ID исключены из обучения.
 Точные и приближённые межчастные повторы удаляются; исходные группы вариантов
 CoAT неизвестны, поэтому полной гарантии отсутствия тематической утечки нет.
-3 эпохи, AdamW 2e-5, batch 16, 512 токенов; лучший шаг выбирается только по validation.
+Первый этап: 3 эпохи, AdamW 2e-5 на 20 000 train. Затем 2 эпохи с lr=1e-5 на 60 000 train, начиная с первого checkpoint. Batch 16, 512 токенов; лучший шаг выбирается только по validation.
 Экспорт ONNX предназначен для того же кроссплатформенного CPU-контура.
-Статус и фактические результаты этого эксперимента указаны в отчёте.
+Сгенерированный результат: [adaptation_report.md](../../reports/ru-v5/adaptation_report.md).
+Готовый LLMTrace-вариант остаётся умолчанием: CoAT-адаптация ухудшила перенос на современные LLMTrace-тексты.
+Для CoAT-варианта нужен импортированный каталог `data/models/ru-v5-coat-large/`.
+
+```console
+python scripts/import_ru_adapted.py --archive ПУТЬ_К_60K_ZIP --sha256 ХЭШ_ИЗ_COLAB --out data/models/ru-v5-coat-large --benchmark data/runs/ru-v5-large/coat_fresh.parquet
+python -m dw1.models.ru_detector --model-dir data/models/ru-v5-coat-large --text-file examples/ru_demo.txt
+```
+
+Для воспроизведения CoAT-подготовки сначала `python -m pip install datasketch==1.6.5`.
+Это фиксирует приближённое удаление похожих строк между split: версия 2.0 может дать другой состав.
+
+```console
+python scripts/prepare_ru_v5.py --raw data/raw/coat/binary --out data/runs/ru-v5-large --cap 30000
+make eval RU_ADAPT=1 PY=python
+```
+
+Без make: `python scripts/evaluate_ru_adaptation.py`, затем `python scripts/report_ru_v5.py`.
+Оценка сверяет локальные ID/метки/split с архивом Colab, проверенным по SHA-256 до импорта.
+Оба CPU-экспорта сравниваются на общей validation; только затем открываются test-метрики.
+Старый CoAT даёт AUC выше 0.9, свежий тест остаётся ниже 0.9 — эти результаты не смешиваются.
 
 ## Границы результата
 

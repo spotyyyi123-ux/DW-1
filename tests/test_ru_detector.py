@@ -3,6 +3,9 @@ from __future__ import annotations
 
 import base64
 import json
+import os
+import subprocess
+import sys
 
 import numpy as np
 import pytest
@@ -118,3 +121,15 @@ def test_adapted_weights_keep_separate_provenance(model_dir):
     training.write_text('{"tampered": true}', encoding="utf-8")
     with pytest.raises(ValueError, match="манифест дообучения"):
         RussianDetector(model_dir)
+
+
+def test_cli_handles_non_utf8_windows_console(model_dir, tmp_path):
+    text = tmp_path / "input.txt"
+    text.write_text("An English text for the unsupported language response.", encoding="utf-8")
+    env = dict(os.environ, PYTHONIOENCODING="cp1252")
+    result = subprocess.run([sys.executable, "-m", "dw1.models.ru_detector",
+                             "--model-dir", str(model_dir), "--text-file", str(text)],
+                            capture_output=True, check=True, env=env)
+    actual = json.loads(result.stdout.decode("utf-8"))
+    assert actual["label"] == "unknown"
+    assert actual["reason"] == "нужен русский текст"

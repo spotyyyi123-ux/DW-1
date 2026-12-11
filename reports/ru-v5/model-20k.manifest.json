@@ -1,0 +1,16 @@
+{
+  "repo": "toiletsandpaper/russian-ai-text-detector-mini-frida",
+  "revision": "2dad4ea50f8b2c5eb3b08d64c2472ba52bab179c",
+  "variant": "coat-adapted",
+  "license": "MIT",
+  "training_sha256": "4fca6fee15d70eb21275090d8cec2522d62be093d33f91b28bf462f31d852868",
+  "sha256": {
+    "model.onnx": "e9651b0a27544dd277707360fa49b275f3bf33974e6fdf470f94799abbd4b36c",
+    "tokenizer.json": "b6a9f282c732603652189b1fc2f32a2e2578b43927c5cf44a2e3585631419bb0",
+    "inference.json": "938768418188e38989bead986c6889cef2e097cd5ef3c9add8834daf5e78b2e3",
+    "config.json": "631e808e4354860e5fe0b5feb81c433a16d1f64abbcfea7311c4a0217e4f6887",
+    "README.md": "de50a4fc3c02f81ec4701e0a8441ef329e3ac9b4c9cba8494bf979a749e37718"
+  },
+  "archive_sha256": "822b3e84703d3117c4ccc85cdef942d225c089f3d2006886b3a443e90f9c4559",
+  "split_sha256": "df7ab8b1a53c947d8da0b04efc237f8457d80af0e4c692fcdb1c0d2b2749dd4e"
+}
