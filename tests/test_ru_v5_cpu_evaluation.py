@@ -2,9 +2,11 @@ import importlib
 from pathlib import Path
 
 import pandas as pd
+import pytest
 
 from dw1.extractors import body_text
 from dw1.models import fusion
+from dw1.models.ru_cpu_ensemble import EMBEDDING_VERSION, EXPANDED_VERSION, PROFILE_VERSION
 
 
 def test_ru_candidate_selection_uses_validation_only(monkeypatch):
@@ -57,3 +59,22 @@ def test_ru_cpu_ensemble_is_opt_in_and_preserves_intent(monkeypatch):
     assert result["intent"] == fusion.fuse({"body_text": baseline})["intent"]
     assert result["ai_provenance"]["components"]["ai"] == 0.81
     assert result["ai_provenance"]["components"]["model"] == "ru-cpu-coat-stack-v1"
+
+
+@pytest.mark.parametrize("version", [EXPANDED_VERSION, EMBEDDING_VERSION, PROFILE_VERSION])
+def test_expanded_model_keeps_its_own_fusion_version(version):
+    signal = {
+        "label": "human",
+        "confidence": 0.8,
+        "model_version": version,
+        "evidence": [{
+            "signal": "ru_cpu_ensemble",
+            "value": {"p_ai": 0.2, "model_version": version, "language": "ru"},
+            "weight": 1.0,
+        }],
+    }
+
+    provenance = fusion.fuse({"body_text": {"ai_provenance": signal}})["ai_provenance"]
+
+    assert provenance["components"]["model"] == version
+    assert provenance["components"]["ai"] == 0.2
