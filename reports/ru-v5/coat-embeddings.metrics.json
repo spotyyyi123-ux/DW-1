@@ -1,0 +1,55 @@
+{
+  "dataset": "RussianNLP/coat",
+  "audit": {
+    "revision": "a2698e9e441144d39bedbc1d5812bb6351102d06",
+    "seed": 20261213,
+    "seen_test_ids_excluded": 4198,
+    "legacy_ids_excluded": 600,
+    "near_duplicates_removed": 7,
+    "input_sha256": {
+      "coat-train.parquet": "6a4df1b6fd9aeebb29157d731ab3bfe697b4a6fe68a9115e93fbd0263f52ab2d",
+      "coat-validation.parquet": "369844cd5ee46ffabbdf0bbbc1617ac89a298b637dd2d87bd4663aa0f6a3a506",
+      "prior-1": "09431fb5efe541cdaa33c26c11f0298a8e83966523b446548d68d28a2a2197f0",
+      "prior-2": "9776c7c11396ddfe0074069cc476699ac35aab3949835ee5605405b1ff3329ad"
+    }
+  },
+  "train_embeddings": 13000,
+  "split_counts": {
+    "selection": 1599,
+    "stack": 1597,
+    "test": 2597,
+    "train": 44000
+  },
+  "validation_auc": {
+    "embeddings": 0.8045510012515644,
+    "embeddings_lexical": 0.8926204630788485,
+    "all": 0.8932540675844806
+  },
+  "selected_on_validation": "all",
+  "target_auc": 0.9,
+  "target_met": false,
+  "test": {
+    "embeddings_stack": {
+      "roc_auc": 0.882778601506435,
+      "f1_at_0_5": 0.7925840092699884,
+      "brier": 0.13968267394650286
+    },
+    "previous_stack": {
+      "roc_auc": 0.8793404898879068,
+      "f1_at_0_5": 0.7688641779189833,
+      "brier": 0.14134050655640198
+    }
+  },
+  "predictions_sha256": "f6086178863850e9312eb5081d840dab08f4bb2b0adba373e3f68464d73ce7fd",
+  "model_sha256": "a3482887daee12707f1832dbca24126336d074a70604e72056e645ba12e34d8f",
+  "sklearn": "1.9.1",
+  "test_auc_ci95": [
+    0.8713370648241503,
+    0.8938373168851195
+  ],
+  "paired_delta_auc_ci95": [
+    -0.00023192574580395406,
+    0.007076493090564072
+  ],
+  "model_scope": "public CoAT text provenance, not evaluated on Russian email"
+}
