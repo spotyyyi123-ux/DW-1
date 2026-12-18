@@ -10,7 +10,7 @@
 | M1 | данные + datasheet + splits | 🟡 | стартовый набор, datasheet, splits; **не скачаны** полный Enron, RAID, GenImage, Nazario 2005–25; лицензии seven-phishing/Enron на проверке |
 | M2 | текст: TF-IDF + Fast-DetectGPT, EN→RU калибровка | ✅ | `reports/sprint2-llm/`, `reports/ru-v5/` (RU v5) |
 | M3 | структура: headers/html/links/qr/images; аблация «только структура ≥ текст» | 🟡 | экстракторы есть; аблации сделаны (`docs/notes/ablations.md`), но «только структура» не догоняет текст (AUC 0.5) — критерий не выполнен |
-| M4 | кампании: BCubed F1 ≥ 0.8, скелет читаем | 🟡 | BCubed (прокси-gold) 0.900 baseline; скелет покрытие 99.8% (`docs/notes/skeleton-metrics.md`); **human-gold нет** |
+| M4 | кампании: BCubed F1 ≥ 0.8, скелет читаем | 🟡 | BCubed (прокси-gold) 0.900 baseline; скелет покрытие 99.8% (`docs/notes/skeleton-metrics.md`); **инфраструктура ручной разметки (human gold) в main**, человеческий F1 не измерен (нужны 2–3 разметчика) |
 | M5 | фузия: ECE < 0.05, rejection, FPR на легит | ✅ | ECE 0.006/0.007, rejection 0.6, FP 0% (Enron, 100) |
 | M6 | объяснения + атаки | 🟡 | comprehensiveness/sufficiency отчитаны; 6/7 атак скриптами; **LLM-перефраз и watermark spoofing нет** |
 | M7 | UI + фидбек | ✅ | веб-интерфейс аналитика (`docs/web-interface.md`, `src/dw1/api/web/`), карточки HTML; **фидбек: кнопки в UI → POST /v1/feedback → SQLite** (тесты `tests/test_api_feedback.py`) |
@@ -58,7 +58,9 @@
 
 ## Что не выполнено (честно) и почему
 
-1. **Human-gold BCubed** — нужны 2–3 независимых разметчика (workflow готов).
+1. **Human-gold BCubed** — нужны 2–3 независимых разметчика; инфраструктура
+   (`human_review`, `human_gold`, `campaign_review --human-gold`, `docs/notes/sprint4-human-bcubed-method.md`)
+   в main, ответы разметчиков ожидаются.
 2. **token-F1 рациональностей** — нужна ручная разметка 200 писем.
 3. **LLM-перефраз** — нужен внешний генератор; локальная часть атак v2 (7 скриптовых) сделана.
 4. **Watermark spoofing** — нет детектора водяных знаков.
