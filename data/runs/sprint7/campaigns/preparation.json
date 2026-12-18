@@ -1,0 +1,28 @@
+{
+  "protocol": "dw1-human-independent-v1",
+  "package_id": "be029c061a53aaeff24615d5cc3b83055a6166375983bdc5762d3d8a1c0a2377",
+  "n_documents": 600,
+  "n_source_clusters": 50,
+  "n_reviewers": 3,
+  "review_coverage": "all messages independently per reviewer",
+  "initial_answers": "blank; never seeded from proxy or predicted clusters",
+  "export_contains_raw_text": false,
+  "identity_verification": "self-attestation; not authentication",
+  "source_archive_sha256": "4009c8928bbf3e7bed21f67b1776862910d1898dccb3b9adcf48d1af17bab471",
+  "source_partition_policy": {
+    "policy": "greedy disjointing by descending source-cluster size",
+    "evidence": "reported by data owner; frozen partition checked for overlaps",
+    "original_overlap_recomputed": false
+  },
+  "pages": {
+    "reviewer-A.html": "af54607c9127cf7bd4330aa2e84ba8a2521c30de83597838b0a808765f61e98d",
+    "reviewer-B.html": "3acfae50f17429b2bf06db490823118d2b79d419b5d0e530b3f893c269c09d98",
+    "reviewer-C.html": "b88c77178d1e79b404bf38558a48738687be8de0517cb1be71f1073051fd3f07"
+  },
+  "sprint": 7,
+  "verified_blank_rows_per_page": 600,
+  "verified_identical_frozen_population": true,
+  "private_archive_sha256": "2b2f223b2c2cf83ae8a19828c163bc20628c2643b4c59dfc94cb9f2216e2f5f7",
+  "raw_email_publication": false,
+  "updated": "2026-12-18"
+}
