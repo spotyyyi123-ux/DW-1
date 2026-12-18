@@ -62,6 +62,15 @@ CI (GitHub Actions) гоняет ruff + mypy + pytest на каждый push.
   кампании v2 + images/QR, калиброванная фузия, **FP 0% на легит-почте**.
 - **Sprint 3** — закрыт, тег `m3`: Qwen vs GPT-Neo (RU — ограничение), скоры Fast-DetectGPT
   на письмах, атаки на 600, BCubed F1 кампаний (прокси-gold), сравнение детекторов.
+- **Sprint 4** — закрыт ретроспективно, тег `m4`: внешняя валидация (перенос между доменами
+  AUC 0.500), ансамбль TF-IDF+Fast-DetectGPT (AUC 1.000), отчёт/шпаргалка.
+- **Sprint 5** — закрыт ретроспективно, тег `m5`: RU v3, QR v2 (33/36), Images v2 (AUC 0.877),
+  инфраструктура human-gold.
+- **Sprint 6** — закрыт, тег `m6`: RU v5 (CoAT AUC **0.9001**), Images v3 (resize25 **0.857**),
+  атаки v2 локально (390 писем), лидерборд, сайт.
+
+Готовность по ТЗ: `docs/notes/tz-readiness.md`; API + фидбек (SQLite) — `/v1/feedback`;
+PII-маскировка — `src/dw1/pii.py`; этика — `docs/notes/ethics.md`.
 
 Ключевые метрики:
 
@@ -71,10 +80,16 @@ CI (GitHub Actions) гоняет ruff + mypy + pytest на каждый push.
 | Intent TPR @ FPR 1.5% | 0.993 (порог 0.85 → TPR 0.96 при FPR 0.5%) |
 | FP на легит-почте (Enron) | 0% (100 писем) |
 | Fast-DetectGPT EN | ECE 0.243→0.024, F1 0.89→0.99, AUC 0.988 |
+| RU v5 (CoAT) | AUC **0.9001** [0.891; 0.909], F1 0.792 |
 | Fast-DetectGPT на письмах | AUC 0.913 (185 писем, перенос шкалы) |
 | TF-IDF vs Fast-DetectGPT (23 теста) | AUC 1.000 / 0.992 |
 | Атаки на 600 (intent) | TPR 0.97, деградация ≤0.8% |
+| Атаки v2 локально (390) | prov TPR ≥0.967; intent −13.4 п.п. (гомоглифы) |
+| Images v3 | clean 0.929, resize25 0.857, crop80 0.897 |
+| QR v2 | 33/36 (0.917) |
 | BCubed F1 кампаний (прокси-gold) | baseline 0.900, LSH+HDBSCAN 0.689 |
+| TPR@FPR=1% / 0.1% (письма, стек) | 1.000 / 1.000; Fast-DetectGPT 0.933 / 0.933 |
+| Latency p50 / p95 (CPU) | 56.8 / 312 мс; ~324 токена/письмо |
 | Кампании | 20 304 письма → 427 кластеров |
 
 ## Структура репозитория

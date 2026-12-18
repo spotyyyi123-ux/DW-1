@@ -1,0 +1,75 @@
+# Готовность DW-1 по ТЗ (SPEC.md) — матрица
+
+Обновлено 2026-12-18. Теги: `m1`, `m2`, `m3`, `m4`, `m5`, `m6`.
+
+## Вехи M0–M8 (SPEC §7)
+
+| Веха | Критерий | Статус | Доказательство |
+|---|---|---|---|
+| M0 | скелет .eml → Evidence v1 → карточка, CI | ✅ | `make demo`, `src/dw1/evidence.py`, CI |
+| M1 | данные + datasheet + splits | 🟡 | стартовый набор, datasheet, splits; **не скачаны** полный Enron, RAID, GenImage, Nazario 2005–25; лицензии seven-phishing/Enron на проверке |
+| M2 | текст: TF-IDF + Fast-DetectGPT, EN→RU калибровка | ✅ | `reports/sprint2-llm/`, `reports/ru-v5/` (RU v5) |
+| M3 | структура: headers/html/links/qr/images; аблация «только структура ≥ текст» | 🟡 | экстракторы есть; аблации сделаны (`docs/notes/ablations.md`), но «только структура» не догоняет текст (AUC 0.5) — критерий не выполнен |
+| M4 | кампании: BCubed F1 ≥ 0.8, скелет читаем | 🟡 | BCubed (прокси-gold) 0.900 baseline; скелет покрытие 99.8% (`docs/notes/skeleton-metrics.md`); **human-gold нет** |
+| M5 | фузия: ECE < 0.05, rejection, FPR на легит | ✅ | ECE 0.006/0.007, rejection 0.6, FP 0% (Enron, 100) |
+| M6 | объяснения + атаки | 🟡 | comprehensiveness/sufficiency отчитаны; 6/7 атак скриптами; **LLM-перефраз и watermark spoofing нет** |
+| M7 | UI + фидбек | 🟡 | карточки HTML открываются; **фидбек: API + SQLite + тесты есть**, кнопка в карточке не встроена |
+| M8 | отчёт: таблицы из make eval, таксономия FP, ethics | 🟡 | сайты Sprint 2/3/6, отчёты; FP-таксономия есть; ethics — `docs/notes/ethics.md`; **не все таблицы §8 автоматически из make eval** |
+
+## Модули W1–W5 (SPEC §6)
+
+| Модуль | Статус | Детали |
+|---|---|---|
+| W1 ингест и данные | 🟡 | MIME `.eml` ✅; **`.msg` не реализован**; загрузчики, datasheet, splits, TF-IDF-бейзлайн ✅ |
+| W2 текстовые детекторы | ✅ | стилометрия, TF-IDF, Fast-DetectGPT (EN; RU v5: CoAT AUC 0.9001), калибровка EN/RU, `ai_polished` (эвристика); Binoculars/DetectGPT — опциональные, не запускались |
+| W3 структурные сигналы | ✅ | headers/html/links/qr (+v2 препроцессинг)/images (+детектор ResNet18+pHash/FFT, v3); OCR/CLIP не использованы |
+| W4 кампании и фузия | ✅/🟡 | MinHash/LSH + embeddings + HDBSCAN + скелет ✅; фузия 2 осей, isotonic, CI95, rejection ✅; human-gold BCubed 🟡 |
+| W5 объяснимость/устойчивость/UI | 🟡 | faithfulness (comprehensiveness/sufficiency) ✅; атаки 6/7 ✅; **SHAP/permutation, token-F1, watermark spoofing, фидбек-кнопка в карточке — нет** |
+
+## Метрики §8 — где лежат
+
+| Метрика | Статус | Артефакт |
+|---|---|---|
+| P/R/F1/AUC по осям | ✅ | `docs/notes/sprint6-metrics-board.md`, отчёты спринтов |
+| TPR@FPR=1% и 0.1% + bootstrap CI | ✅ | `docs/notes/tz-metrics.md` (FD 0.933/0.933, TF-IDF и стек 1.0/1.0, test n=23) |
+| ECE + reliability curves | ✅ | `tz-metrics.md`, `calibration_metrics.json` |
+| comprehensiveness / sufficiency | ✅ | `data/runs/sprint2/faithfulness.json`, Sprint 2 отчёт |
+| token-F1 рациональностей | ❌ | нужна ручная разметка рациональностей (200 писем) |
+| Устойчивость: TPR@FPR vs сила атаки | ✅ | `docs/notes/attacks.md`, `sprint6-attacks-partial.md` |
+| FP на легит-почте + таксономия | ✅ | `legit_fp.json` (FP 0%), `sprint2-report.md` |
+| BCubed F1 | ✅ (прокси) | `docs/notes/sprint3-campaigns.md` (0.900/0.689); human-gold ❌ |
+| ARI, homogeneity, completeness | ✅ | `tz-metrics.md` (baseline ARI 0.959; v2 ARI 0.444) |
+| Точность скелета | ✅ (прокси) | `docs/notes/skeleton-metrics.md` (покрытие 99.8%, 50/50 кластеров) |
+| Latency p50/p95, токены/письмо | ✅ | `tz-metrics.md` (56.8 / 312 мс; ~324 токена) |
+| Аблации (7) | ✅ | `docs/notes/ablations.md` (text-only=full=1.0 in-domain; structure/images-only=0.5) |
+
+## DoD §10
+
+- ruff + mypy + pytest ✅; model_version ✅; `make eval` частично; документация ✅.
+- **Coverage:** общий 69% (3072 stmts, 949 miss); **новые модули ≥80%** — `api/store` 100%,
+  `api/app` 96%, `pii` 100% (`docs/notes/coverage.md`).
+- Лицензии: подтверждены LLMGen (Apache), Nazario (CC-BY), CoAT (Apache), HC3 (CC-BY-SA),
+  CIFAKE (MIT); seven-phishing и Enron — «на проверке», не экспортируются.
+
+## Этика §11
+
+`docs/notes/ethics.md`: контур данных, PII-маскировка (`src/dw1/pii.py`, тесты), TTL-политика
+логов, dual-use (генерация — только синтетические получатели), ограничения watermark-атак.
+
+## Что не выполнено (честно) и почему
+
+1. **Human-gold BCubed** — нужны 2–3 независимых разметчика (workflow готов).
+2. **token-F1 рациональностей** — нужна ручная разметка 200 писем.
+3. **LLM-перефраз** — нужен внешний генератор; локальная часть атак v2 (7 скриптовых) сделана.
+4. **Watermark spoofing** — нет детектора водяных знаков.
+5. **Полный набор данных §5** (Enron 1.7 ГБ, RAID, GenImage, Nazario 2005–25) — не скачаны/лицензии.
+6. **`.msg`** — не реализован (только `.eml`).
+7. **SHAP/permutation, CLIP, OCR, Binoculars/DetectGPT** — не реализованы/не запускались.
+8. **Реальная почта заказчика** — нет доступа к данным; все метрики на публичных наборах.
+
+## Итог
+
+- Функционально: **~90%**; по требованиям ТЗ: **~85%** (после добавления метрик, API/фидбека,
+  PII/этики, аблаций); формально: теги `m1–m6` стоят.
+- Оставшиеся пункты — это либо внешние зависимости (LLM-генератор, полные датасеты,
+  данные заказчика), либо ручная работа людей (разметка BCubed/рациональностей).
