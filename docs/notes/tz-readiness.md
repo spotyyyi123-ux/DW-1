@@ -13,7 +13,7 @@
 | M4 | кампании: BCubed F1 ≥ 0.8, скелет читаем | 🟡 | BCubed (прокси-gold) 0.900 baseline; скелет покрытие 99.8% (`docs/notes/skeleton-metrics.md`); **human-gold нет** |
 | M5 | фузия: ECE < 0.05, rejection, FPR на легит | ✅ | ECE 0.006/0.007, rejection 0.6, FP 0% (Enron, 100) |
 | M6 | объяснения + атаки | 🟡 | comprehensiveness/sufficiency отчитаны; 6/7 атак скриптами; **LLM-перефраз и watermark spoofing нет** |
-| M7 | UI + фидбек | 🟡 | карточки HTML открываются; **фидбек: API + SQLite + тесты есть**, кнопка в карточке не встроена |
+| M7 | UI + фидбек | ✅ | веб-интерфейс аналитика (`docs/web-interface.md`, `src/dw1/api/web/`), карточки HTML; **фидбек: кнопки в UI → POST /v1/feedback → SQLite** (тесты `tests/test_api_feedback.py`) |
 | M8 | отчёт: таблицы из make eval, таксономия FP, ethics | 🟡 | сайты Sprint 2/3/6, отчёты; FP-таксономия есть; ethics — `docs/notes/ethics.md`; **не все таблицы §8 автоматически из make eval** |
 
 ## Модули W1–W5 (SPEC §6)
@@ -24,7 +24,7 @@
 | W2 текстовые детекторы | ✅ | стилометрия, TF-IDF, Fast-DetectGPT (EN; RU v5: CoAT AUC 0.9001), калибровка EN/RU, `ai_polished` (эвристика); Binoculars/DetectGPT — опциональные, не запускались |
 | W3 структурные сигналы | ✅ | headers/html/links/qr (+v2 препроцессинг)/images (+детектор ResNet18+pHash/FFT, v3); OCR/CLIP не использованы |
 | W4 кампании и фузия | ✅/🟡 | MinHash/LSH + embeddings + HDBSCAN + скелет ✅; фузия 2 осей, isotonic, CI95, rejection ✅; human-gold BCubed 🟡 |
-| W5 объяснимость/устойчивость/UI | 🟡 | faithfulness (comprehensiveness/sufficiency) ✅; атаки 6/7 ✅; **SHAP/permutation, token-F1, watermark spoofing, фидбек-кнопка в карточке — нет** |
+| W5 объяснимость/устойчивость/UI | 🟡 | faithfulness (comprehensiveness/sufficiency) ✅; атаки 6/7 ✅; веб-UI + фидбек ✅; **SHAP/permutation, token-F1, watermark spoofing — нет** |
 
 ## Метрики §8 — где лежат
 
@@ -69,7 +69,7 @@
 
 ## Итог
 
-- Функционально: **~90%**; по требованиям ТЗ: **~85%** (после добавления метрик, API/фидбека,
-  PII/этики, аблаций); формально: теги `m1–m6` стоят.
+- Функционально: **~92%**; по требованиям ТЗ: **~87%** (после добавления метрик, API/фидбека,
+  веб-UI, PII/этики, аблаций); формально: теги `m1–m6` стоят, общий покрытие 69% (новые модули ≥80%).
 - Оставшиеся пункты — это либо внешние зависимости (LLM-генератор, полные датасеты,
   данные заказчика), либо ручная работа людей (разметка BCubed/рациональностей).
