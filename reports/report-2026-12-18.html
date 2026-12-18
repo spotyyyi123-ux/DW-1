@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DW-1 — отчёт за 18.12.2026</title>
+<style>
+body { margin:0; padding:32px; background:#f3f5f8; color:#1f2937; font-family:Arial,sans-serif; }
+main { max-width:1150px; margin:auto; background:#fff; border:1px solid #dce2ea; border-radius:12px; padding:32px; }
+h1 { font-size:28px; margin:0 0 10px; }
+h2 { font-size:21px; border-bottom:2px solid #dce2ea; padding-bottom:8px; margin-top:30px; }
+h3 { font-size:17px; }
+table { width:100%; border-collapse:collapse; font-size:14px; margin:12px 0; }
+th,td { padding:8px; border-bottom:1px solid #e5e9ef; text-align:left; vertical-align:top; }
+th { background:#f5f7fa; }
+code { background:#f1f5f9; padding:1px 5px; border-radius:4px; }
+pre { background:#0f172a; color:#e2e8f0; padding:14px; border-radius:8px; overflow:auto; }
+ul { margin:8px 0; }
+</style></head><body><main>
+<p style="color:#6b7280;font-size:13px">DW-1 · отчёт за 18.12.2026 · сформировано 18.12.2026 14:18</p>
+<h1>Отчёт за 18.12.2026 — DW-1</h1>
+<p>Статус на конец дня: <code>main</code> = <code>e17ddf7</code>, теги <code>m1–m7</code> (m4/m5/m6/m7 — сегодня), всё запушено. <code>pytest</code> / <code>ruff</code> / <code>mypy</code> зелёные. Готовность по ТЗ ~87–90%. Ниже — что сделано за день и что осталось на завтра.</p>
+<h2>1. Закрытие Sprint 6 (тег m6, 12:38–12:40)</h2>
+<ul><li>Влит канонический <strong>RU v5</strong> (<code>w2/ru-detector-v5</code>): CoAT <strong>ROC-AUC 0.9001</strong> [0.891; 0.909],</li></ul>
+<p>F1 0.792, Brier 0.128; обновлены лидерборд/сайт/отчёт; тег <strong>m6</strong> (<code>4148840</code>).</p>
+<ul><li>Влита инфраструктура ручной разметки human-gold (<code>e2b21de</code>).</li></ul>
+<h2>2. Метрики §8 (12:40–12:44)</h2>
+<ul><li><strong>TPR@FPR 1% / 0.1% + bootstrap-CI</strong>: Fast-DetectGPT 0.933/0.933; TF-IDF и стек 1.0/1.0 (test n=23).</li><li><strong>Reliability curves</strong>, ECE (provenance 0.006, intent 0.007).</li><li><strong>Кампании</strong>: ARI/homogeneity/completeness (proxy: 0.959 / 0.954 / 0.930; v2: 0.444 / 0.752 / 0.938).</li><li><strong>Latency</strong> p50 56.8 мс / p95 312.4 мс; <strong>~324.1 токена/письмо</strong>.</li><li><strong>7 аблаций</strong> (<code>60a12f3</code>, <code>scripts/ablations.py</code>): full = text-only = 1.0;</li></ul>
+<p>structure-only = images+QR-only = 0.5; без стилометрии/кластеризации = full (объяснено).</p>
+<ul><li><strong>Скелет шаблона</strong>: 50 кластеров, среднее покрытие 0.998, 50/50 ≥ 0.8 (<code>f2ce488</code>).</li></ul>
+<h2>3. API, веб-интерфейс, фидбек, этика (12:48–12:56)</h2>
+<ul><li>SQLite-хранилище Evidence + реальные <code>/v1/message</code>, <code>/v1/explain</code>, <code>/v1/campaign</code>;</li></ul>
+<p><code>POST/GET /v1/feedback</code> + тесты (<code>89cd705</code>).</p>
+<ul><li>Влит веб-workspace аналитика (<code>c059b5f</code>); добавлены фидбек-кнопки в карточке → <code>/v1/feedback</code> (<code>c35518a</code>).</li><li>PII-маскировка (<code>pii.mask</code>), ethics/dual-use, coverage-отчёт (<code>f2ce488</code>):</li></ul>
+<p>общий coverage 69% (новые модули ≥80%: store 100%, app 96%, pii 100%).</p>
+<ul><li>Матрица готовности <code>docs/notes/tz-readiness.md</code>, README, project-status; ретро-теги m4/m5 (<code>1ae0282</code>).</li></ul>
+<h2>4. Sprint 7 «Финиш» (13:03–13:46, тег m7)</h2>
+<table><thead><tr><th>Кто</th><th>Что сделано</th><th>Коммит/артефакт</th></tr></thead><tbody><tr><td><strong>Сергей</strong> (тимлид)</td><td>кэш экстракторов по content-hash (SPEC §3) + тесты</td><td><code>2097c15</code></td></tr><tr><td></td><td>bootstrap-CI фузии (<code>ci95</code>), highlights + faithfulness в Evidence + тесты</td><td><code>8197a1c</code></td></tr><tr><td></td><td>headers-модель HistGB (AUC 0.523), метрики по элементам, экспорт фидбека в JSONL</td><td><code>62504d1</code></td></tr><tr><td></td><td>групповой near-dup сплит (600 писем → 596 групп, 480/64/56)</td><td><code>5a0fd6e</code></td></tr><tr><td></td><td>финальный отчёт/сайт, готовность, тег <strong>m7</strong></td><td><code>5604258</code>, <code>e17ddf7</code></td></tr><tr><td><strong>Ева</strong></td><td>аблация «без curvature» с реальными Fast-DetectGPT-скорами (185 писем)</td><td><code>23b94a8</code></td></tr><tr><td><strong>Жека</strong></td><td>проверка пакета human-gold, 3 страницы разметки, <code>review_progress</code>, аудит: ответов 0/2</td><td><code>6e0241b</code></td></tr><tr><td><strong>Алина</strong></td><td>аудит данных/лицензий: 35 SHA-256, RAID test.csv 1.22 ГБ (MIT), Nazario 16 mbox / 8476 писем, datasheet; <code>ai_polished</code> = эвристика, метрики null; отложенные источники задокументированы</td><td><code>d253081</code>, <code>6aee9e2</code></td></tr></tbody></table>
+<p><strong>Ключевые результаты Sprint 7</strong></p>
+<ul><li>Аблация curvature (Ева): test provenance AUC 1.0 у обоих, <strong>ECE full 0.051 vs no_curvature 0.107</strong>;</li></ul>
+<p>validation — обратное (0.091 vs 0.059) → устойчивого улучшения калибровки нет; intent — все 185 фишинг, AUC не определён (<code>docs/notes/sprint7-attacks.md</code>).</p>
+<ul><li>Метрики по элементам: body_text 1.0 / 0.98 (prov/intent), cta 0.22 / 0.23, subject 0.40 / 0.33,</li></ul>
+<p>остальные — unknown (<code>docs/notes/element-metrics.md</code>).</p>
+<ul><li>Headers-модель: HistGB на 16 признаках → intent, <strong>AUC 0.523</strong> (слабая, честно) (<code>docs/notes/headers-model.md</code>).</li><li>Данные: <code>docs/datasheet.csv</code> обновлён; <strong>не скачаны</strong>: Enron full (лицензия/приватность),</li></ul>
+<p>GenImage (CC-BY-NC-SA, 10–20 ГБ), RAID train/extra (~15 ГБ), SemEval-8 (DMCA/451), непрерывный Nazario 2005–25 (<code>docs/notes/sprint7-data.md</code>).</p>
+<ul><li><strong>Human-gold BCubed</strong>: разметка <strong>отменена владельцем</strong> (в ТЗ буквально не прописана;</li></ul>
+<p>в ТЗ — BCubed F1 ≥0.8 на размеченных кампаниях; human-gold был нашей доп. строгостью). Вместо людей — <strong>AI-assisted gold</strong> (<code>docs/notes/ai-gold-bcubed.md</code>): baseline <strong>0.724</strong> / v2 <strong>0.422</strong>; против прокси-gold 0.900 / 0.689. Пакет разметки убран из дерева (<code>0c26f89</code>), но остался в истории (<code>956f4c7</code>).</p>
+<ul><li>Пакет для разметки и мини-спринт Sprint 8 — <code>29dfc57</code>, <code>956f4c7</code>, затем отмена.</li></ul>
+<p><strong>В работе (не в репо):</strong> LLM-перефраз атак v2 — запущен в Colab (T4, Qwen2.5-1.5B-Instruct, 1200 запросов); результаты ещё не скачаны/не посчитаны.</p>
+<h2>5. Итоговые числа на конец дня</h2>
+<table><thead><tr><th>Направление</th><th>Метрика</th></tr></thead><tbody><tr><td>Калибровка фузии</td><td>ECE provenance 0.006, intent 0.007</td></tr><tr><td>Intent TPR</td><td>0.993@FPR1.5%; 0.96@FPR1%</td></tr><tr><td>Легит-почта (Enron 100)</td><td>FP <strong>0%</strong>, таксономия FP (<code>legit_fp.json</code>)</td></tr><tr><td>Fast-DetectGPT (EN)</td><td>ECE 0.024, F1 0.99, AUC 0.989</td></tr><tr><td>RU v5 (CoAT)</td><td><strong>AUC 0.9001</strong>, F1 0.792</td></tr><tr><td>Письма: TF-IDF / FD / стек</td><td>AUC 1.000 / 0.992 / 1.000; ECE стека 0.051</td></tr><tr><td>TPR@FPR 1% / 0.1% (стек, n=23)</td><td>1.000 / 1.000</td></tr><tr><td>Перенос между доменами</td><td>AUC 0.500</td></tr><tr><td>Images v3</td><td>clean 0.929, resize25 0.857, crop80 0.897</td></tr><tr><td>QR v2</td><td>33/36</td></tr><tr><td>Кампании BCubed</td><td>прокси 0.900 / 0.689; AI-gold 0.724 / 0.422</td></tr><tr><td>Скелет</td><td>покрытие 99.8%, 50/50 ≥ 0.8</td></tr><tr><td>Атаки (390 писем, скриптовые)</td><td>prov TPR ≥ 0.967; intent −13.4 п.п. (гомоглифы)</td></tr><tr><td>Latency / токены</td><td>p50 56.8 мс, p95 312.4 мс; ~324.1 токена/письмо</td></tr></tbody></table>
+<h2>6. Что осталось на завтра</h2>
+<p><strong>Приоритет 1 — закрыть LLM-перефраз:</strong> 1. Дождаться/завершить прогон в Colab (T4), скачать <code>external_results.zip</code>. 2. Распаковать в <code>data/runs/sprint6/attacks/external/</code>, пройти <code>semantic_review.html</code> (1200 пар), скачать <code>semantic_review.jsonl</code>. 3. <code>attacks_v2.py score</code> → <code>dw1.eval.attacks_v2</code> → обновить <code>sprint4-attacks-v2.md</code>, <code>tz-readiness.md</code>, финальный отчёт/сайт; снять ограничение «LLM-перефраз».</p>
+<p><strong>Приоритет 2 — при желании закрыть пробелы контракта/кода:</strong></p>
+<ul><li><code>parts.body_html</code> (<code>has_mso_hacks</code>, <code>esp_markers</code>, <code>obfuscation</code>), <code>images.ocr_text</code>,</li></ul>
+<p><code>qr.screenshot_like</code>; <code>explanations.top_factors.importance</code>;</p>
+<ul><li>единый <code>predictions.parquet</code> (§4.3) и сводный <code>metrics.json</code> со всеми метриками §8;</li><li>граф кампании в UI; <code>pre-commit</code>; (SHAP/permutation — если успеем).</li></ul>
+<p><strong>Приоритет 3 — честные ограничения (оставить как есть, проговорить на защите):</strong></p>
+<ul><li>token-F1 рациональностей (нужна ручная разметка 200 писем);</li><li>watermark spoofing (нет детектора водяных знаков);</li><li><code>.msg</code>; SHAP/permutation/IG; Binoculars/DetectGPT; OCR/CLIP;</li><li>полный Enron, RAID train, GenImage, непрерывный Nazario, SemEval-8;</li><li><code>ai_polished</code> — эвристика без оценки;</li><li>M3: structure-only (0.5) &lt; text baseline (1.0) — критерий не выполнен;</li><li>human-gold BCubed — отменён (AI-gold 0.724/0.422, прокси 0.900/0.689);</li><li>общий coverage 69% (&lt;80%; новые модули ≥80% — DoD выполнен);</li><li>реальная почта заказчика не проверялась.</li></ul>
+<p><strong>Приоритет 4 — финальная подготовка к сдаче:</strong></p>
+<ul><li>полный прогон <code>pytest</code> / <code>ruff</code> / <code>mypy</code>; пересобрать <code>final-site.html</code>;</li><li>обновить <code>docs/notes/defense-cheatsheet.md</code> (AI-gold, curvature, «забито» на human-gold);</li><li>удалить 3 альтернативные RU-ветки на remote (<code>w1/ru-detector-v5</code>, <code>w3/ru-detector-90</code>,</li></ul>
+<p><code>w3/ru-detector-improve</code>) — по желанию;</p>
+<ul><li>решение по видимости репозитория (сейчас public; в истории есть пакет с сырыми письмами —</li></ul>
+<p>коммит <code>956f4c7</code>).</p>
+<h2>7. Вывод</h2>
+<p>Система функционально полная и демонстрируемая; всё, что закрывается без внешнего LLM, людей и недоступных датасетов, — сделано и в <code>main</code>; Sprint 6 и Sprint 7 закрыты (m6, m7). <strong>Сдавать можно</strong>, назвав ограничения из п. 6.3. После завершения LLM-перефраза (п. 6.1) снимается последнее реально достижимое ограничение.</p>
+</main></body></html>
