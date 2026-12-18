@@ -11,6 +11,8 @@ def _isolate_local_artifacts(monkeypatch, tmp_path):
     """Тесты не должны зависеть от локальных файлов калибровки/модели на машине."""
     monkeypatch.setenv("DW1_FUSION_CALIBRATION", str(tmp_path / "no-calibration.json"))
     monkeypatch.setenv("DW1_PROV_MODEL", str(tmp_path / "no-model.joblib"))
+    monkeypatch.setenv("DW1_API_DB", str(tmp_path / "feedback.db"))
+    monkeypatch.setenv("DW1_CAMPAIGN_INDEX", str(tmp_path / "no-campaign-index.json"))
 
     import dw1.extractors.body_text as body_text
     import dw1.models.fusion as fusion
