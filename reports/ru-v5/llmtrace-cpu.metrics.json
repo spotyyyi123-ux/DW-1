@@ -1,0 +1,37 @@
+{
+  "dataset": {
+    "dataset": "iitolstykh/LLMTrace_classification",
+    "revision": "252e21e3dca713bc82bc3c1ef73bf533d7c9fc7e",
+    "seed": 20261211,
+    "source_split": "test",
+    "input_sha256": "6d4431a85a70916ba7af5c19f062eed6c277183d7b4bb5c6cea42f520e717f48",
+    "scope": "in-domain test of a model trained on LLMTrace train"
+  },
+  "split_counts": {
+    "test": 800
+  },
+  "target_auc": 0.9,
+  "target_met": true,
+  "methods": {
+    "mini_frida": {
+      "test_auc": 0.99066875,
+      "test_f1_at_0_5": 0.9399038461538461,
+      "test_brier": 0.05550390457261966
+    }
+  },
+  "mini_frida": {
+    "repo": "toiletsandpaper/russian-ai-text-detector-mini-frida",
+    "revision": "2dad4ea50f8b2c5eb3b08d64c2472ba52bab179c",
+    "license": "MIT",
+    "source": "https://huggingface.co/toiletsandpaper/russian-ai-text-detector-mini-frida/tree/2dad4ea50f8b2c5eb3b08d64c2472ba52bab179c",
+    "sha256": {
+      "model.onnx": "bbdaadb7ebd2301143dcaff61023f68386693fdc7683d6acdfc3d538853d1ce9",
+      "tokenizer.json": "b6a9f282c732603652189b1fc2f32a2e2578b43927c5cf44a2e3585631419bb0",
+      "inference.json": "12778b46972075ecd01e73d260fb658e255021aef64c3e0555fa471d088391d7",
+      "config.json": "631e808e4354860e5fe0b5feb81c433a16d1f64abbcfea7311c4a0217e4f6887",
+      "README.md": "ba8e0973c3ad41af50fd45c2a95be32b48eecf5cff0857ce35d00a0a1fe08290"
+    }
+  },
+  "elapsed_seconds": 50.78,
+  "predictions_sha256": "248be43dfd5f5421780e28d36e3e526331c403312c76dd6cdc014d7446523e41"
+}

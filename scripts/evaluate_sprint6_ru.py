@@ -207,7 +207,7 @@ def run(root, *, with_rubert=False, repeats=1000):
              "RuBERT: " + ("замороженный cointegrated/rubert-tiny2 (MIT), CLS + L2, 512 токенов; обучается только классификатор." if with_rubert else "GPU-прогон ещё не выполнен; результатов для RuBERT нет."),
              "Все исходные тексты, веса и parquet передаются вне Git."]
     report = "\n".join(rows) + "\n"
-    (root / "report.md").write_text(report)
+    (root / "report.md").write_text(report, encoding="utf-8")
     print(report)
     return summary
 

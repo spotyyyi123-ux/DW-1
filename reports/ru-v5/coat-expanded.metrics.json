@@ -1,0 +1,54 @@
+{
+  "dataset": "RussianNLP/coat",
+  "audit": {
+    "revision": "a2698e9e441144d39bedbc1d5812bb6351102d06",
+    "seed": 20261212,
+    "seen_test_ids_excluded": 1600,
+    "legacy_ids_excluded": 600,
+    "near_duplicates_removed": 5,
+    "input_sha256": {
+      "coat-train.parquet": "6a4df1b6fd9aeebb29157d731ab3bfe697b4a6fe68a9115e93fbd0263f52ab2d",
+      "coat-validation.parquet": "369844cd5ee46ffabbdf0bbbc1617ac89a298b637dd2d87bd4663aa0f6a3a506",
+      "predictions.parquet": "09431fb5efe541cdaa33c26c11f0298a8e83966523b446548d68d28a2a2197f0"
+    }
+  },
+  "split_counts": {
+    "selection": 1600,
+    "stack": 1597,
+    "test": 2598,
+    "train": 44000
+  },
+  "validation_auc": {
+    "style": 0.8580328124999999,
+    "sparse": 0.8191,
+    "sparse_style": 0.8803078125,
+    "all": 0.8815109374999999
+  },
+  "selected_on_validation": "all",
+  "target_auc": 0.9,
+  "target_met": false,
+  "test": {
+    "expanded": {
+      "roc_auc": 0.8835759156098139,
+      "f1_at_0_5": 0.7832278481012658,
+      "brier": 0.13850788629865257
+    },
+    "previous_stack": {
+      "roc_auc": 0.8642165461656987,
+      "f1_at_0_5": 0.7653543307086614,
+      "brier": 0.14942848076143997
+    }
+  },
+  "predictions_sha256": "9776c7c11396ddfe0074069cc476699ac35aab3949835ee5605405b1ff3329ad",
+  "model_sha256": "5558fa9c48cb296959417bb6b6e3856fba9dfbdf3afb34c3a094f3c8146bd465",
+  "sklearn": "1.9.1",
+  "test_auc_ci95": [
+    0.8714742355102524,
+    0.8947484147208724
+  ],
+  "paired_delta_auc_ci95": [
+    0.009570463434870257,
+    0.02878377977954242
+  ],
+  "model_scope": "public CoAT text provenance, not evaluated on Russian email"
+}

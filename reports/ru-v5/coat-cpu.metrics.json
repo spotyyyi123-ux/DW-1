@@ -1,0 +1,73 @@
+{
+  "selected_on_validation": "stack",
+  "target_auc": 0.9,
+  "target_met": false,
+  "paired_delta_auc_ci95": [
+    0.13384046875000002,
+    0.18148683593749998
+  ],
+  "methods": {
+    "word": {
+      "validation_auc": 0.721,
+      "test_auc": 0.7032499999999999,
+      "test_f1_at_0_5": 0.6219908913467794,
+      "test_brier": 0.21469161434026282
+    },
+    "word_char": {
+      "validation_auc": 0.779071875,
+      "test_auc": 0.7783640625,
+      "test_f1_at_0_5": 0.6813922356091031,
+      "test_brier": 0.1898071406189006
+    },
+    "style": {
+      "validation_auc": 0.82429296875,
+      "test_auc": 0.84218671875,
+      "test_f1_at_0_5": 0.734375,
+      "test_brier": 0.15866584711374498
+    },
+    "mini_frida": {
+      "validation_auc": 0.6267234375,
+      "test_auc": 0.6391374999999999,
+      "test_f1_at_0_5": 0.5786330457863305,
+      "test_brier": 0.3557654987532478
+    },
+    "stack": {
+      "validation_auc": 0.8497718750000001,
+      "test_auc": 0.8617640625,
+      "test_f1_at_0_5": 0.754863813229572,
+      "test_brier": 0.1514894375066535
+    }
+  },
+  "dataset": {
+    "revision": "a2698e9e441144d39bedbc1d5812bb6351102d06",
+    "dataset": "RussianNLP/coat",
+    "seed": 20261211,
+    "legacy_ids_excluded": 600,
+    "near_duplicates_removed": 0,
+    "input_sha256": {
+      "coat-train.parquet": "6a4df1b6fd9aeebb29157d731ab3bfe697b4a6fe68a9115e93fbd0263f52ab2d",
+      "coat-validation.parquet": "369844cd5ee46ffabbdf0bbbc1617ac89a298b637dd2d87bd4663aa0f6a3a506"
+    },
+    "split_policy": "official validation held out; development from official train"
+  },
+  "split_counts": {
+    "test": 1600,
+    "train": 12000,
+    "validation": 1600
+  },
+  "mini_frida": {
+    "repo": "toiletsandpaper/russian-ai-text-detector-mini-frida",
+    "revision": "2dad4ea50f8b2c5eb3b08d64c2472ba52bab179c",
+    "license": "MIT",
+    "source": "https://huggingface.co/toiletsandpaper/russian-ai-text-detector-mini-frida/tree/2dad4ea50f8b2c5eb3b08d64c2472ba52bab179c",
+    "sha256": {
+      "model.onnx": "bbdaadb7ebd2301143dcaff61023f68386693fdc7683d6acdfc3d538853d1ce9",
+      "tokenizer.json": "b6a9f282c732603652189b1fc2f32a2e2578b43927c5cf44a2e3585631419bb0",
+      "inference.json": "12778b46972075ecd01e73d260fb658e255021aef64c3e0555fa471d088391d7",
+      "config.json": "631e808e4354860e5fe0b5feb81c433a16d1f64abbcfea7311c4a0217e4f6887",
+      "README.md": "ba8e0973c3ad41af50fd45c2a95be32b48eecf5cff0857ce35d00a0a1fe08290"
+    }
+  },
+  "elapsed_seconds": 83.81,
+  "predictions_sha256": "09431fb5efe541cdaa33c26c11f0298a8e83966523b446548d68d28a2a2197f0"
+}

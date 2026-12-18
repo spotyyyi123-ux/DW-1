@@ -17,6 +17,7 @@ from dw1.extractors.text_utils import (
     tokenize_words,
 )
 from dw1.models.llm_detectors import cached_llm_signal
+from dw1.models.ru_cpu_ensemble import ru_cpu_signal
 
 log = logging.getLogger("dw1.extractors.body_text")
 
@@ -302,7 +303,7 @@ class BodyTextExtractor(BaseExtractor):
                     "model_version": self.version,
                 },
             }
-            llm_signal = cached_llm_signal(text)
+            llm_signal = cached_llm_signal(text) or ru_cpu_signal(text)
             if llm_signal is not None:
                 # Эвристики сохраняются как контекст, но не подменяют LLM-скор.
                 llm_signal["evidence"].append(

@@ -1,0 +1,46 @@
+{
+  "dataset": "RussianNLP/coat",
+  "audit": {
+    "revision": "a2698e9e441144d39bedbc1d5812bb6351102d06",
+    "seed": 20261215,
+    "seen_test_ids_excluded": 9393,
+    "legacy_ids_excluded": 600,
+    "near_duplicates_removed": 5,
+    "input_sha256": {
+      "coat-train.parquet": "6a4df1b6fd9aeebb29157d731ab3bfe697b4a6fe68a9115e93fbd0263f52ab2d",
+      "coat-validation.parquet": "369844cd5ee46ffabbdf0bbbc1617ac89a298b637dd2d87bd4663aa0f6a3a506",
+      "prior-1": "09431fb5efe541cdaa33c26c11f0298a8e83966523b446548d68d28a2a2197f0",
+      "prior-2": "9776c7c11396ddfe0074069cc476699ac35aab3949835ee5605405b1ff3329ad",
+      "prior-3": "f6086178863850e9312eb5081d840dab08f4bb2b0adba373e3f68464d73ce7fd",
+      "prior-4": "5cf343ad4b755ae4b70c9e923f9e89db9437d45b98d9975259199bd5410d7f4c"
+    }
+  },
+  "split_counts": {
+    "selection": 1599,
+    "stack": 5197,
+    "test": 2599,
+    "train": 44000
+  },
+  "validation_auc": {
+    "linear": 0.8901752190237797,
+    "tree": 0.8912234042553191,
+    "expanded_reference": 0.8706695869837296
+  },
+  "selected_on_validation": "tree",
+  "target_auc": 0.9,
+  "target_met": false,
+  "test": {
+    "lexical": {
+      "roc_auc": 0.8854787706519809,
+      "f1_at_0_5": 0.7774269928966061,
+      "brier": 0.13713748568212752
+    },
+    "expanded_reference": {
+      "roc_auc": 0.8696926629952034,
+      "f1_at_0_5": 0.7576117042309213,
+      "brier": 0.14703006110599992
+    }
+  },
+  "predictions_sha256": "56c376ed40e35d2f13ce852d2c325df9581f367ef4bbcbe0d63c1462d6bf5f81",
+  "model_sha256": "a6c5716693327542d75e4e3d81d21b075a1d2a56037694242c77da6a7d75b926"
+}
