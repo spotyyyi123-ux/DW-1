@@ -54,7 +54,7 @@ const pkg=JSON.parse(document.getElementById('data').textContent);
 const $=id=>document.getElementById(id), status=$('status');
 const source=new Map(pkg.rows.map(row=>[row.id,row]));
 let rows=pkg.rows.map(row=>({...row})),dirty=false;
-$('slot').textContent='Проверяющий '+pkg.reviewer_slot+' · Sprint 4';
+$('slot').textContent='Проверяющий '+pkg.reviewer_slot+' · Sprint '+(pkg.sprint||4);
 $('dataset').textContent=pkg.n_documents+' писем · '+pkg.clusters.length+' кластеров · '+pkg.dataset;
 for(const [i,c] of pkg.clusters.entries()){const o=document.createElement('option');o.value=c.cluster_id;o.textContent=(i+1)+' / '+pkg.clusters.length+' · '+c.cluster_id+' · '+c.size+' писем';$('cluster').append(o);}
 const filled=r=>Boolean(r.gold_group.trim()&&['near-dup','different'].includes(r.review));

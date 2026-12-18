@@ -117,7 +117,7 @@ def report_text(metrics: dict) -> str:
     source = metrics.get("gold_source", "unverified")
     human = source == "human"
     title = (
-        "Sprint 4 — кампании: BCubed F1 на человеческом gold"
+        "Кампании: BCubed F1 на человеческом gold"
         if human
         else (
             "Кампании: BCubed F1 — "

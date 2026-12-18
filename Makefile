@@ -28,6 +28,9 @@ lint:
 eval:
 ifeq ($(ABLA_CURVATURE),1)
 	PYTHONPATH=src $(PY) scripts/evaluate_sprint7_curvature.py --scores "$(CURVATURE_SCORES)" --benchmark "$(CURVATURE_BENCH)" --models "$(CURVATURE_MODELS)" --out "$(CURVATURE_OUT)"
+else ifeq ($(HUMAN_GOLD),1)
+	$(if $(and $(strip $(REVIEW_PACKAGE)),$(strip $(EMBEDDINGS)),$(strip $(ANNOTATIONS)),$(strip $(REVIEWERS))),,$(error HUMAN_GOLD=1 requires REVIEW_PACKAGE, EMBEDDINGS, ANNOTATIONS and REVIEWERS))
+	PYTHONPATH=src $(PY) -m dw1.eval.campaign_review --human-gold --package "$(REVIEW_PACKAGE)" --embeddings "$(EMBEDDINGS)" --annotations "$(ANNOTATIONS)" --reviewers $(REVIEWERS) $(if $(ADJUDICATED_BY),--adjudicated-by "$(ADJUDICATED_BY)") $(if $(ADJUDICATION_RECORD),--adjudication-record "$(ADJUDICATION_RECORD)") --out "$(EVAL_OUT)" --report "$(CAMPAIGN_REPORT)"
 else ifeq ($(ATTACKS_V2),1)
 	PYTHONPATH=src $(PY) -m dw1.eval.attacks_v2 --predictions "$(ATTACK_PREDICTIONS)" --out "$(ATTACK_EVAL_OUT)"
 else ifeq ($(QR),1)
@@ -139,5 +142,6 @@ campaign-eval:
 # Private packet: never add the generated HTML/ZIP with email bodies to public Git.
 HUMAN_PACKET_OUT ?= data/runs/sprint4/human-review
 HUMAN_REVIEWERS ?= 3
+HUMAN_SPRINT ?= 4
 human-review:
-	$(PY) -m dw1.campaigns.human_review --package "$(REVIEW_PACKAGE)" --out "$(HUMAN_PACKET_OUT)" --reviewers $(HUMAN_REVIEWERS)
+	PYTHONPATH=src $(PY) -m dw1.campaigns.human_review --package "$(REVIEW_PACKAGE)" --out "$(HUMAN_PACKET_OUT)" --reviewers $(HUMAN_REVIEWERS) --sprint $(HUMAN_SPRINT)

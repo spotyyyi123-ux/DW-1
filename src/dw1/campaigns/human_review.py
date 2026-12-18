@@ -60,7 +60,7 @@ def read_package(path: Path) -> dict:
     }
 
 
-def payload_for(package: dict, slot: str) -> dict:
+def payload_for(package: dict, slot: str, sprint: int = 4) -> dict:
     manifest = package["manifest"]
     by_id = {d["id"]: d["text"] for d in package["documents"]}
     clusters = package["campaigns"]["clusters"]
@@ -82,14 +82,15 @@ def payload_for(package: dict, slot: str) -> dict:
         "package_id": manifest["package_id"],
         "dataset": manifest["provenance"]["dataset"],
         "reviewer_slot": slot,
+        "sprint": sprint,
         "n_documents": len(rows),
         "rows": rows,
         "clusters": [{"cluster_id": c["cluster_id"], "size": c["size"]} for c in clusters],
     }
 
 
-def instructions(n_reviewers: int) -> str:
-    return f"""DW-1 — Sprint 4, задача 3: независимая ручная разметка
+def instructions(n_reviewers: int, sprint: int = 4) -> str:
+    return f"""DW-1 — Sprint {sprint}, задача 3: независимая ручная разметка
 
 КАК НАЧАТЬ
 1. Полностью распакуйте архив. Откройте START.html обычным браузером.
@@ -130,7 +131,7 @@ def instructions(n_reviewers: int) -> str:
 """
 
 
-def write_human_packet(package: dict, out: Path, n_reviewers: int = 3) -> dict:
+def write_human_packet(package: dict, out: Path, n_reviewers: int = 3, sprint: int = 4) -> dict:
     if n_reviewers not in (2, 3):
         raise ValueError("Need 2 or 3 reviewers")
     if out.exists() and any(out.iterdir()):
@@ -140,7 +141,9 @@ def write_human_packet(package: dict, out: Path, n_reviewers: int = 3) -> dict:
     links = []
     for slot in "ABC"[:n_reviewers]:
         name = f"reviewer-{slot}.html"
-        (out / name).write_text(render_human_review(payload_for(package, slot)), encoding="utf-8")
+        (out / name).write_text(
+            render_human_review(payload_for(package, slot, sprint)), encoding="utf-8"
+        )
         files.append(name)
         links.append(f'<li><a href="{name}">Страница проверяющего {slot}</a> — все 600 писем</li>')
     manifest = package["manifest"]
@@ -150,7 +153,7 @@ def write_human_packet(package: dict, out: Path, n_reviewers: int = 3) -> dict:
         "<title>DW-1 — начать ручную разметку</title>"
         "<style>body{font:19px/1.7 system-ui;max-width:850px;margin:50px auto;padding:20px}"
         "a{color:#285fbe}li{padding:12px}strong{color:#194b8e}</style>"
-        "<h1>Ручная разметка писем</h1><p>600 писем · 50 кластеров · Sprint 4</p>"
+        f"<h1>Ручная разметка писем</h1><p>600 писем · 50 кластеров · Sprint {sprint}</p>"
         f"<p>{html.escape(manifest['provenance']['dataset'])}</p>"
         "<p><strong>Каждую страницу заполняет отдельный человек самостоятельно.</strong>"
         " Все страницы содержат один набор писем с пустыми ответами.</p><ul>"
@@ -161,7 +164,7 @@ def write_human_packet(package: dict, out: Path, n_reviewers: int = 3) -> dict:
         "</html>",
         encoding="utf-8",
     )
-    (out / "INSTRUCTIONS.txt").write_text(instructions(n_reviewers), encoding="utf-8-sig")
+    (out / "INSTRUCTIONS.txt").write_text(instructions(n_reviewers, sprint), encoding="utf-8-sig")
     protocol = {
         "protocol": PROTOCOL,
         "package_id": manifest["package_id"],
@@ -184,7 +187,7 @@ def write_human_packet(package: dict, out: Path, n_reviewers: int = 3) -> dict:
         json.dumps(protocol, ensure_ascii=False, indent=2), encoding="utf-8"
     )
     status = {
-        "task": "Sprint 4 task 3",
+        "task": f"Sprint {sprint} task 3",
         "status": "awaiting_independent_human_annotations",
         "package_id": manifest["package_id"],
         "n_documents": 600,
@@ -208,8 +211,9 @@ def main():
     )
     ap.add_argument("--out", type=Path, default=Path("data/runs/sprint4/human-review"))
     ap.add_argument("--reviewers", type=int, choices=(2, 3), default=3)
+    ap.add_argument("--sprint", type=int, choices=(4, 7), default=4)
     args = ap.parse_args()
-    result = write_human_packet(read_package(args.package), args.out, args.reviewers)
+    result = write_human_packet(read_package(args.package), args.out, args.reviewers, args.sprint)
     print(
         json.dumps(
             {

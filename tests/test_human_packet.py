@@ -123,3 +123,80 @@ def test_incomplete_or_ambiguous_archive_rejected(tmp_path):
         archive.write(root / "manifest.json", "review/manifest.json")
     with pytest.raises(ValueError, match="ambiguous"):
         read_package(bad)
+
+
+def _export_fixture(package, path, slot, author, *, draft=False, changed=False):
+    from dw1.campaigns.human_review import PROTOCOL
+
+    payload = payload_for(package, slot)
+    rows = []
+    for index, row in enumerate(payload["rows"]):
+        group = row["predicted_cluster"]
+        if changed and index == 0:
+            group = "different-group"
+        if draft and index >= 3:
+            group = ""
+        rows.append(
+            {
+                "id": row["id"],
+                "predicted_cluster": row["predicted_cluster"],
+                "text_sha256": row["text_sha256"],
+                "package_id": payload["package_id"],
+                "gold_group": group,
+                "review": ("near-dup" if group else ""),
+                "annotator": author,
+                "reviewer_slot": slot,
+                "annotation_source": "unconfirmed" if draft else "human",
+                "protocol": PROTOCOL,
+                "stage": "independent",
+                "human_confirmed": not draft,
+                "independent_confirmed": not draft,
+            }
+        )
+    path.write_text("\n".join(json.dumps(row) for row in rows), encoding="utf-8")
+    return path
+
+
+def test_sprint7_progress_does_not_promote_drafts_or_duplicate_people(tmp_path):
+    from dw1.eval.review_progress import audit
+
+    root = source_package(tmp_path)
+    package = read_package(root)
+    a = _export_fixture(package, tmp_path / "synthetic-a.jsonl", "A", "fixture-one")
+    duplicate = _export_fixture(package, tmp_path / "synthetic-b.jsonl", "B", "fixture-one")
+    draft = _export_fixture(package, tmp_path / "synthetic-c.jsonl", "C", "fixture-two", draft=True)
+    public, private = audit(root, [a, duplicate, draft])
+    assert public["received_independent_annotations"] == 1
+    assert public["confirmed_document_reviews"] == 600
+    assert len(public["rejected_exports"]) == 1
+    assert public["review_progress"][1]["resolved_documents"] == 3
+    assert public["human_bcubed_f1"] is None
+    assert private is None
+    assert "fixture-one" not in json.dumps(public)
+
+
+def test_sprint7_private_disagreement_lists_partitions_without_deciding(tmp_path):
+    from dw1.eval.review_progress import audit
+
+    root = source_package(tmp_path)
+    package = read_package(root)
+    a = _export_fixture(package, tmp_path / "synthetic-a.jsonl", "A", "fixture-one")
+    b = _export_fixture(package, tmp_path / "synthetic-b.jsonl", "B", "fixture-two", changed=True)
+    public, private = audit(root, [a, b])
+    assert public["received_independent_annotations"] == 2
+    assert public["n_disagreements"] == 12
+    assert public["human_bcubed_f1"] is None
+    assert private["human_confirmed"] is False
+    assert len(private["disagreements"]) == 12
+    assert "PRIVATE SOURCE" not in json.dumps(private)
+
+
+def test_sprint7_packet_uses_new_label_and_same_frozen_identity(tmp_path):
+    package = read_package(source_package(tmp_path))
+    out = tmp_path / "sprint7"
+    protocol = write_human_packet(package, out, sprint=7)
+    page, payload = payload_from_page(out / "reviewer-A.html")
+    assert payload["sprint"] == 7
+    assert payload["package_id"] == protocol["package_id"]
+    assert all(not row["gold_group"] for row in payload["rows"])
+    assert "Sprint 7" in (out / "START.html").read_text(encoding="utf-8")
