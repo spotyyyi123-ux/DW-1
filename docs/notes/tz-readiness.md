@@ -10,7 +10,7 @@
 | M1 | данные + datasheet + splits | 🟡 | стартовый набор, datasheet, splits; **сплит по группам near-dup** (`data/bench_groups.csv`, `splits.yaml: email_group_splits`); **не скачаны** полный Enron, RAID, GenImage, Nazario 2005–25; лицензии seven-phishing/Enron на проверке |
 | M2 | текст: TF-IDF + Fast-DetectGPT, EN→RU калибровка | ✅ | `reports/sprint2-llm/`, `reports/ru-v5/` (RU v5) |
 | M3 | структура: headers/html/links/qr/images; аблация «только структура ≥ текст» | 🟡 | экстракторы есть; аблации сделаны (`docs/notes/ablations.md`), но «только структура» не догоняет текст (AUC 0.5) — критерий не выполнен |
-| M4 | кампании: BCubed F1 ≥ 0.8, скелет читаем | 🟡 | BCubed (прокси-gold) 0.900 baseline; скелет покрытие 99.8% (`docs/notes/skeleton-metrics.md`); **инфраструктура ручной разметки (human gold) в main**, человеческий F1 не измерен (нужны 2–3 разметчика) |
+| M4 | кампании: BCubed F1 ≥ 0.8, скелет читаем | 🟡 | BCubed (прокси-gold) 0.900 baseline; скелет покрытие 99.8% (`docs/notes/skeleton-metrics.md`); **инфраструктура human-gold в main, 3 страницы разметки подготовлены, подтверждённых ответов разметчиков: 0/2** — человеческий F1 не измерен (`docs/notes/sprint7-bcubed.md`) |
 | M5 | фузия: ECE < 0.05, rejection, FPR на легит | ✅ | ECE 0.006/0.007, rejection 0.6, FP 0% (Enron, 100) |
 | M6 | объяснения + атаки | 🟡 | comprehensiveness/sufficiency отчитаны; 6/7 атак скриптами; **LLM-перефраз и watermark spoofing нет** |
 | M7 | UI + фидбек | ✅ | веб-интерфейс аналитика (`docs/web-interface.md`, `src/dw1/api/web/`), карточки HTML; **фидбек: кнопки в UI → POST /v1/feedback → SQLite** (тесты `tests/test_api_feedback.py`) |
@@ -41,7 +41,7 @@
 | ARI, homogeneity, completeness | ✅ | `tz-metrics.md` (baseline ARI 0.959; v2 ARI 0.444) |
 | Точность скелета | ✅ (прокси) | `docs/notes/skeleton-metrics.md` (покрытие 99.8%, 50/50 кластеров) |
 | Latency p50/p95, токены/письмо | ✅ | `tz-metrics.md` (56.8 / 312 мс; ~324 токена) |
-| Аблации (7) | ✅ | `docs/notes/ablations.md` (text-only=full=1.0 in-domain; structure/images-only=0.5) |
+| Аблации (7) | ✅ | `docs/notes/ablations.md`; **реальная аблация curvature** (Ева, 185 писем): test ECE provenance full **0.051** vs no_curvature **0.107** (AUC 1.0/1.0), validation — обратное (0.091 vs 0.059) → устойчивого улучшения калибровки нет; intent — все 185 фишинг, AUC не определён (`docs/notes/sprint7-attacks.md`) |
 | Метрики по элементам | ✅ | `docs/notes/element-metrics.md` (per-extractor accuracy/F1/coverage: body_text 1.0/0.98, cta 0.22/0.23, subject 0.40/0.33, остальные 0 — unknown) |
 | Headers-модель | ✅ | `docs/notes/headers-model.md` (HistGB, AUC 0.523 — слабая) |
 | Кэш экстракторов (content-hash) | ✅ | `extractors.extract_with_cache`, `tests/test_extractor_cache.py` |
@@ -65,9 +65,9 @@
 
 ## Что не выполнено (честно) и почему
 
-1. **Human-gold BCubed** — нужны 2–3 независимых разметчика; инфраструктура
-   (`human_review`, `human_gold`, `campaign_review --human-gold`, `docs/notes/sprint4-human-bcubed-method.md`)
-   в main, ответы разметчиков ожидаются.
+1. **Human-gold BCubed** — нужны 2–3 независимых разметчика; пакет проверен (SHA-256,
+   immutable ID), подготовлены 3 приватные страницы и `review_progress`, но
+   **подтверждённых ответов 0** (`docs/notes/sprint7-bcubed.md`); инфраструктура в main.
 2. **token-F1 рациональностей** — нужна ручная разметка 200 писем.
 3. **LLM-перефраз** — нужен внешний генератор; локальная часть атак v2 (7 скриптовых) сделана.
 4. **Watermark spoofing** — нет детектора водяных знаков.
