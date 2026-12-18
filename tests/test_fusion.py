@@ -242,3 +242,26 @@ def test_suppressors_lower_intent_confidence():
     # базовая уверенность 0.1*0.6 = 0.06, после гасителя — меньше
     assert fused["intent"]["confidence"] < 0.06
     assert any("гаситель" in item for item in fused["counter_evidence"])
+
+
+def test_axis_ci95_present():
+    signals = {
+        "body_text": {
+            "ai_provenance": {
+                "label": "ai_generated",
+                "confidence": 0.8,
+                "evidence": [],
+                "model_version": "t",
+            },
+            "intent": {
+                "label": "phishing",
+                "confidence": 0.7,
+                "evidence": [],
+                "model_version": "t",
+            },
+        }
+    }
+    fused = fuse(signals)
+    ci = fused["ai_provenance"]["ci95"]
+    assert len(ci) == 2
+    assert 0.0 <= ci[0] <= ci[1] <= 0.95
