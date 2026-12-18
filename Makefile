@@ -26,7 +26,9 @@ lint:
 	PYTHONPATH=src $(PY) -m mypy src
 
 eval:
-ifeq ($(ATTACKS_V2),1)
+ifeq ($(DATA_AUDIT),1)
+	$(PY) scripts/evaluate_sprint7_data.py $(foreach path,$(DATA_RAW_ROOTS),--raw-root "$(path)")
+else ifeq ($(ATTACKS_V2),1)
 	PYTHONPATH=src $(PY) -m dw1.eval.attacks_v2 --predictions "$(ATTACK_PREDICTIONS)" --out "$(ATTACK_EVAL_OUT)"
 else ifeq ($(QR),1)
 	$(PY) scripts/validate_qr.py
