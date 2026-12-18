@@ -1,0 +1,98 @@
+{
+  "cohort_size": 185,
+  "split_counts": {
+    "train": 131,
+    "validation": 31,
+    "test": 23
+  },
+  "threshold": 0.5,
+  "metrics": {
+    "validation": {
+      "provenance": {
+        "full": {
+          "n": 31,
+          "positive": 16,
+          "negative": 15,
+          "roc_auc": 1.0,
+          "f1": 1.0,
+          "ece": 0.09099525550686847
+        },
+        "no_curvature": {
+          "n": 31,
+          "positive": 16,
+          "negative": 15,
+          "roc_auc": 1.0,
+          "f1": 0.9142857142857143,
+          "ece": 0.05849493400054383
+        }
+      },
+      "intent": {
+        "full": {
+          "n": 31,
+          "positive": 31,
+          "negative": 0,
+          "roc_auc": null,
+          "f1": 0.8928571428571429,
+          "ece": 0.20735120160001858
+        },
+        "no_curvature": {
+          "n": 31,
+          "positive": 31,
+          "negative": 0,
+          "roc_auc": null,
+          "f1": 0.8928571428571429,
+          "ece": 0.20735120160001858
+        }
+      }
+    },
+    "test": {
+      "provenance": {
+        "full": {
+          "n": 23,
+          "positive": 15,
+          "negative": 8,
+          "roc_auc": 1.0,
+          "f1": 1.0,
+          "ece": 0.051125610351068634
+        },
+        "no_curvature": {
+          "n": 23,
+          "positive": 15,
+          "negative": 8,
+          "roc_auc": 1.0,
+          "f1": 1.0,
+          "ece": 0.10651302289288728
+        }
+      },
+      "intent": {
+        "full": {
+          "n": 23,
+          "positive": 23,
+          "negative": 0,
+          "roc_auc": null,
+          "f1": 0.8780487804878049,
+          "ece": 0.24023987808261962
+        },
+        "no_curvature": {
+          "n": 23,
+          "positive": 23,
+          "negative": 0,
+          "roc_auc": null,
+          "f1": 0.8780487804878049,
+          "ece": 0.24023987808261962
+        }
+      }
+    }
+  },
+  "fast_detectgpt_version": "fast-detectgpt-analytic-qwen:Qwen/Qwen2.5-0.5B@060db6499f32faf8b98477b0a26969ef7d8b9987:max512:runnera9d7dfb3ef32",
+  "model_versions": {
+    "provenance": "tfidf-svd64-histgb-w1-v1-multi",
+    "intent": "tfidf-svd64-histgb-w1-v1-intent"
+  },
+  "input_sha256": {
+    "scores": "f4dc7d291b43badb6030ab264f0d3d8e9edeecd3a258d2d29cf1a0bcc94f802d",
+    "models": "be3937bcc37bb406577e27a4141479572fb5a95be5ef7702d038c364cac10292",
+    "benchmark": "0209af4b407024a8f3023da3c990c9d3083ed2937f3fa2446aaca5192b097283"
+  },
+  "predictions_sha256": "791ad14dca44a1a908dac09b790efd2ac8491af3f55b2650d098ea447cb04a0b"
+}

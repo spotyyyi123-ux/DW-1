@@ -26,7 +26,9 @@ lint:
 	PYTHONPATH=src $(PY) -m mypy src
 
 eval:
-ifeq ($(ATTACKS_V2),1)
+ifeq ($(ABLA_CURVATURE),1)
+	PYTHONPATH=src $(PY) scripts/evaluate_sprint7_curvature.py --scores "$(CURVATURE_SCORES)" --benchmark "$(CURVATURE_BENCH)" --models "$(CURVATURE_MODELS)" --out "$(CURVATURE_OUT)"
+else ifeq ($(ATTACKS_V2),1)
 	PYTHONPATH=src $(PY) -m dw1.eval.attacks_v2 --predictions "$(ATTACK_PREDICTIONS)" --out "$(ATTACK_EVAL_OUT)"
 else ifeq ($(QR),1)
 	$(PY) scripts/validate_qr.py
@@ -70,6 +72,10 @@ endif
 endif
 
 EVAL_OUT ?= $(if $(filter 1,$(HUMAN_GOLD)),data/runs/sprint4/campaigns/human-eval,data/runs/sprint3/campaigns/eval)
+CURVATURE_SCORES ?= data/runs/sprint3/email_scores.parquet
+CURVATURE_BENCH ?= data/sprint2/bench_licensed.zip
+CURVATURE_MODELS ?= data/runs/sprint7/models/models.json
+CURVATURE_OUT ?= data/runs/sprint7/curvature
 RU_V5_RAW ?= data/raw/coat
 RU_V5_MODEL ?= data/models/ru-v5
 RU_V5_OUT ?= data/runs/ru-v5/cpu-evaluation
