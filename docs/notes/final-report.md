@@ -55,7 +55,9 @@ HDBSCAN + скелет шаблона) → SOC-карточка с объясн�
 3. **LLM-перефраз** — нужен внешний генератор; подтверждённого внешнего результата нет,
    локально сделаны 7 скриптовых атак (`docs/notes/sprint7-attacks.md`).
 4. **Watermark spoofing** — нет детектора водяных знаков.
-5. **Полный набор данных §5** (Enron 1.7 ГБ, RAID, GenImage, Nazario 2005–25) — не скачаны.
+5. **Часть набора данных §5** — не скачаны Enron full, GenImage (NC), RAID train/extra,
+   SemEval-8 (DMCA); RAID test.csv и Nazario mbox скачаны (Sprint 7, Алина);
+   `ai_polished` — эвристика без оценки (precision/recall/F1 = null).
 6. **`.msg`** — не реализован (только `.eml`).
 7. **SHAP/permutation, CLIP, OCR, Binoculars/DetectGPT** — не реализованы/не запускались.
 8. **Реальная почта заказчика** — нет доступа; все метрики на публичных наборах.

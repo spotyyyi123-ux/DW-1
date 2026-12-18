@@ -7,7 +7,7 @@
 | Веха | Критерий | Статус | Доказательство |
 |---|---|---|---|
 | M0 | скелет .eml → Evidence v1 → карточка, CI | ✅ | `make demo`, `src/dw1/evidence.py`, CI |
-| M1 | данные + datasheet + splits | 🟡 | стартовый набор, datasheet, splits; **сплит по группам near-dup** (`data/bench_groups.csv`, `splits.yaml: email_group_splits`); **не скачаны** полный Enron, RAID, GenImage, Nazario 2005–25; лицензии seven-phishing/Enron на проверке |
+| M1 | данные + datasheet + splits | 🟡 | **Sprint 7 (Алина): SHA-256 35 файлов, RAID test.csv 1.22 ГБ (MIT, без gold-меток), Nazario 16 mbox (8476 писем), datasheet обновлён**; **сплит по группам near-dup** (`data/bench_groups.csv`); **не скачаны**: Enron full, GenImage (NC), RAID train/extra (~15 ГБ), SemEval-8 (DMCA), непрерывная серия Nazario; лицензии seven-phishing/Enron на проверке |
 | M2 | текст: TF-IDF + Fast-DetectGPT, EN→RU калибровка | ✅ | `reports/sprint2-llm/`, `reports/ru-v5/` (RU v5) |
 | M3 | структура: headers/html/links/qr/images; аблация «только структура ≥ текст» | 🟡 | экстракторы есть; аблации сделаны (`docs/notes/ablations.md`), но «только структура» не догоняет текст (AUC 0.5) — критерий не выполнен |
 | M4 | кампании: BCubed F1 ≥ 0.8, скелет читаем | 🟡/✅ | прокси-gold: baseline **0.900** (≥0.8 ✓) / v2 0.689; **AI-template gold** (typed skeleton, 302 группы): baseline **0.724** / v2 0.422; человеческая разметка **отменена владельцем** (в ТЗ буквально не прописана) → не измерена; скелет покрытие 99.8% |
@@ -21,7 +21,7 @@
 | Модуль | Статус | Детали |
 |---|---|---|
 | W1 ингест и данные | 🟡 | MIME `.eml` ✅; **`.msg` не реализован**; загрузчики, datasheet, splits, TF-IDF-бейзлайн ✅ |
-| W2 текстовые детекторы | ✅ | стилометрия, TF-IDF, Fast-DetectGPT (EN; RU v5: CoAT AUC 0.9001), калибровка EN/RU, `ai_polished` (эвристика); Binoculars/DetectGPT — опциональные, не запускались |
+| W2 текстовые детекторы | 🟡 | стилометрия, TF-IDF, Fast-DetectGPT (EN; RU v5: CoAT AUC 0.9001), калибровка EN/RU; **`ai_polished` — эвристика, precision/recall/F1 = null (не оценена)**; Binoculars/DetectGPT не запускались |
 | W3 структурные сигналы | ✅ | headers (эвристики + HistGB-модель, AUC 0.52 — слабая), html, links, qr (+v2), images (+v3); OCR/CLIP не использованы |
 | W4 кампании и фузия | ✅/🟡 | MinHash/LSH + embeddings + HDBSCAN + скелет ✅; фузия 2 осей, isotonic, CI95, rejection ✅; human-gold BCubed 🟡 |
 | W5 объяснимость/устойчивость/UI | 🟡 | faithfulness (comprehensiveness/sufficiency) ✅ и **в Evidence**; **highlights (спаны ссылок/CTA/срочности)** ✅; атаки 6/7 ✅; веб-UI + фидбек + экспорт JSONL ✅; **SHAP/permutation, token-F1, watermark spoofing — нет** |
@@ -72,7 +72,10 @@
 2. **token-F1 рациональностей** — нужна ручная разметка 200 писем.
 3. **LLM-перефраз** — нужен внешний генератор; локальная часть атак v2 (7 скриптовых) сделана.
 4. **Watermark spoofing** — нет детектора водяных знаков.
-5. **Полный набор данных §5** (Enron 1.7 ГБ, RAID, GenImage, Nazario 2005–25) — не скачаны/лицензии.
+5. **Часть данных §5** — не скачаны: полный Enron (лицензия/приватность), GenImage
+   (CC-BY-NC-SA, 10–20 ГБ), RAID train/extra (~15 ГБ), SemEval-8 (DMCA 451),
+   непрерывная серия Nazario 2005–25; RAID test.csv и Nazario mbox скачаны (Sprint 7).
+   **`ai_polished`** — эвристика, метрики не измерены (нет лицензированного gold).
 6. **`.msg`** — не реализован (только `.eml`).
 7. **SHAP/permutation, CLIP, OCR, Binoculars/DetectGPT** — не реализованы/не запускались.
 8. **Реальная почта заказчика** — нет доступа к данным; все метрики на публичных наборах.
