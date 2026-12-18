@@ -81,6 +81,13 @@
           <div id="empty-result" class="card empty-result"><div class="empty-icon">✉</div><h3>Ожидаем письмо</h3><p class="muted">Здесь появятся оценки, признаки и объяснения после проверки.</p></div>
           <div id="result" hidden>
             <div id="message-meta" class="card message-meta"></div>
+            <div id="feedback-card" class="card" hidden>
+              <span class="muted small">Ваша оценка поможет улучшить систему:</span>
+              <button type="button" class="button secondary" data-feedback-verdict="agree">Согласен</button>
+              <button type="button" class="button secondary" data-feedback-verdict="disagree">Не согласен</button>
+              <button type="button" class="button secondary" data-feedback-verdict="unsure">Не уверен</button>
+              <span id="feedback-status" class="muted small"></span>
+            </div>
             <div id="axis-grid" class="axis-grid"></div>
             <div class="card detail-card">
               <div class="detail-tabs" role="tablist" aria-label="Детали анализа">

@@ -369,6 +369,13 @@ function renderDetail() {
     tab.setAttribute("aria-selected", String(selected));
     tab.tabIndex = selected ? 0 : -1;
   });
+  const feedbackCard = $("#feedback-card");
+  if (feedbackCard) {
+    feedbackCard.hidden = false;
+    feedbackCard.dataset.messageId = String(state.current.data.message_id || "");
+    const status = $("#feedback-status");
+    if (status) status.textContent = "";
+  }
 }
 
 function historyAxis(entry, key) {
@@ -544,4 +551,30 @@ request("/v1/ui/status").then(() => {
   $("#api-status").classList.add("error");
   $("#api-status span").textContent = "API недоступен";
   announce("Соединение с сервером отсутствует. Запустите DW-1 локально.", "error");
+});
+
+// SOC feedback (SPEC M7): кнопки под карточкой → POST /v1/feedback (SQLite).
+document.addEventListener("click", async (event) => {
+  const target = event.target.closest ? event.target.closest("[data-feedback-verdict]") : null;
+  if (!target) return;
+  const card = $("#feedback-card");
+  const messageId = card && card.dataset.messageId;
+  const status = $("#feedback-status");
+  if (!messageId || !status) return;
+  status.textContent = "Отправка…";
+  try {
+    const response = await fetch("/v1/feedback", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        message_id: messageId,
+        axis: "feedback",
+        verdict: target.dataset.feedbackVerdict,
+        note: "",
+      }),
+    });
+    status.textContent = response.ok ? "Спасибо, фидбек сохранён." : "Не удалось сохранить фидбек.";
+  } catch (error) {
+    status.textContent = "Ошибка сети: " + error.message;
+  }
 });
