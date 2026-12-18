@@ -1,0 +1,50 @@
+{
+  "checked_at": "2026-12-18",
+  "datasets": [
+    {
+      "dataset": "raid-train-extra",
+      "source_url": "https://huggingface.co/datasets/liamdugan/raid/tree/865cac74188466cb0c3b7574a10204007b57a459",
+      "license": "MIT",
+      "status": "not_downloaded",
+      "reason": "Только test.csv входит в Sprint 7. Train 11 779 491 051 байт и extra 3 707 337 095 байт не помещаются с резервом на текущем диске. Streaming не выполнялся."
+    },
+    {
+      "dataset": "enron-full",
+      "source_url": "https://www.cs.cmu.edu/~enron/",
+      "license": "на проверке",
+      "status": "not_downloaded",
+      "reason": "Нет подтверждённого разрешения проекта на полный корпус; приватность реальных людей. Наличие Enron в bench тимлида не означает загрузку полного архива. В облако не передавался."
+    },
+    {
+      "dataset": "genimage-sd14",
+      "source_url": "https://github.com/GenImage-Dataset/GenImage",
+      "license": "CC-BY-NC-SA-4.0 + дополнительные условия; только некоммерческое использование",
+      "status": "not_downloaded",
+      "reason": "Опциональная image-ветка, объём порядка 10–20 ГБ превышает свободное место. Проверен оригинальный файл License: некоммерческое использование с дополнительными условиями. Применимость в продукте Doctor Web отдельно не согласована."
+    },
+    {
+      "dataset": "semeval8-subtask-c",
+      "source_url": "https://github.com/mbzuai-nlp/SemEval2024-task8",
+      "license": "на проверке (зеркало заявляет Apache-2.0)",
+      "status": "not_downloaded",
+      "reason": "GitHub API вернул HTTP 451 Repository access blocked / dmca 2026-12-18. HF-зеркало d0rj доступно, но его метаданные не снимают вопрос прав на исходное содержимое. Сырые данные зеркала не загружались."
+    },
+    {
+      "dataset": "nazario-private-phishing4",
+      "source_url": "https://monkey.org/~jose/phishing/",
+      "license": "CC-BY-4.0 (публичный каталог)",
+      "status": "not_downloaded",
+      "reason": "Архив с префиксом private исключён до отдельной проверки приватности. Загружены остальные публичные mbox, а не непрерывная ежегодная серия 2005–2025."
+    }
+  ],
+  "ai_polished": {
+    "status": "heuristic_not_evaluated",
+    "source": "src/dw1/extractors/body_text.py",
+    "rule": "0.50 <= ai_score <= 0.65 and typo_count == 0",
+    "calibrated": false,
+    "precision": null,
+    "recall": null,
+    "f1": null,
+    "reason": "Нет проверенного лицензированного gold для редактирования человеческого текста ИИ. SemEval C размечает границу human→machine, а не факт стилистического редактирования; метрика на нём была бы только прокси."
+  }
+}

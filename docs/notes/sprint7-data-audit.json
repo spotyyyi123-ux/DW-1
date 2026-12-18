@@ -1,0 +1,553 @@
+{
+  "created_at": "2026-12-18T06:31:20.903789+00:00",
+  "status": {
+    "checked_at": "2026-12-18",
+    "datasets": [
+      {
+        "dataset": "raid-train-extra",
+        "source_url": "https://huggingface.co/datasets/liamdugan/raid/tree/865cac74188466cb0c3b7574a10204007b57a459",
+        "license": "MIT",
+        "status": "not_downloaded",
+        "reason": "Только test.csv входит в Sprint 7. Train 11 779 491 051 байт и extra 3 707 337 095 байт не помещаются с резервом на текущем диске. Streaming не выполнялся."
+      },
+      {
+        "dataset": "enron-full",
+        "source_url": "https://www.cs.cmu.edu/~enron/",
+        "license": "на проверке",
+        "status": "not_downloaded",
+        "reason": "Нет подтверждённого разрешения проекта на полный корпус; приватность реальных людей. Наличие Enron в bench тимлида не означает загрузку полного архива. В облако не передавался."
+      },
+      {
+        "dataset": "genimage-sd14",
+        "source_url": "https://github.com/GenImage-Dataset/GenImage",
+        "license": "CC-BY-NC-SA-4.0 + дополнительные условия; только некоммерческое использование",
+        "status": "not_downloaded",
+        "reason": "Опциональная image-ветка, объём порядка 10–20 ГБ превышает свободное место. Проверен оригинальный файл License: некоммерческое использование с дополнительными условиями. Применимость в продукте Doctor Web отдельно не согласована."
+      },
+      {
+        "dataset": "semeval8-subtask-c",
+        "source_url": "https://github.com/mbzuai-nlp/SemEval2024-task8",
+        "license": "на проверке (зеркало заявляет Apache-2.0)",
+        "status": "not_downloaded",
+        "reason": "GitHub API вернул HTTP 451 Repository access blocked / dmca 2026-12-18. HF-зеркало d0rj доступно, но его метаданные не снимают вопрос прав на исходное содержимое. Сырые данные зеркала не загружались."
+      },
+      {
+        "dataset": "nazario-private-phishing4",
+        "source_url": "https://monkey.org/~jose/phishing/",
+        "license": "CC-BY-4.0 (публичный каталог)",
+        "status": "not_downloaded",
+        "reason": "Архив с префиксом private исключён до отдельной проверки приватности. Загружены остальные публичные mbox, а не непрерывная ежегодная серия 2005–2025."
+      }
+    ],
+    "ai_polished": {
+      "status": "heuristic_not_evaluated",
+      "source": "src/dw1/extractors/body_text.py",
+      "rule": "0.50 <= ai_score <= 0.65 and typo_count == 0",
+      "calibrated": false,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "reason": "Нет проверенного лицензированного gold для редактирования человеческого текста ИИ. SemEval C размечает границу human→machine, а не факт стилистического редактирования; метрика на нём была бы только прокси."
+    }
+  },
+  "manifest": [
+    {
+      "dataset": "seven-phishing-test",
+      "source_url": "https://huggingface.co/datasets/puyang2025/seven-phishing-email-datasets",
+      "license": "на проверке (upstream: other; смесь 7 корпусов)",
+      "sha256": "23b8544a3ca164d09e2de949cf3c7cbf9890afa40d5d80bd0736a68190432717",
+      "downloaded_at": "2026-10-21",
+      "downloaded_by": "тимлид (DSH-агент)",
+      "notes": "test split: 20304 письма; кластеризация: 427 кластеров",
+      "verification": "team_record_not_locally_verifiable"
+    },
+    {
+      "dataset": "llmgen-phishing",
+      "source_url": "https://huggingface.co/datasets/Dizzzy0x00/LLMGen-Phishing-Email-Dataset/resolve/d717e5457b71cb44dd038dafe6a81cea5e0badab/README.md",
+      "license": "Apache-2.0",
+      "sha256": "d0a7b712aa837b47e7f1dc03cf908e29aa0069aa2d4552692dd536282a9d7e43",
+      "downloaded_at": "2026-10-22T14:31:48.620544+00:00",
+      "downloaded_by": "w1-script",
+      "notes": "file=README.md; revision=d717e5457b71cb44dd038dafe6a81cea5e0badab",
+      "verification": "verified_local",
+      "bytes": 2012
+    },
+    {
+      "dataset": "llmgen-phishing",
+      "source_url": "https://huggingface.co/datasets/Dizzzy0x00/LLMGen-Phishing-Email-Dataset/resolve/d717e5457b71cb44dd038dafe6a81cea5e0badab/GPT_Phishing_Email_dataset.csv",
+      "license": "Apache-2.0",
+      "sha256": "e3a335c8acacec09afaa4b9a14c7010195063310e4dcfbae38c1fa50b8d48dc3",
+      "downloaded_at": "2026-10-22T14:31:49.882326+00:00",
+      "downloaded_by": "w1-script",
+      "notes": "file=GPT_Phishing_Email_dataset.csv; revision=d717e5457b71cb44dd038dafe6a81cea5e0badab",
+      "verification": "verified_local",
+      "bytes": 5690445
+    },
+    {
+      "dataset": "llmgen-phishing",
+      "source_url": "https://huggingface.co/datasets/Dizzzy0x00/LLMGen-Phishing-Email-Dataset/resolve/d717e5457b71cb44dd038dafe6a81cea5e0badab/CN_Phishing_Email_dataset.csv",
+      "license": "Apache-2.0",
+      "sha256": "102e2c44239698c73e5e34abe277ca7aca25424cacb8af9425549a30fb0fc529",
+      "downloaded_at": "2026-10-22T14:31:50.894664+00:00",
+      "downloaded_by": "w1-script",
+      "notes": "file=CN_Phishing_Email_dataset.csv; revision=d717e5457b71cb44dd038dafe6a81cea5e0badab",
+      "verification": "verified_local",
+      "bytes": 3933856
+    },
+    {
+      "dataset": "llmtrace",
+      "source_url": "https://huggingface.co/datasets/iitolstykh/LLMTrace_classification/resolve/252e21e3dca713bc82bc3c1ef73bf533d7c9fc7e/README.md",
+      "license": "Apache-2.0",
+      "sha256": "502bb24d2ed1e673df248801ef73afcafc4fc44763a50ec124f7f53e0f5482de",
+      "downloaded_at": "2026-10-22T17:29:59.689694+00:00",
+      "downloaded_by": "w1-script",
+      "notes": "file=README.md; revision=252e21e3dca713bc82bc3c1ef73bf533d7c9fc7e",
+      "verification": "verified_local",
+      "bytes": 4373
+    },
+    {
+      "dataset": "llmtrace",
+      "source_url": "https://huggingface.co/datasets/iitolstykh/LLMTrace_classification/resolve/252e21e3dca713bc82bc3c1ef73bf533d7c9fc7e/train.jsonl",
+      "license": "Apache-2.0",
+      "sha256": "7574ae2bc67a9acb5039dcc3fb5898e837a0961dbaca6fd8f9129306d2c3edbc",
+      "downloaded_at": "2026-10-22T17:32:16.341518+00:00",
+      "downloaded_by": "w1-script",
+      "notes": "file=train.jsonl; revision=252e21e3dca713bc82bc3c1ef73bf533d7c9fc7e",
+      "verification": "verified_local",
+      "bytes": 1396700710
+    },
+    {
+      "dataset": "llmtrace",
+      "source_url": "https://huggingface.co/datasets/iitolstykh/LLMTrace_classification/resolve/252e21e3dca713bc82bc3c1ef73bf533d7c9fc7e/valid.jsonl",
+      "license": "Apache-2.0",
+      "sha256": "6de4113cfa8b86b758689f933552b5739a43cfe76fd979c415838fda16114323",
+      "downloaded_at": "2026-10-22T17:32:46.781243+00:00",
+      "downloaded_by": "w1-script",
+      "notes": "file=valid.jsonl; revision=252e21e3dca713bc82bc3c1ef73bf533d7c9fc7e",
+      "verification": "verified_local",
+      "bytes": 291660250
+    },
+    {
+      "dataset": "llmtrace",
+      "source_url": "https://huggingface.co/datasets/iitolstykh/LLMTrace_classification/resolve/252e21e3dca713bc82bc3c1ef73bf533d7c9fc7e/test.jsonl",
+      "license": "Apache-2.0",
+      "sha256": "6d4431a85a70916ba7af5c19f062eed6c277183d7b4bb5c6cea42f520e717f48",
+      "downloaded_at": "2026-10-22T17:33:18.998694+00:00",
+      "downloaded_by": "w1-script",
+      "notes": "file=test.jsonl; revision=252e21e3dca713bc82bc3c1ef73bf533d7c9fc7e",
+      "verification": "verified_local",
+      "bytes": 318217022
+    },
+    {
+      "dataset": "roft",
+      "source_url": "https://huggingface.co/datasets/liamdugan/roft/resolve/dece12533bd901bfded6bac917eeda48c4e12a89/README.md",
+      "license": "MIT",
+      "sha256": "622b268541ee7761388ca76e39224c4e38d58af3dec591cce7c5abb9ff2a14df",
+      "downloaded_at": "2026-10-22T17:33:27.882527+00:00",
+      "downloaded_by": "w1-script",
+      "notes": "file=README.md; revision=dece12533bd901bfded6bac917eeda48c4e12a89",
+      "verification": "verified_local",
+      "bytes": 1169
+    },
+    {
+      "dataset": "roft",
+      "source_url": "https://huggingface.co/datasets/liamdugan/roft/resolve/dece12533bd901bfded6bac917eeda48c4e12a89/roft.csv",
+      "license": "MIT",
+      "sha256": "3cd04530195c3223435a726eee3019968f1028bd268f2172d567c9be104d82dd",
+      "downloaded_at": "2026-10-22T17:33:33.064205+00:00",
+      "downloaded_by": "w1-script",
+      "notes": "file=roft.csv; revision=dece12533bd901bfded6bac917eeda48c4e12a89",
+      "verification": "verified_local",
+      "bytes": 41420777
+    },
+    {
+      "dataset": "coat",
+      "source_url": "https://huggingface.co/datasets/RussianNLP/coat/resolve/a2698e9e441144d39bedbc1d5812bb6351102d06/README.md",
+      "license": "Apache-2.0",
+      "sha256": "6073bffd92f96a1e2d542be16a54062a1b71defaa289199b972c58af32376351",
+      "downloaded_at": "2026-10-27T14:02:06.159435+00:00",
+      "downloaded_by": "w1-script",
+      "notes": "file=README.md; revision=a2698e9e441144d39bedbc1d5812bb6351102d06",
+      "verification": "verified_local",
+      "bytes": 9037
+    },
+    {
+      "dataset": "coat",
+      "source_url": "https://huggingface.co/datasets/RussianNLP/coat/resolve/a2698e9e441144d39bedbc1d5812bb6351102d06/binary/train-00000-of-00001.parquet",
+      "license": "Apache-2.0",
+      "sha256": "6a4df1b6fd9aeebb29157d731ab3bfe697b4a6fe68a9115e93fbd0263f52ab2d",
+      "downloaded_at": "2026-10-27T14:02:12.942184+00:00",
+      "downloaded_by": "w1-script",
+      "notes": "file=binary/train-00000-of-00001.parquet; revision=a2698e9e441144d39bedbc1d5812bb6351102d06",
+      "verification": "verified_local",
+      "bytes": 51204284
+    },
+    {
+      "dataset": "coat",
+      "source_url": "https://huggingface.co/datasets/RussianNLP/coat/resolve/a2698e9e441144d39bedbc1d5812bb6351102d06/binary/validation-00000-of-00001.parquet",
+      "license": "Apache-2.0",
+      "sha256": "369844cd5ee46ffabbdf0bbbc1617ac89a298b637dd2d87bd4663aa0f6a3a506",
+      "downloaded_at": "2026-10-27T14:02:15.096475+00:00",
+      "downloaded_by": "w1-script",
+      "notes": "file=binary/validation-00000-of-00001.parquet; revision=a2698e9e441144d39bedbc1d5812bb6351102d06",
+      "verification": "verified_local",
+      "bytes": 7409939
+    },
+    {
+      "dataset": "coat",
+      "source_url": "https://huggingface.co/datasets/RussianNLP/coat/resolve/a2698e9e441144d39bedbc1d5812bb6351102d06/binary/test-00000-of-00001.parquet",
+      "license": "Apache-2.0",
+      "sha256": "40ac06c153a070b3d7ef7f2f432107812fd82edc33389c7ac3b8e66a2bac3678",
+      "downloaded_at": "2026-10-27T14:02:17.855469+00:00",
+      "downloaded_by": "w1-script",
+      "notes": "file=binary/test-00000-of-00001.parquet; revision=a2698e9e441144d39bedbc1d5812bb6351102d06",
+      "verification": "verified_local",
+      "bytes": 16130775
+    },
+    {
+      "dataset": "hc3-en",
+      "source_url": "https://huggingface.co/datasets/Hello-SimpleAI/HC3/resolve/4d0ff18143b5a7e1b1e79beb540c04549d1e59d3/README.md",
+      "license": "CC-BY-SA-4.0",
+      "sha256": "ce119f7fcd4511acb1d2ac37ddb082238b9a93b2f638c57f8d2c44f381248691",
+      "downloaded_at": "2026-10-27T14:02:18.523306+00:00",
+      "downloaded_by": "w1-script",
+      "notes": "file=README.md; revision=4d0ff18143b5a7e1b1e79beb540c04549d1e59d3",
+      "verification": "verified_local",
+      "bytes": 1487
+    },
+    {
+      "dataset": "hc3-en",
+      "source_url": "https://huggingface.co/datasets/Hello-SimpleAI/HC3/resolve/4d0ff18143b5a7e1b1e79beb540c04549d1e59d3/all.jsonl",
+      "license": "CC-BY-SA-4.0",
+      "sha256": "ee231f82283d754050a4dc58ecf9331afaf5daea7283c6da0b096ed0fb2774cf",
+      "downloaded_at": "2026-10-27T14:02:26.928420+00:00",
+      "downloaded_by": "w1-script",
+      "notes": "file=all.jsonl; revision=4d0ff18143b5a7e1b1e79beb540c04549d1e59d3",
+      "verification": "verified_local",
+      "bytes": 73722850
+    },
+    {
+      "dataset": "cifake-subset-s5",
+      "source_url": "https://github.com/jordan-bird/CIFAKE-Real-and-AI-Generated-Synthetic-Images/blob/e112a942abaecd02b6b1f6f646c807d56be8fb62/README.md",
+      "license": "MIT",
+      "sha256": "0cceede544191aac3df0f32a7bfcff0ec31eb8ee731871af9f9fdf3e6475905c",
+      "downloaded_at": "2026-11-20",
+      "downloaded_by": "DW1-images-v2",
+      "notes": "Frozen manifest sha; 1200 images; 600train/200val/400test; seed20261120; source API first1000/class/partition; 32px; Bird & Lotfi CIFAKE; no raw images in Git",
+      "verification": "team_record_not_locally_verifiable"
+    },
+    {
+      "dataset": "cifake-subset-s6",
+      "source_url": "https://github.com/jordan-bird/CIFAKE-Real-and-AI-Generated-Synthetic-Images/blob/e112a942abaecd02b6b1f6f646c807d56be8fb62/README.md",
+      "license": "MIT",
+      "sha256": "037e177251114391275195d0a797a16b9c68e16042399b231d3afc5abaff5166",
+      "downloaded_at": "2026-12-04",
+      "downloaded_by": "DW1-images-v3",
+      "notes": "Frozen manifest sha; 1800 images; 1200train/200val/400test; train expansion seed20261204; original validation/test unchanged; no raw images in Git",
+      "verification": "team_record_not_locally_verifiable"
+    },
+    {
+      "dataset": "raid",
+      "source_url": "https://huggingface.co/datasets/liamdugan/raid/resolve/865cac74188466cb0c3b7574a10204007b57a459/README.md",
+      "license": "MIT",
+      "sha256": "54df4f236108b360e8ad4b4e527b3764c4068fb77c95cbce1e9bac78af64d35c",
+      "downloaded_at": "2026-12-18T06:23:38.447614+00:00",
+      "downloaded_by": "w1-sprint7",
+      "notes": "file=README.md; revision=865cac74188466cb0c3b7574a10204007b57a459; status=downloaded; bytes=3664; scope=public_source_not_evaluated",
+      "verification": "verified_local",
+      "bytes": 3664
+    },
+    {
+      "dataset": "raid",
+      "source_url": "https://huggingface.co/datasets/liamdugan/raid/resolve/865cac74188466cb0c3b7574a10204007b57a459/test.csv",
+      "license": "MIT",
+      "sha256": "96867bb0cebf4c49f412f78c35bdeb638494547165ca397b056f2734bb702c90",
+      "downloaded_at": "2026-12-18T06:25:41.775365+00:00",
+      "downloaded_by": "w1-sprint7",
+      "notes": "file=test.csv; revision=865cac74188466cb0c3b7574a10204007b57a459; status=downloaded; bytes=1221088550; scope=public_source_not_evaluated",
+      "verification": "verified_local",
+      "bytes": 1221088550
+    },
+    {
+      "dataset": "nazario",
+      "source_url": "https://monkey.org/~jose/phishing/README.txt",
+      "license": "CC-BY-4.0",
+      "sha256": "4589b63a4149bff0b65e82c2110baaebee36e5d9219009a31cc78bb6ab597fab",
+      "downloaded_at": "2026-12-18T06:26:41.367981+00:00",
+      "downloaded_by": "w1-sprint7",
+      "notes": "file=README.txt; revision=unversioned upstream; status=downloaded; bytes=961; scope=public_source_not_evaluated",
+      "verification": "verified_local",
+      "bytes": 961
+    },
+    {
+      "dataset": "nazario",
+      "source_url": "https://monkey.org/~jose/phishing/LICENSE.txt",
+      "license": "CC-BY-4.0",
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+      "downloaded_at": "2026-12-18T06:26:42.702001+00:00",
+      "downloaded_by": "w1-sprint7",
+      "notes": "file=LICENSE.txt; revision=unversioned upstream; status=downloaded; bytes=18657; scope=public_source_not_evaluated",
+      "verification": "verified_local",
+      "bytes": 18657
+    },
+    {
+      "dataset": "nazario",
+      "source_url": "https://monkey.org/~jose/phishing/20051114.mbox",
+      "license": "CC-BY-4.0",
+      "sha256": "928cbf1c394d01d0b398ded8dc7cbd94dd4ce9cb0d4efdecd12696338c247926",
+      "downloaded_at": "2026-12-18T06:26:45.277252+00:00",
+      "downloaded_by": "w1-sprint7",
+      "notes": "file=20051114.mbox; revision=unversioned upstream; status=downloaded; bytes=4071556; scope=public_source_not_evaluated",
+      "verification": "verified_local",
+      "bytes": 4071556
+    },
+    {
+      "dataset": "nazario",
+      "source_url": "https://monkey.org/~jose/phishing/phishing0.mbox",
+      "license": "CC-BY-4.0",
+      "sha256": "6184b0a34ed8cbbb252676e21c1eab9eac5fa4be89c61e30cc9954ebbb25d848",
+      "downloaded_at": "2026-12-18T06:26:47.061750+00:00",
+      "downloaded_by": "w1-sprint7",
+      "notes": "file=phishing0.mbox; revision=unversioned upstream; status=downloaded; bytes=3119972; scope=public_source_not_evaluated",
+      "verification": "verified_local",
+      "bytes": 3119972
+    },
+    {
+      "dataset": "nazario",
+      "source_url": "https://monkey.org/~jose/phishing/phishing1.mbox",
+      "license": "CC-BY-4.0",
+      "sha256": "99f02474a11086408a5ce6d11ef38823f003c6611a4312c31fbee96773eeba28",
+      "downloaded_at": "2026-12-18T06:27:07.621522+00:00",
+      "downloaded_by": "w1-sprint7",
+      "notes": "file=phishing1.mbox; revision=unversioned upstream; status=downloaded; bytes=4191770; scope=public_source_not_evaluated",
+      "verification": "verified_local",
+      "bytes": 4191770
+    },
+    {
+      "dataset": "nazario",
+      "source_url": "https://monkey.org/~jose/phishing/phishing2.mbox",
+      "license": "CC-BY-4.0",
+      "sha256": "5113277984eae759a5ff958ccf408b542441ce033a49b923ab3b0f324075e6bd",
+      "downloaded_at": "2026-12-18T06:27:14.483931+00:00",
+      "downloaded_by": "w1-sprint7",
+      "notes": "file=phishing2.mbox; revision=unversioned upstream; status=downloaded; bytes=10420294; scope=public_source_not_evaluated",
+      "verification": "verified_local",
+      "bytes": 10420294
+    },
+    {
+      "dataset": "nazario",
+      "source_url": "https://monkey.org/~jose/phishing/phishing3.mbox",
+      "license": "CC-BY-4.0",
+      "sha256": "b29336d2e31c2dff19639415e98ed2aced5b4d63675ea5e29bea1a7d4e452841",
+      "downloaded_at": "2026-12-18T06:27:49.845242+00:00",
+      "downloaded_by": "w1-sprint7",
+      "notes": "file=phishing3.mbox; revision=unversioned upstream; status=downloaded; bytes=20067215; scope=public_source_not_evaluated",
+      "verification": "verified_local",
+      "bytes": 20067215
+    },
+    {
+      "dataset": "nazario",
+      "source_url": "https://monkey.org/~jose/phishing/phishing-2015",
+      "license": "CC-BY-4.0",
+      "sha256": "7523e62a5e6e4ee8134ab8b1a628e423097a7779e1003b28422864aa34f1c319",
+      "downloaded_at": "2026-12-18T06:27:53.507027+00:00",
+      "downloaded_by": "w1-sprint7",
+      "notes": "file=phishing-2015; revision=unversioned upstream; status=downloaded; bytes=8815568; scope=public_source_not_evaluated",
+      "verification": "verified_local",
+      "bytes": 8815568
+    },
+    {
+      "dataset": "nazario",
+      "source_url": "https://monkey.org/~jose/phishing/phishing-2016",
+      "license": "CC-BY-4.0",
+      "sha256": "42393e4d686193bfb879d1608c23fd4d3b698ccd4d73f0e1d2276ba709718483",
+      "downloaded_at": "2026-12-18T06:27:56.672969+00:00",
+      "downloaded_by": "w1-sprint7",
+      "notes": "file=phishing-2016; revision=unversioned upstream; status=downloaded; bytes=12578274; scope=public_source_not_evaluated",
+      "verification": "verified_local",
+      "bytes": 12578274
+    },
+    {
+      "dataset": "nazario",
+      "source_url": "https://monkey.org/~jose/phishing/phishing-2017",
+      "license": "CC-BY-4.0",
+      "sha256": "110fba876b38b44035bf065788952674bc68a7b6879c345a515a9ac844b1d704",
+      "downloaded_at": "2026-12-18T06:28:00.972879+00:00",
+      "downloaded_by": "w1-sprint7",
+      "notes": "file=phishing-2017; revision=unversioned upstream; status=downloaded; bytes=11352450; scope=public_source_not_evaluated",
+      "verification": "verified_local",
+      "bytes": 11352450
+    },
+    {
+      "dataset": "nazario",
+      "source_url": "https://monkey.org/~jose/phishing/phishing-2018",
+      "license": "CC-BY-4.0",
+      "sha256": "83f49cf2a76c7b29b205d22d8778e46848e36af0f15ee1df126a543696acd48d",
+      "downloaded_at": "2026-12-18T06:28:03.510300+00:00",
+      "downloaded_by": "w1-sprint7",
+      "notes": "file=phishing-2018; revision=unversioned upstream; status=downloaded; bytes=8775701; scope=public_source_not_evaluated",
+      "verification": "verified_local",
+      "bytes": 8775701
+    },
+    {
+      "dataset": "nazario",
+      "source_url": "https://monkey.org/~jose/phishing/phishing-2019",
+      "license": "CC-BY-4.0",
+      "sha256": "cab39d6fcb38cf80cdaabb3e6ffd1222777e2fcaac7e8480321b7f729c2e3c0e",
+      "downloaded_at": "2026-12-18T06:28:05.718949+00:00",
+      "downloaded_by": "w1-sprint7",
+      "notes": "file=phishing-2019; revision=unversioned upstream; status=downloaded; bytes=5211476; scope=public_source_not_evaluated",
+      "verification": "verified_local",
+      "bytes": 5211476
+    },
+    {
+      "dataset": "nazario",
+      "source_url": "https://monkey.org/~jose/phishing/phishing-2020",
+      "license": "CC-BY-4.0",
+      "sha256": "99e20bf25f5e8556d37103f2c8140cd75181a62d3df91df8acf9d9aece9f08bb",
+      "downloaded_at": "2026-12-18T06:28:07.657356+00:00",
+      "downloaded_by": "w1-sprint7",
+      "notes": "file=phishing-2020; revision=unversioned upstream; status=downloaded; bytes=5826445; scope=public_source_not_evaluated",
+      "verification": "verified_local",
+      "bytes": 5826445
+    },
+    {
+      "dataset": "nazario",
+      "source_url": "https://monkey.org/~jose/phishing/phishing-2021",
+      "license": "CC-BY-4.0",
+      "sha256": "636707cff42245d1482e4ae8a2c03369717a5e06bf9d1a0f4ec5dcd846661cee",
+      "downloaded_at": "2026-12-18T06:28:09.608413+00:00",
+      "downloaded_by": "w1-sprint7",
+      "notes": "file=phishing-2021; revision=unversioned upstream; status=downloaded; bytes=2719946; scope=public_source_not_evaluated",
+      "verification": "verified_local",
+      "bytes": 2719946
+    },
+    {
+      "dataset": "nazario",
+      "source_url": "https://monkey.org/~jose/phishing/phishing-2022",
+      "license": "CC-BY-4.0",
+      "sha256": "a6291e2cb990204766fce425423949b403cce4ae6a660fc8d08812e40a063fa7",
+      "downloaded_at": "2026-12-18T06:28:14.060505+00:00",
+      "downloaded_by": "w1-sprint7",
+      "notes": "file=phishing-2022; revision=unversioned upstream; status=downloaded; bytes=4775954; scope=public_source_not_evaluated",
+      "verification": "verified_local",
+      "bytes": 4775954
+    },
+    {
+      "dataset": "nazario",
+      "source_url": "https://monkey.org/~jose/phishing/phishing-2023",
+      "license": "CC-BY-4.0",
+      "sha256": "5007f1c1dc91b15e93e988afa3a1cf402e15c88f765d3057be8bfec50dae1fe8",
+      "downloaded_at": "2026-12-18T06:28:26.086842+00:00",
+      "downloaded_by": "w1-sprint7",
+      "notes": "file=phishing-2023; revision=unversioned upstream; status=downloaded; bytes=7763704; scope=public_source_not_evaluated",
+      "verification": "verified_local",
+      "bytes": 7763704
+    },
+    {
+      "dataset": "nazario",
+      "source_url": "https://monkey.org/~jose/phishing/phishing-2024",
+      "license": "CC-BY-4.0",
+      "sha256": "60afa40a2757170093a2bde31ec9cda4e54d33992203ce04bfbbc86d2e5e5b99",
+      "downloaded_at": "2026-12-18T06:28:29.087627+00:00",
+      "downloaded_by": "w1-sprint7",
+      "notes": "file=phishing-2024; revision=unversioned upstream; status=downloaded; bytes=15457816; scope=public_source_not_evaluated",
+      "verification": "verified_local",
+      "bytes": 15457816
+    },
+    {
+      "dataset": "nazario",
+      "source_url": "https://monkey.org/~jose/phishing/phishing-2025",
+      "license": "CC-BY-4.0",
+      "sha256": "f1fa7e0fe35c9a16f36d9aa20ade7e1d3908d1d0c1d917b8c53c8aa799ec1c8f",
+      "downloaded_at": "2026-12-18T06:28:32.498061+00:00",
+      "downloaded_by": "w1-sprint7",
+      "notes": "file=phishing-2025; revision=unversioned upstream; status=downloaded; bytes=18769863; scope=public_source_not_evaluated",
+      "verification": "verified_local",
+      "bytes": 18769863
+    },
+    {
+      "dataset": "raid-train-extra",
+      "source_url": "https://huggingface.co/datasets/liamdugan/raid/tree/865cac74188466cb0c3b7574a10204007b57a459",
+      "license": "MIT",
+      "sha256": "",
+      "downloaded_at": "",
+      "downloaded_by": "w1-sprint7-status",
+      "notes": "status=not_downloaded; checked_at=2026-12-18; Только test.csv входит в Sprint 7. Train 11 779 491 051 байт и extra 3 707 337 095 байт не помещаются с резервом на текущем диске. Streaming не выполнялся.",
+      "verification": "status_only"
+    },
+    {
+      "dataset": "enron-full",
+      "source_url": "https://www.cs.cmu.edu/~enron/",
+      "license": "на проверке",
+      "sha256": "",
+      "downloaded_at": "",
+      "downloaded_by": "w1-sprint7-status",
+      "notes": "status=not_downloaded; checked_at=2026-12-18; Нет подтверждённого разрешения проекта на полный корпус; приватность реальных людей. Наличие Enron в bench тимлида не означает загрузку полного архива. В облако не передавался.",
+      "verification": "status_only"
+    },
+    {
+      "dataset": "genimage-sd14",
+      "source_url": "https://github.com/GenImage-Dataset/GenImage",
+      "license": "CC-BY-NC-SA-4.0 + дополнительные условия; только некоммерческое использование",
+      "sha256": "",
+      "downloaded_at": "",
+      "downloaded_by": "w1-sprint7-status",
+      "notes": "status=not_downloaded; checked_at=2026-12-18; Опциональная image-ветка, объём порядка 10–20 ГБ превышает свободное место. Проверен оригинальный файл License: некоммерческое использование с дополнительными условиями. Применимость в продукте Doctor Web отдельно не согласована.",
+      "verification": "status_only"
+    },
+    {
+      "dataset": "semeval8-subtask-c",
+      "source_url": "https://github.com/mbzuai-nlp/SemEval2024-task8",
+      "license": "на проверке (зеркало заявляет Apache-2.0)",
+      "sha256": "",
+      "downloaded_at": "",
+      "downloaded_by": "w1-sprint7-status",
+      "notes": "status=not_downloaded; checked_at=2026-12-18; GitHub API вернул HTTP 451 Repository access blocked / dmca 2026-12-18. HF-зеркало d0rj доступно, но его метаданные не снимают вопрос прав на исходное содержимое. Сырые данные зеркала не загружались.",
+      "verification": "status_only"
+    },
+    {
+      "dataset": "nazario-private-phishing4",
+      "source_url": "https://monkey.org/~jose/phishing/",
+      "license": "CC-BY-4.0 (публичный каталог)",
+      "sha256": "",
+      "downloaded_at": "",
+      "downloaded_by": "w1-sprint7-status",
+      "notes": "status=not_downloaded; checked_at=2026-12-18; Архив с префиксом private исключён до отдельной проверки приватности. Загружены остальные публичные mbox, а не непрерывная ежегодная серия 2005–2025.",
+      "verification": "status_only"
+    }
+  ],
+  "body_text_sha256": "fe41f7194f6d86a887aba2c150c427f4a0f2690c976d200b7f915776cef19a97",
+  "raid": {
+    "rows": 672000,
+    "columns": [
+      "id",
+      "generation"
+    ],
+    "labels_available": false,
+    "models": {},
+    "attacks": {}
+  },
+  "nazario": {
+    "archives": {
+      "20051114.mbox": 438,
+      "phishing0.mbox": 414,
+      "phishing1.mbox": 456,
+      "phishing2.mbox": 1423,
+      "phishing3.mbox": 2279,
+      "phishing-2015": 307,
+      "phishing-2016": 494,
+      "phishing-2017": 325,
+      "phishing-2018": 288,
+      "phishing-2019": 243,
+      "phishing-2020": 158,
+      "phishing-2021": 101,
+      "phishing-2022": 247,
+      "phishing-2023": 419,
+      "phishing-2024": 403,
+      "phishing-2025": 481
+    },
+    "message_records": 8476,
+    "deduplicated": false
+  }
+}

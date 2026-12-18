@@ -1,0 +1,27 @@
+name: Data audit portable
+
+on:
+  pull_request:
+    paths:
+      - scripts/fetch_sprint7_data.py
+      - scripts/evaluate_sprint7_data.py
+      - tests/test_sprint7_data.py
+      - .github/workflows/data-audit-portable.yml
+  workflow_dispatch:
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e ".[dev]"
+      - run: python -m pytest -q tests/test_sprint7_data.py
+      - run: python scripts/fetch_sprint7_data.py
+      - run: python scripts/evaluate_sprint7_data.py --help
