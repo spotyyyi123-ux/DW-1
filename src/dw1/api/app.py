@@ -9,6 +9,9 @@ from typing import Literal
 
 try:
     from fastapi import FastAPI, HTTPException, UploadFile
+    from fastapi.concurrency import run_in_threadpool
+    from fastapi.responses import FileResponse
+    from fastapi.staticfiles import StaticFiles
     from pydantic import BaseModel
 except ImportError as exc:  # pragma: no cover
     raise SystemExit("API требует extras: pip install -e '.[api]'") from exc
@@ -16,13 +19,16 @@ except ImportError as exc:  # pragma: no cover
 from dw1.api import store
 from dw1.pipeline import analyze
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(os.environ.get("DW1_REPO_ROOT", Path(__file__).resolve().parents[3]))
+WEB = Path(__file__).with_name("web")
+MAX_EMAIL_BYTES = 20 * 1024 * 1024
 
 app = FastAPI(
     title="DW-1 enrichment API",
-    version="0.2.0",
-    description="Explainable spam-enrichment: Evidence JSON v1 (SPEC §4.1), фидбек SOC-аналитика",
+    version="0.3.0",
+    description="Explainable spam-enrichment: Evidence JSON v1 (SPEC §4.1), SOC-карточка, фидбек",
 )
+app.mount("/assets", StaticFiles(directory=WEB), name="assets")
 
 
 class FeedbackIn(BaseModel):
@@ -32,17 +38,74 @@ class FeedbackIn(BaseModel):
     note: str = ""
 
 
+@app.get("/", include_in_schema=False)
+def workspace():
+    return FileResponse(WEB / "index.html")
+
+
+@app.get("/v1/ui/demo")
+def demo() -> dict:
+    return analyze(WEB / "demo.eml").to_dict()
+
+
+@app.get("/v1/ui/status")
+def ui_status() -> dict:
+    return {"status": "ready", "max_email_bytes": MAX_EMAIL_BYTES}
+
+
+def _read_report(relative: str) -> dict | None:
+    try:
+        value = json.loads((ROOT / relative).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return value if isinstance(value, dict) else None
+
+
+@app.get("/v1/ui/metrics")
+def ui_metrics() -> dict:
+    # Allowlisted aggregate benchmark artifacts. Never expose raw mail or model files.
+    images = _read_report("data/runs/sprint6/images/metrics.json")
+    ru = _read_report("reports/sprint6-ru/metrics.json")
+    improved_ru = _read_report("data/runs/ru-style-stack-expanded/metrics.json")
+    ru_v5 = _read_report("reports/ru-v5/coat-lexical-large.metrics.json")
+    campaigns = _read_report("data/runs/sprint6/campaigns/status.json")
+    return {
+        "images": {"metrics": images.get("metrics", []), "scope": images.get("scope")}
+        if images
+        else None,
+        "ru": {"n_test": ru.get("n_test"), "metrics": ru.get("metrics", {})} if ru else None,
+        "ru_improved": {k: improved_ru.get(k) for k in ("n", "candidate", "baseline", "scope")}
+        if improved_ru
+        else None,
+        "ru_v5": {"test": ru_v5.get("test"), "split_counts": ru_v5.get("split_counts")}
+        if ru_v5
+        else None,
+        "campaigns": {
+            "status": campaigns.get("status"),
+            "human_bcubed_f1": campaigns.get("human_bcubed_f1"),
+        }
+        if campaigns
+        else None,
+    }
+
+
 @app.post("/v1/analyze")
 async def v1_analyze(file: UploadFile) -> dict:
     """Принимает .eml, возвращает Evidence JSON v1 и сохраняет его для /v1/message."""
     if not (file.filename or "").lower().endswith(".eml"):
         raise HTTPException(status_code=400, detail="ожидается файл .eml")
+    payload = await file.read(MAX_EMAIL_BYTES + 1)
+    if not payload:
+        raise HTTPException(status_code=400, detail="Файл пуст")
+    if len(payload) > MAX_EMAIL_BYTES:
+        raise HTTPException(status_code=413, detail="Размер письма превышает 20 МиБ")
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "input.eml"
-        path.write_bytes(await file.read())
-        evidence = analyze(path).to_dict()
-    store.save_message(evidence)
-    return evidence
+        path.write_bytes(payload)
+        evidence = await run_in_threadpool(analyze, path)
+        data = evidence.to_dict()
+    store.save_message(data)
+    return data
 
 
 @app.get("/v1/message/{message_id}")

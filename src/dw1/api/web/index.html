@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="DW-1 — рабочий кабинет анализа писем и признаков генеративного ИИ.">
+  <title>DW-1 · Почтовая лаборатория</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Навигация">
+      <a class="brand" href="#analysis" aria-label="DW-1, анализ писем">
+        <span class="brand-mark"><span></span><i></i></span>
+        <span><strong>DW<span class="brand-accent">.</span>1</strong><small>Почтовая лаборатория</small></span>
+      </a>
+      <div class="workspace-label">РАБОЧАЯ ОБЛАСТЬ</div>
+      <nav class="navigation">
+        <a href="#analysis" data-page="analysis" class="nav-link active" aria-current="page"><span class="nav-icon">⌗</span>Анализ писем</a>
+        <a href="#history" data-page="history" class="nav-link"><span class="nav-icon">◷</span>История <span id="nav-count" class="nav-count">0</span></a>
+        <a href="#metrics" data-page="metrics" class="nav-link"><span class="nav-icon">▥</span>Метрики качества</a>
+      </nav>
+      <div class="workspace-label secondary-label">ПРОЕКТ</div>
+      <nav class="navigation">
+        <a href="#about" data-page="about" class="nav-link"><span class="nav-icon">◉</span>Как это работает</a>
+        <a href="/docs" target="_blank" rel="noopener" class="nav-link"><span class="nav-icon">⌘</span>API</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="session-box"><span class="status-dot"></span><div><b>Локальная сессия</b><small>Результаты хранятся до обновления страницы</small></div></div>
+        <div class="profile"><div class="avatar">DW</div><div><b>Команда DW-1</b><small>Doctor Web · SOC</small></div></div>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <div class="breadcrumb"><span>Рабочий кабинет</span><span class="slash">/</span><strong id="breadcrumb">Анализ писем</strong></div>
+        <div class="header-actions">
+          <span id="api-status" class="connection"><i></i><span>Подключение…</span></span>
+          <div class="theme-switch" role="group" aria-label="Цветовая тема">
+            <button type="button" class="theme-button" data-theme-choice="light" title="Светлая тема" aria-label="Светлая тема">☼</button>
+            <button type="button" class="theme-button" data-theme-choice="dark" title="Тёмная тема" aria-label="Тёмная тема">☾</button>
+          </div>
+        </div>
+      </header>
+      <main>
+        <section id="page-analysis" data-panel="analysis">
+          <div class="heading-row">
+            <div><p class="eyebrow"><span class="dot-pattern"></span> DW-1 SECURITY LAB</p><h1>Анализ писем</h1><p class="muted">Исследуйте происхождение и намерение каждого сообщения.</p></div>
+            <button type="button" id="demo-button" class="button secondary">Попробовать демо</button>
+          </div>
+          <section class="upload-hero" aria-label="Добавить письмо">
+            <div class="hero-copy">
+              <span class="hero-label">Проверка сообщения</span>
+              <h2>Разберите письмо<br> на сигналы.</h2>
+              <p>Загрузите файл EML или вставьте текст. Девять модулей проекта проанализируют содержимое и сформируют карточку.</p>
+              <button type="button" class="text-button" id="paste-button">Вставить текст письма <span aria-hidden="true">＋</span></button>
+            </div>
+            <div class="drop-area" id="drop-area">
+              <div class="upload-symbol" aria-hidden="true"><span>↥</span></div>
+              <b>Перетащите письма сюда</b>
+              <span class="muted small">Файлы .eml · до 20 МиБ каждый</span>
+              <button type="button" class="button primary" id="file-button">Выбрать файлы</button>
+              <input type="file" id="file-input" accept=".eml,message/rfc822" multiple hidden>
+            </div>
+          </section>
+          <form id="paste-form" class="paste-card card" hidden>
+            <div class="section-title"><h2>Вставить текст</h2><button class="icon-button" id="close-paste" type="button" aria-label="Закрыть">×</button></div>
+            <p class="small muted">Сформируем текстовое письмо из введённых данных.</p>
+            <label for="subject-input">Тема письма</label><input id="subject-input" placeholder="Например, Подтвердите доступ" maxlength="160">
+            <label for="body-input">Текст письма</label><textarea id="body-input" rows="5" placeholder="Вставьте содержимое сообщения…" required></textarea>
+            <button class="button primary" type="submit">Анализировать текст</button>
+          </form>
+          <div id="feedback" role="status" aria-live="polite" class="feedback" hidden></div>
+          <div class="session-stats" aria-label="Статистика сессии">
+            <article class="stat"><div class="stat-icon pink">▤</div><div><span>Проверено</span><strong id="count-total">0</strong><small>писем, включая демо</small></div></article>
+            <article class="stat"><div class="stat-icon coral">!</div><div><span>Фишинг или спам</span><strong id="count-risk">0</strong><small>по оценке системы</small></div></article>
+            <article class="stat"><div class="stat-icon lavender">✧</div><div><span>Признаки ИИ</span><strong id="count-ai">0</strong><small>сигнал происхождения</small></div></article>
+          </div>
+          <div class="result-heading"><div><h2>Результат анализа</h2><p class="muted small" id="result-hint">Загрузите письмо или запустите демо.</p></div><button type="button" class="button secondary" id="export-button" disabled>Скачать JSON <span aria-hidden="true">↓</span></button></div>
+          <div id="empty-result" class="card empty-result"><div class="empty-icon">✉</div><h3>Ожидаем письмо</h3><p class="muted">Здесь появятся оценки, признаки и объяснения после проверки.</p></div>
+          <div id="result" hidden>
+            <div id="message-meta" class="card message-meta"></div>
+            <div id="axis-grid" class="axis-grid"></div>
+            <div class="card detail-card">
+              <div class="detail-tabs" role="tablist" aria-label="Детали анализа">
+                <button role="tab" id="tab-overview" aria-controls="detail-content" aria-selected="true" data-tab="overview">Обзор</button>
+                <button role="tab" id="tab-signals" aria-controls="detail-content" aria-selected="false" tabindex="-1" data-tab="signals">Все сигналы</button>
+                <button role="tab" id="tab-content" aria-controls="detail-content" aria-selected="false" tabindex="-1" data-tab="content">Содержимое</button>
+                <button role="tab" id="tab-media" aria-controls="detail-content" aria-selected="false" tabindex="-1" data-tab="media">Кампания и медиа</button>
+                <button role="tab" id="tab-json" aria-controls="detail-content" aria-selected="false" tabindex="-1" data-tab="json">JSON</button>
+              </div>
+              <div id="detail-content" role="tabpanel" aria-labelledby="tab-overview" tabindex="0"></div>
+            </div>
+          </div>
+        </section>
+        <section id="page-history" data-panel="history" hidden>
+          <div class="heading-row"><div><p class="eyebrow">РАБОЧАЯ СЕССИЯ</p><h1>История анализов</h1><p class="muted">Проверенные письма и результаты текущей сессии.</p></div><button class="button secondary" id="clear-history" type="button">Очистить историю</button></div>
+          <div class="card history-card">
+            <div class="history-tools"><label class="search-wrap"><span aria-hidden="true">⌕</span><input id="history-search" type="search" placeholder="Поиск по теме или файлу" aria-label="Поиск по теме или файлу"></label>
+              <select id="history-filter" aria-label="Фильтр по намерению"><option value="all">Все письма</option><option value="phishing">Фишинг</option><option value="spam">Спам</option><option value="legitimate">Легитимные</option><option value="unknown">Неизвестно</option></select>
+            </div>
+            <div class="table-wrap"><table><thead><tr><th>Письмо</th><th>Происхождение</th><th>Намерение</th><th>Проверено</th><th><span class="sr-only">Действие</span></th></tr></thead><tbody id="history-body"></tbody></table></div>
+            <div id="history-empty" class="empty-result"><h3>Писем пока нет</h3><p class="muted">Начните анализ, чтобы создать историю.</p></div>
+          </div>
+        </section>
+        <section id="page-metrics" data-panel="metrics" hidden>
+          <div class="heading-row"><div><p class="eyebrow">ИЗМЕРЕНИЯ ПРОЕКТА</p><h1>Метрики качества</h1><p class="muted">Результаты оценок из артефактов текущего репозитория.</p></div><button class="button secondary" id="refresh-metrics" type="button">Обновить</button></div>
+          <div id="metrics-content" aria-live="polite"><div class="card empty-result">Загрузка метрик…</div></div>
+        </section>
+        <section id="page-about" data-panel="about" hidden>
+          <div class="heading-row"><div><p class="eyebrow">АРХИТЕКТУРА</p><h1>Как это работает</h1><p class="muted">Что происходит после загрузки письма.</p></div></div>
+          <div class="card architecture">
+            <article><span>✉</span><div><h3>Разбор письма</h3><p>Извлекаем тему, текст, HTML, заголовки, ссылки, изображения, QR и вложения.</p></div></article>
+            <article><span>⌗</span><div><h3>Девять модулей</h3><p>Анализируем стиль, структуру, действия, визуальные признаки и шаблоны.</p></div></article>
+            <article><span>◈</span><div><h3>Две независимые оценки</h3><p>Происхождение текста и намерение сообщения оцениваются отдельно с указанием уверенности и наличия калибровки.</p></div></article>
+            <article><span>⊞</span><div><h3>Поиск кампании</h3><p>При подключённом индексе проверяем совпадение с известными шаблонами и группами писем.</p></div></article>
+            <article><span>✓</span><div><h3>Карточка аналитика</h3><p>Показываем признаки, контр-свидетельства, доступные объяснения и исходный Evidence JSON.</p></div></article>
+          </div>
+        </section>
+        <footer><span>DW-1 · Do Spammers Dream of Electric Sheep?</span><span>Evidence JSON v1</span></footer>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

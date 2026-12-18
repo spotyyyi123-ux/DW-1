@@ -36,6 +36,9 @@ dw1 = "dw1.demo:main"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+"dw1.api" = ["web/*.html", "web/*.css", "web/*.js", "web/*.eml"]
+
 [tool.ruff]
 line-length = 100
 target-version = "py310"

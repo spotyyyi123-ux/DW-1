@@ -4,6 +4,7 @@
 - добавление поля       -> минорная версия (1.1, 1.2, ...);
 - удаление/переименование -> мажорная (2.0).
 """
+
 from __future__ import annotations
 
 import json
@@ -99,7 +100,16 @@ class Evidence:
                     if not isinstance(sig, dict):
                         raise EvidenceError(f"signals.{elem}.{kind}: ожидается dict")
                     if kind == "ai_provenance":
-                        ProvenanceSignal(**sig).validate(f"signals.{elem}.{kind}")
+                        # The optional live RU detector annotates its existing signal
+                        # with a calibration flag. Preserve it in Evidence JSON while
+                        # validating the shared provenance fields.
+                        provenance = dict(sig)
+                        if "calibrated" in provenance:
+                            if not isinstance(provenance.pop("calibrated"), bool):
+                                raise EvidenceError(
+                                    f"signals.{elem}.{kind}: calibrated должен быть bool"
+                                )
+                        ProvenanceSignal(**provenance).validate(f"signals.{elem}.{kind}")
                     elif kind == "intent":
                         IntentSignal(**sig).validate(f"signals.{elem}.{kind}")
                     else:
