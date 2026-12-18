@@ -7,7 +7,11 @@
 """
 from __future__ import annotations
 
+import copy
+import hashlib
+import json
 import logging
+from collections import OrderedDict
 
 from dw1.evidence import IntentSignal, ProvenanceSignal
 
@@ -73,3 +77,50 @@ def get_extractors() -> list[BaseExtractor]:
     out: list[BaseExtractor] = [cls() for cls in _REGISTRY]
     out.sort(key=lambda e: e.name)
     return out
+
+
+# --- кэш по content-hash части (SPEC §3, инженерное обязательство 2) ---
+_PART_KEYS: dict[str, tuple[str, ...] | None] = {
+    "body_text": ("body_text",),
+    "cta": ("body_text", "cta", "links"),
+    "headers": ("headers",),
+    "html": ("body_html", "headers"),
+    "images": ("images",),
+    "links": ("links",),
+    "qr": ("images", "qr"),
+    "subject": ("headers", "subject"),
+    # template использует только subject + body_text (кластеризация)
+    "template": ("subject", "body_text"),
+}
+_CACHE: OrderedDict[str, dict] = OrderedDict()
+CACHE_MAX = 2048
+CACHE_STATS = {"hits": 0, "misses": 0}
+
+
+def _cache_key(extractor: BaseExtractor, parts: dict) -> str:
+    keys = _PART_KEYS.get(extractor.name)
+    payload: dict = parts if keys is None else {k: parts.get(k) for k in keys}
+    raw = json.dumps(payload, ensure_ascii=False, sort_keys=True, default=str)
+    digest = hashlib.sha256(raw.encode("utf-8")).hexdigest()[:16]
+    return f"{extractor.name}:{extractor.version}:{digest}"
+
+
+def extract_with_cache(extractor: BaseExtractor, parts: dict) -> dict:
+    """Результат экстрактора кэшируется по хэшу его части (одинаковый HTML — один раз)."""
+    key = _cache_key(extractor, parts)
+    if key in _CACHE:
+        _CACHE.move_to_end(key)
+        CACHE_STATS["hits"] += 1
+        return copy.deepcopy(_CACHE[key])
+    CACHE_STATS["misses"] += 1
+    result = extractor.extract(parts)
+    _CACHE[key] = copy.deepcopy(result)
+    if len(_CACHE) > CACHE_MAX:
+        _CACHE.popitem(last=False)
+    return result
+
+
+def clear_cache() -> None:
+    _CACHE.clear()
+    CACHE_STATS["hits"] = 0
+    CACHE_STATS["misses"] = 0

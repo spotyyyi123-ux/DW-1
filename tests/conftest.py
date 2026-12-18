@@ -14,6 +14,7 @@ def _isolate_local_artifacts(monkeypatch, tmp_path):
     monkeypatch.setenv("DW1_API_DB", str(tmp_path / "feedback.db"))
     monkeypatch.setenv("DW1_CAMPAIGN_INDEX", str(tmp_path / "no-campaign-index.json"))
 
+    import dw1.extractors as extractors
     import dw1.extractors.body_text as body_text
     import dw1.models.fusion as fusion
 
@@ -21,3 +22,4 @@ def _isolate_local_artifacts(monkeypatch, tmp_path):
     fusion._CALIBRATION_MTIME = 0.0
     body_text._MODEL = None
     body_text._MODEL_TRIED = False
+    extractors.clear_cache()
