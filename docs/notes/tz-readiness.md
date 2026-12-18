@@ -10,7 +10,7 @@
 | M1 | данные + datasheet + splits | 🟡 | стартовый набор, datasheet, splits; **сплит по группам near-dup** (`data/bench_groups.csv`, `splits.yaml: email_group_splits`); **не скачаны** полный Enron, RAID, GenImage, Nazario 2005–25; лицензии seven-phishing/Enron на проверке |
 | M2 | текст: TF-IDF + Fast-DetectGPT, EN→RU калибровка | ✅ | `reports/sprint2-llm/`, `reports/ru-v5/` (RU v5) |
 | M3 | структура: headers/html/links/qr/images; аблация «только структура ≥ текст» | 🟡 | экстракторы есть; аблации сделаны (`docs/notes/ablations.md`), но «только структура» не догоняет текст (AUC 0.5) — критерий не выполнен |
-| M4 | кампании: BCubed F1 ≥ 0.8, скелет читаем | 🟡 | BCubed (прокси-gold) 0.900 baseline; скелет покрытие 99.8% (`docs/notes/skeleton-metrics.md`); **инфраструктура human-gold в main, 3 страницы разметки подготовлены, подтверждённых ответов разметчиков: 0/2** — человеческий F1 не измерен (`docs/notes/sprint7-bcubed.md`) |
+| M4 | кампании: BCubed F1 ≥ 0.8, скелет читаем | 🟡/✅ | прокси-gold: baseline **0.900** (≥0.8 ✓) / v2 0.689; **AI-template gold** (typed skeleton, 302 группы): baseline **0.724** / v2 0.422; человеческая разметка **отменена владельцем** (в ТЗ буквально не прописана) → не измерена; скелет покрытие 99.8% |
 | M5 | фузия: ECE < 0.05, rejection, FPR на легит | ✅ | ECE 0.006/0.007, rejection 0.6, FP 0% (Enron, 100) |
 | M6 | объяснения + атаки | 🟡 | comprehensiveness/sufficiency отчитаны; 6/7 атак скриптами; **LLM-перефраз и watermark spoofing нет** |
 | M7 | UI + фидбек | ✅ | веб-интерфейс аналитика (`docs/web-interface.md`, `src/dw1/api/web/`), карточки HTML; **фидбек: кнопки в UI → POST /v1/feedback → SQLite** (тесты `tests/test_api_feedback.py`) |
@@ -37,7 +37,7 @@
 | token-F1 рациональностей | ❌ | нужна ручная разметка рациональностей (200 писем) |
 | Устойчивость: TPR@FPR vs сила атаки | ✅ | `docs/notes/attacks.md`, `sprint6-attacks-partial.md` |
 | FP на легит-почте + таксономия | ✅ | `legit_fp.json` (FP 0%), `sprint2-report.md` |
-| BCubed F1 | ✅ (прокси) | `docs/notes/sprint3-campaigns.md` (0.900/0.689); human-gold ❌ |
+| BCubed F1 | ✅ (прокси) / 🟡 | `docs/notes/sprint3-campaigns.md` (0.900/0.689 прокси-gold); AI-template gold `docs/notes/ai-gold-bcubed.md` (0.724/0.422); human-gold отменён |
 | ARI, homogeneity, completeness | ✅ | `tz-metrics.md` (baseline ARI 0.959; v2 ARI 0.444) |
 | Точность скелета | ✅ (прокси) | `docs/notes/skeleton-metrics.md` (покрытие 99.8%, 50/50 кластеров) |
 | Latency p50/p95, токены/письмо | ✅ | `tz-metrics.md` (56.8 / 312 мс; ~324 токена) |
@@ -65,9 +65,10 @@
 
 ## Что не выполнено (честно) и почему
 
-1. **Human-gold BCubed** — нужны 2–3 независимых разметчика; пакет проверен (SHA-256,
-   immutable ID), подготовлены 3 приватные страницы и `review_progress`, но
-   **подтверждённых ответов 0** (`docs/notes/sprint7-bcubed.md`); инфраструктура в main.
+1. **Human-gold BCubed** — **отменено решением владельца** (в ТЗ буквально не требуется:
+   «BCubed F1 ≥0.8 на размеченных кампаниях»; human-gold — доп. строгость). Вместо людей —
+   AI-assisted gold (`docs/notes/ai-gold-bcubed.md`: baseline 0.724 / v2 0.422; прокси-gold
+   0.900/0.689). Человеческая разметка остаётся честным ограничением.
 2. **token-F1 рациональностей** — нужна ручная разметка 200 писем.
 3. **LLM-перефраз** — нужен внешний генератор; локальная часть атак v2 (7 скриптовых) сделана.
 4. **Watermark spoofing** — нет детектора водяных знаков.

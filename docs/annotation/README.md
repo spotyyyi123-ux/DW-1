@@ -1,5 +1,9 @@
 # Разметка Human-gold BCubed (Sprint 8) — что и как
 
+> **Отменено 2026-12-18:** ручную разметку 600 писем не делаем (решение владельца).
+> Вместо людей — AI-assisted gold: `docs/notes/ai-gold-bcubed.md`.
+> Пакет `docs/annotation/human-review/` удалён из дерева репозитория.
+
 Полное описание задач — `docs/SPRINT-8.md`.
 
 ## Что размечать
