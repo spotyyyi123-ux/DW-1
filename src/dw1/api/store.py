@@ -86,3 +86,20 @@ def get_feedback(message_id: str) -> list[dict]:
     finally:
         con.close()
     return [dict(r) for r in rows]
+
+
+def export_feedback(out_path: str | Path) -> int:
+    """Экспорт фидбека в JSONL — датасет для дообучения (SPEC §6 W5)."""
+    con = _connect()
+    try:
+        rows = con.execute(
+            "SELECT message_id, axis, verdict, note, created_at FROM feedback ORDER BY id"
+        ).fetchall()
+    finally:
+        con.close()
+    path = Path(out_path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8") as handle:
+        for row in rows:
+            handle.write(json.dumps(dict(row), ensure_ascii=False) + "\n")
+    return len(rows)

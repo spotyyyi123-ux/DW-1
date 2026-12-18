@@ -39,8 +39,10 @@ HDBSCAN + скелет шаблона) → SOC-карточка с объясн�
 - Полная матрица: `docs/notes/tz-readiness.md`.
 - Оценка: **функционально ~92%, по требованиям ТЗ ~87%**; формально теги `m1–m6` стоят.
 - Что добавлено в финале: метрики §8 (TPR@FPR 0.1% + bootstrap CI, reliability,
-  ARI/homogeneity/completeness, скелет, latency, аблации), веб-UI + фидбек-кнопки
-  (SQLite), PII-маскировка, ethics/dual-use, coverage-отчёт, RU v5 (AUC 0.9001).
+  ARI/homogeneity/completeness, скелет, latency, аблации, **метрики по элементам**),
+  веб-UI + фидбек-кнопки (SQLite) + экспорт фидбека в JSONL, PII-маскировка, ethics/dual-use,
+  coverage-отчёт, RU v5 (AUC 0.9001), **кэш экстракторов, bootstrap-CI фузии, highlights и
+  faithfulness в Evidence, headers-модель HistGB, сплит по группам near-dup**.
 
 ## Ограничения (честно)
 

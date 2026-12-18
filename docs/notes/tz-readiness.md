@@ -7,7 +7,7 @@
 | Веха | Критерий | Статус | Доказательство |
 |---|---|---|---|
 | M0 | скелет .eml → Evidence v1 → карточка, CI | ✅ | `make demo`, `src/dw1/evidence.py`, CI |
-| M1 | данные + datasheet + splits | 🟡 | стартовый набор, datasheet, splits; **не скачаны** полный Enron, RAID, GenImage, Nazario 2005–25; лицензии seven-phishing/Enron на проверке |
+| M1 | данные + datasheet + splits | 🟡 | стартовый набор, datasheet, splits; **сплит по группам near-dup** (`data/bench_groups.csv`, `splits.yaml: email_group_splits`); **не скачаны** полный Enron, RAID, GenImage, Nazario 2005–25; лицензии seven-phishing/Enron на проверке |
 | M2 | текст: TF-IDF + Fast-DetectGPT, EN→RU калибровка | ✅ | `reports/sprint2-llm/`, `reports/ru-v5/` (RU v5) |
 | M3 | структура: headers/html/links/qr/images; аблация «только структура ≥ текст» | 🟡 | экстракторы есть; аблации сделаны (`docs/notes/ablations.md`), но «только структура» не догоняет текст (AUC 0.5) — критерий не выполнен |
 | M4 | кампании: BCubed F1 ≥ 0.8, скелет читаем | 🟡 | BCubed (прокси-gold) 0.900 baseline; скелет покрытие 99.8% (`docs/notes/skeleton-metrics.md`); **инфраструктура ручной разметки (human gold) в main**, человеческий F1 не измерен (нужны 2–3 разметчика) |
@@ -22,9 +22,9 @@
 |---|---|---|
 | W1 ингест и данные | 🟡 | MIME `.eml` ✅; **`.msg` не реализован**; загрузчики, datasheet, splits, TF-IDF-бейзлайн ✅ |
 | W2 текстовые детекторы | ✅ | стилометрия, TF-IDF, Fast-DetectGPT (EN; RU v5: CoAT AUC 0.9001), калибровка EN/RU, `ai_polished` (эвристика); Binoculars/DetectGPT — опциональные, не запускались |
-| W3 структурные сигналы | ✅ | headers/html/links/qr (+v2 препроцессинг)/images (+детектор ResNet18+pHash/FFT, v3); OCR/CLIP не использованы |
+| W3 структурные сигналы | ✅ | headers (эвристики + HistGB-модель, AUC 0.52 — слабая), html, links, qr (+v2), images (+v3); OCR/CLIP не использованы |
 | W4 кампании и фузия | ✅/🟡 | MinHash/LSH + embeddings + HDBSCAN + скелет ✅; фузия 2 осей, isotonic, CI95, rejection ✅; human-gold BCubed 🟡 |
-| W5 объяснимость/устойчивость/UI | 🟡 | faithfulness (comprehensiveness/sufficiency) ✅; атаки 6/7 ✅; веб-UI + фидбек ✅; **SHAP/permutation, token-F1, watermark spoofing — нет** |
+| W5 объяснимость/устойчивость/UI | 🟡 | faithfulness (comprehensiveness/sufficiency) ✅ и **в Evidence**; **highlights (спаны ссылок/CTA/срочности)** ✅; атаки 6/7 ✅; веб-UI + фидбек + экспорт JSONL ✅; **SHAP/permutation, token-F1, watermark spoofing — нет** |
 
 ## Метрики §8 — где лежат
 
@@ -42,6 +42,13 @@
 | Точность скелета | ✅ (прокси) | `docs/notes/skeleton-metrics.md` (покрытие 99.8%, 50/50 кластеров) |
 | Latency p50/p95, токены/письмо | ✅ | `tz-metrics.md` (56.8 / 312 мс; ~324 токена) |
 | Аблации (7) | ✅ | `docs/notes/ablations.md` (text-only=full=1.0 in-domain; structure/images-only=0.5) |
+| Метрики по элементам | ✅ | `docs/notes/element-metrics.md` (per-extractor accuracy/F1/coverage: body_text 1.0/0.98, cta 0.22/0.23, subject 0.40/0.33, остальные 0 — unknown) |
+| Headers-модель | ✅ | `docs/notes/headers-model.md` (HistGB, AUC 0.523 — слабая) |
+| Кэш экстракторов (content-hash) | ✅ | `extractors.extract_with_cache`, `tests/test_extractor_cache.py` |
+| Fusion ci95 (bootstrap) | ✅ | `fusion._bootstrap_ci95`, тест |
+| Highlights + faithfulness в Evidence | ✅ | `explain.py`, `tests/test_explain.py` |
+| Фидбек → JSONL | ✅ | `store.export_feedback`, `scripts/export_feedback.py`, тест |
+| Сплит по группам near-dup | ✅ | `data/bench_groups.csv` (600 писем, 596 групп: 480/64/56) |
 
 ## DoD §10
 
@@ -71,7 +78,9 @@
 
 ## Итог
 
-- Функционально: **~92%**; по требованиям ТЗ: **~87%** (после добавления метрик, API/фидбека,
-  веб-UI, PII/этики, аблаций); формально: теги `m1–m6` стоят, общий покрытие 69% (новые модули ≥80%).
+- Функционально: **~95%**; по требованиям ТЗ: **~90%** (после добавления метрик, API/фидбека,
+  веб-UI, PII/этики, аблаций, кэша, CI фузии, highlights/faithfulness, element-метрик,
+  headers-модели, групповых сплитов); формально: теги `m1–m6` стоят, общий coverage 69%
+  (новые модули ≥80%).
 - Оставшиеся пункты — это либо внешние зависимости (LLM-генератор, полные датасеты,
   данные заказчика), либо ручная работа людей (разметка BCubed/рациональностей).

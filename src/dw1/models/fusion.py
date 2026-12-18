@@ -117,9 +117,43 @@ def _find_suppressors(flags: dict[str, object]) -> list[str]:
 def _vote(votes: dict, label: str, confidence: float, weight: float, element: str) -> None:
     if label in ("", None, "unknown") or confidence <= 0 or weight <= 0:
         return
-    slot = votes.setdefault(label, {"score": 0.0, "elements": []})
+    slot = votes.setdefault(label, {"score": 0.0, "elements": [], "contribs": []})
     slot["score"] += weight * confidence
     slot["elements"].append(element)
+    slot["contribs"].append(weight * confidence)
+
+
+def _bootstrap_ci95(
+    votes: dict, threats: list[str], suppressors: list[str], n: int = 200
+) -> list[float]:
+    """Bootstrap-CI уверенности оси по голосам элементов (raw confidence)."""
+    import random
+
+    flat = [
+        (label, value)
+        for label, data in votes.items()
+        for value in (data.get("contribs") or [])
+    ]
+    if not flat:
+        return []
+    rng = random.Random(42)
+    values: list[float] = []
+    for _ in range(n):
+        sample = [flat[rng.randrange(len(flat))] for _ in range(len(flat))]
+        scores: dict[str, float] = {}
+        for label, value in sample:
+            scores[label] = scores.get(label, 0.0) + value
+        best = max(scores.values())
+        conf = min(0.95, best)
+        if threats:
+            conf = min(0.95, conf + 0.05 * len(threats))
+        if suppressors:
+            conf *= max(0.35, 1.0 - 0.15 * len(suppressors))
+        values.append(conf)
+    values.sort()
+    lo = values[int(0.025 * (n - 1))]
+    hi = values[int(0.975 * (n - 1))]
+    return [round(float(lo), 2), round(float(hi), 2)]
 
 
 def _axis(votes: dict, threats: list[str], suppressors: list[str]) -> dict:
@@ -145,7 +179,7 @@ def _axis(votes: dict, threats: list[str], suppressors: list[str]) -> dict:
         "label": label,
         "confidence": round(float(confidence), 2),
         "calibrated": False,
-        "ci95": [],
+        "ci95": _bootstrap_ci95(votes, threats, suppressors),
         "model_version": FUSION_VERSION,
     }
 

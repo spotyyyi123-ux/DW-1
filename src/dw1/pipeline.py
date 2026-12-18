@@ -19,7 +19,7 @@ def analyze(eml_path: str | Path) -> Evidence:
     signals = {ex.name: extract_with_cache(ex, parts) for ex in get_extractors()}
     fusion = fuse(signals)
     campaign = cluster(parts)
-    explanations = explain(signals, fusion, campaign)
+    explanations = explain(signals, fusion, campaign, parts)
 
     evidence = Evidence(
         message_id=ingested["raw_sha256"][:16],
