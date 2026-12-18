@@ -31,6 +31,16 @@ def test_bad_confidence_raises():
         ev.validate()
 
 
+def test_optional_calibration_annotation_preserved():
+    signal = {"label": "human", "confidence": 0.8, "calibrated": True}
+    ev = Evidence(signals={"body_text": {"ai_provenance": signal}})
+    ev.validate()
+    assert ev.to_dict()["signals"]["body_text"]["ai_provenance"]["calibrated"] is True
+    signal["calibrated"] = "true"
+    with pytest.raises(EvidenceError):
+        ev.validate()
+
+
 def test_unknown_signal_kind_raises():
     ev = Evidence(signals={"body_text": {"mood": {"label": "happy"}}})
     with pytest.raises(EvidenceError):

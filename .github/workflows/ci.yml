@@ -10,7 +10,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -e ".[dev,images]"
+      - run: pip install -e ".[dev,api,images]"
       - run: ruff check src tests
       - run: mypy src
       - run: pytest
+      - name: Web workspace smoke test
+        run: |
+          node --check src/dw1/api/web/app.js
+          python -m uvicorn dw1.api.app:app --host 127.0.0.1 --port 8000 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for attempt in {1..30}; do
+            if curl --silent --fail http://127.0.0.1:8000/v1/ui/status > /dev/null; then break; fi
+            sleep 1
+          done
+          python scripts/smoke_web.py
