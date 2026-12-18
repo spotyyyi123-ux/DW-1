@@ -76,3 +76,16 @@ def test_unknown_message_and_campaign_404():
     assert client.get("/v1/message/nope").status_code == 404
     assert client.get("/v1/explain/nope").status_code == 404
     assert client.get("/v1/campaign/nope").status_code == 404
+
+
+def test_feedback_export_to_jsonl(tmp_path):
+    from dw1.api import store
+
+    store.save_feedback("msg-1", "intent", "agree", "ok")
+    store.save_feedback("msg-1", "ai_provenance", "disagree", "")
+    out = tmp_path / "feedback.jsonl"
+    assert store.export_feedback(out) == 2
+    lines = [json.loads(x) for x in out.read_text(encoding="utf-8").splitlines() if x]
+    assert len(lines) == 2
+    assert {x["verdict"] for x in lines} == {"agree", "disagree"}
+    assert lines[0]["message_id"] == "msg-1"
