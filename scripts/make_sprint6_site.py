@@ -51,6 +51,14 @@ def ru_rows() -> str:
             f"<tr{bold}><td>{label}</td><td>{fmt(c.get('roc_auc'))}</td>"
             f"<td>{fmt(c.get('ece'))}</td><td>{fmt(c.get('f1'))}</td></tr>"
         )
+    v5 = read_json(ROOT / "reports/ru-v5/coat-lexical-large.metrics.json", {})
+    cell = (v5.get("test") or {}).get("lexical") or {}
+    if cell:
+        out += (
+            f"<tr style='font-weight:bold'><td>RU v5 лексический ансамбль (CoAT, 110k)</td>"
+            f"<td>{fmt(cell.get('roc_auc'))}</td><td>—</td>"
+            f"<td>{fmt(cell.get('f1_at_0_5'))}</td></tr>"
+        )
     return out
 
 

@@ -8,6 +8,7 @@
 | RU | RU TF-IDF (Sprint 6) | AUC 0.6611 · F1 0.5156 · ECE 0.0469 · n=158 |
 | RU | RU ensemble TF-IDF+Qwen (Sprint 6) | AUC 0.6484 · F1 0.5986 · ECE 0.043 · n=158 |
 | RU | RU ensemble RuBERT+TF-IDF+Qwen (Sprint 6) | AUC 0.603 · F1 0.4812 · ECE 0.0754 · n=158 |
+| RU | RU v5 лексический ансамбль (CoAT, 110k) | AUC 0.9001 · F1 0.7925 · ECE None · n=3994 |
 | RU | gptneo (Sprint 3) | AUC 0.3816 · F1 0.381 · ECE 0.169 |
 | RU | qwen (Sprint 3) | AUC 0.3608 · F1 0.4 · ECE 0.3125 |
 | images | CIFAKE v3 clean (v2 0.87735 → 0.928925) | AUC 0.9289 · F1 0.8482 · ECE 0.065 · n=400 |

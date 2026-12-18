@@ -131,6 +131,14 @@ def board() -> list[dict]:
             rows.append({"task": "RU", "method": label, "auc": cell.get("roc_auc"),
                          "f1": cell.get("f1"), "ece": cell.get("ece"),
                          "n": ru6.get("n_test")})
+    # RU v5 (Sprint 6, ветка w2): лексический ансамбль на CoAT
+    ruv5 = read_json(ROOT / "reports/ru-v5/coat-lexical-large.metrics.json", {})
+    v5 = (ruv5.get("test") or {}).get("lexical") or {}
+    if v5:
+        rows.append({"task": "RU", "method": "RU v5 лексический ансамбль (CoAT, 110k)",
+                     "auc": v5.get("roc_auc"), "f1": v5.get("f1_at_0_5"),
+                     "ece": None, "n": (ruv5.get("split_counts") or {}).get("test")})
+
     llm3 = read_json(ROOT / "reports/sprint3-llm/metrics.json", {})
     for det in ("gptneo", "qwen"):
         cell = ((llm3.get(det) or {}).get("ru") or {}).get("after") or {}
