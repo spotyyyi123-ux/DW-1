@@ -341,14 +341,19 @@ function media(data) {
     const info = object(image.ai_detector);
     const item = append(node("details"), node("summary", "", "Изображение " + (index + 1) + " · " + (image.format || image.mime || "формат неизвестен")),
       keyValues([["Размеры", image.width && image.height ? image.width + " × " + image.height : "—"],
-        ["pHash", image.phash], ["EXIF", image.exif], ["AI-детектор", info.status], ["Оценка ИИ", percent(info.p_ai)], ["FFT", image.fft_peaks]]));
+        ["pHash", image.phash], ["EXIF", image.exif],
+        ["AI-детектор", ({ scored: "Рассчитано", model_unavailable: "Модель не подключена", model_error: "Ошибка модели" })[info.status] || info.status],
+        ["Оценка ИИ", percent(info.p_ai)], ["Модель", info.model_version],
+        ["Область оценки", info.evaluation_scope], ["FFT", image.fft_peaks]]));
     imagesBlock.append(item);
   }
   output.append(detailBlock("Изображения", images.length ? imagesBlock : node("p", "muted small", "Изображений нет.")));
   const codes = list(parts.qr);
   const qrBlock = node("div");
   codes.forEach((code, index) => {
-    qrBlock.append(append(node("details"), node("summary", "", "QR " + (index + 1)), node("pre", "", formatValue(code, 7000))));
+    qrBlock.append(append(node("details"), node("summary", "", "QR " + (index + 1)),
+      keyValues([["Декодирование", code.decoded === true ? "Успешно" : code.decoded === false ? "Не распознан" : code.status],
+        ["Содержимое", code.text || code.decoded_url], ["Координаты", code.points], ["Хеш изображения", code.image_sha256]])));
   });
   output.append(detailBlock("QR-коды", codes.length ? qrBlock : node("p", "muted small", "QR-коды не обнаружены.")));
   return output;
