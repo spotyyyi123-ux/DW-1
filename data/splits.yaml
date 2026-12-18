@@ -27,3 +27,9 @@ splits:
       roft: first_human_segment_hash_evaluation_only
     preparation: data/processed/expanded_preparation.json
     limitation: RoFT is human continuation, not an ai_polished training label
+email_group_splits:
+  name: email-bench-group-v1
+  seed: 42
+  method: minhash-lsh-0.7-components-3wordgram
+  file: data/bench_groups.csv
+  note: сплит по группам near-dup (не по строкам); бенчмарк локальный
