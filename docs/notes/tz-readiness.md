@@ -1,6 +1,12 @@
 # Готовность DW-1 по ТЗ (SPEC.md) — матрица
 
-Обновлено 2026-12-18. Теги: `m1`, `m2`, `m3`, `m4`, `m5`, `m6`.
+Обновлено 2026-12-25. Теги: `m1`, `m2`, `m3`, `m4`, `m5`, `m6`, `m7`.
+
+> **Обновление 25.12.2026.** Закрыты зоны приёмки: поля отчёта 4.1.6 (`verdict` по порогу
+> из настроек, `threshold`, `zones` с символьными границами, `method`, объяснения по-русски),
+> сводный JSON по каталогу, Docker/витрина, **partial AUC 0.832** и **char F1 0.718** на
+> DW1 v1 (публичный test 1903; адаптированный features-детектор DoctorWeb1, см.
+> `docs/notes/dw1-v1-metrics.md`). Внутренние материалы — в ветке `archive/internal`.
 
 ## Вехи M0–M8 (SPEC §7)
 
@@ -36,7 +42,7 @@
 | comprehensiveness / sufficiency | ✅ | `data/runs/sprint2/faithfulness.json`, Sprint 2 отчёт |
 | token-F1 рациональностей | ❌ | нужна ручная разметка рациональностей (200 писем) |
 | Устойчивость: TPR@FPR vs сила атаки | ✅ | `docs/notes/attacks.md`, `sprint6-attacks-partial.md` |
-| FP на легит-почте + таксономия | ✅ | `legit_fp.json` (FP 0%), `sprint2-report.md` |
+| FP на легит-почте + таксономия | ✅ | `legit_fp.json` (FP 0%), `reports/sprint2-llm/` |
 | BCubed F1 | ✅ (прокси) / 🟡 | `docs/notes/sprint3-campaigns.md` (0.900/0.689 прокси-gold); AI-template gold `docs/notes/ai-gold-bcubed.md` (0.724/0.422); human-gold отменён |
 | ARI, homogeneity, completeness | ✅ | `tz-metrics.md` (baseline ARI 0.959; v2 ARI 0.444) |
 | Точность скелета | ✅ (прокси) | `docs/notes/skeleton-metrics.md` (покрытие 99.8%, 50/50 кластеров) |
@@ -49,6 +55,12 @@
 | Highlights + faithfulness в Evidence | ✅ | `explain.py`, `tests/test_explain.py` |
 | Фидбек → JSONL | ✅ | `store.export_feedback`, `scripts/export_feedback.py`, тест |
 | Сплит по группам near-dup | ✅ | `data/bench_groups.csv` (600 писем, 596 групп: 480/64/56) |
+| **Partial AUC (mixed vs human) ≥ 0.70** | ✅ | `docs/notes/dw1-v1-metrics.md`: **0.832** (DW1 v1 public test 1903) |
+| **Char F1 ≥ 0.60** | ✅ | `docs/notes/dw1-v1-metrics.md`: **0.718** (микро по непробельным символам) |
+| **JSON-поля 4.1.6 / вердикт / русский** | ✅ | `docs/report.md`: `file_id`, `metadata`, `verdict`, `threshold` (env/калибровка), `zones` с char-границами, `method`, `explanation/reasons` по-русски |
+| **Сводный JSON по каталогу** | ✅ | `scripts/catalog_summary.py` → `summary.json` (counts, by_folder, by_language, errors) |
+| **Docker** | ✅ | `Dockerfile`, `docker-compose.yml` (api :8000, showcase :8080), CI Docker; проверено локально и в Actions |
+| **DW1 v1 benchmark** | ✅ | `reference/doctorweb1_v1/` (публичная часть, атрибуция) + `docs/notes/dw1-v1-dataset.md` |
 
 ## DoD §10
 
@@ -70,7 +82,8 @@
    AI-assisted gold (`docs/notes/ai-gold-bcubed.md`: baseline 0.724 / v2 0.422; прокси-gold
    0.900/0.689). Человеческая разметка остаётся честным ограничением.
 2. **token-F1 рациональностей** — нужна ручная разметка 200 писем.
-3. **LLM-перефраз** — нужен внешний генератор; локальная часть атак v2 (7 скриптовых) сделана.
+3. **LLM-перефраз** — локальный CUDA-раннер и smoke на 4 синтетических письмах
+   (`docs/notes/local-llm-paraphrase.md`); реальный прогон 390/600 + semantic review ещё не сделаны.
 4. **Watermark spoofing** — нет детектора водяных знаков.
 5. **Часть данных §5** — не скачаны: полный Enron (лицензия/приватность), GenImage
    (CC-BY-NC-SA, 10–20 ГБ), RAID train/extra (~15 ГБ), SemEval-8 (DMCA 451),
@@ -82,9 +95,10 @@
 
 ## Итог
 
-- Функционально: **~95%**; по требованиям ТЗ: **~90%** (после добавления метрик, API/фидбека,
+- Функционально: **~96%**; по требованиям ТЗ: **~91%** (после метрик, API/фидбека,
   веб-UI, PII/этики, аблаций, кэша, CI фузии, highlights/faithfulness, element-метрик,
-  headers-модели, групповых сплитов); формально: теги `m1–m6` стоят, общий coverage 69%
+  headers-модели, групповых сплитов, Docker/витрины, полей отчёта 4.1.6, сводного JSON,
+  partial AUC 0.832 и char F1 0.718 на DW1 v1); теги `m1–m7`; общий coverage 69%
   (новые модули ≥80%).
 - Оставшиеся пункты — это либо внешние зависимости (LLM-генератор, полные датасеты,
   данные заказчика), либо ручная работа людей (разметка BCubed/рациональностей).
