@@ -25,6 +25,8 @@ COPY src ./src
 COPY scripts ./scripts
 COPY docs ./docs
 COPY tests ./tests
+# features-детектор и референс-бенчмарк DoctorWeb1 (нужны для полей отчёта/вердикта)
+COPY reference ./reference
 RUN pip install --no-cache-dir -e ".[api,images,ru]" \
     && useradd --create-home --uid 10001 dw1 \
     && mkdir -p /app/data /app/reports /app/state \

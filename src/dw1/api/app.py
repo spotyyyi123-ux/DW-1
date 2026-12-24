@@ -18,6 +18,7 @@ except ImportError as exc:  # pragma: no cover
 
 from dw1.api import store
 from dw1.pipeline import analyze
+from dw1.report import build_report
 
 ROOT = Path(os.environ.get("DW1_REPO_ROOT", Path(__file__).resolve().parents[3]))
 WEB = Path(__file__).with_name("web")
@@ -45,7 +46,9 @@ def workspace():
 
 @app.get("/v1/ui/demo")
 def demo() -> dict:
-    return analyze(WEB / "demo.eml").to_dict()
+    data = analyze(WEB / "demo.eml").to_dict()
+    data.update(build_report(data))
+    return data
 
 
 @app.get("/v1/ui/status")
@@ -104,6 +107,7 @@ async def v1_analyze(file: UploadFile) -> dict:
         path.write_bytes(payload)
         evidence = await run_in_threadpool(analyze, path)
         data = evidence.to_dict()
+        data.update(build_report(data))
     store.save_message(data)
     return data
 
