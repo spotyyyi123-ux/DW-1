@@ -1,0 +1,23 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: dw1:local
+    container_name: dw1-api
+    ports:
+      - "8000:8000"
+    environment:
+      DW1_REPO_ROOT: /app
+      DW1_API_DB: /app/state/feedback.db
+    volumes:
+      # модели, campaign_index и прочие артефакты — только чтение из локального data/
+      - ./data:/app/data:ro
+      # отчёты для вкладки «Метрики» веб-интерфейса — только чтение
+      - ./reports:/app/reports:ro
+      # SQLite Evidence и фидбек — именованный volume (переживает перезапуск)
+      - dw1-state:/app/state
+    restart: unless-stopped
+
+volumes:
+  dw1-state:

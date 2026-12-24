@@ -1,0 +1,15 @@
+# Контекст сборки: не тащим в образ venv, git и локальные данные/отчёты.
+.git
+.gitignore
+.venv
+.venv-*
+__pycache__
+*.pyc
+.pytest_cache
+.mypy_cache
+.ruff_cache
+data
+reports
+*.log
+.DS_Store
+Thumbs.db

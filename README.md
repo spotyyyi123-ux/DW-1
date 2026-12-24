@@ -57,6 +57,22 @@ python -m uvicorn dw1.api.app:app --host 127.0.0.1 --port 8000
 | `python scripts\make_sprint2_site.py` | HTML-отчёт Sprint 2 (`reports/sprint2-site.html`) |
 | `uvicorn dw1.api.app:app` | API (extras `[api]`) |
 
+## Docker
+
+```powershell
+# из корня репозитория (Docker Desktop / Docker Engine)
+docker build -t dw1:local .
+docker run --rm -p 8000:8000 dw1:local          # минимальный запуск (эвристики без моделей)
+docker compose up --build                       # с data/ и reports/ из репозитория
+```
+
+- Веб-интерфейс: http://127.0.0.1:8000/ · healthcheck: `/v1/ui/status`.
+- `docker compose` монтирует `./data` (модели, campaign_index) и `./reports` (вкладка «Метрики»)
+  только на чтение, а SQLite Evidence/фидбека пишет в именованный volume `dw1-state`.
+- Полный образ: `python:3.12-slim`, extras `[api,images,ru]`, non-root пользователь `dw1`,
+  `EXPOSE 8000`, healthcheck на `/v1/ui/status`.
+- Подробности и переменные окружения — [docs/docker.md](docs/docker.md).
+
 ## Тесты и CI
 
 ```powershell
