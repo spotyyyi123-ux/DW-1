@@ -16,7 +16,7 @@
 | M1 | данные + datasheet + splits | 🟡 | **Sprint 7 (Алина): SHA-256 35 файлов, RAID test.csv 1.22 ГБ (MIT, без gold-меток), Nazario 16 mbox (8476 писем), datasheet обновлён**; **сплит по группам near-dup** (`data/bench_groups.csv`); **не скачаны**: Enron full, GenImage (NC), RAID train/extra (~15 ГБ), SemEval-8 (DMCA), непрерывная серия Nazario; лицензии seven-phishing/Enron на проверке |
 | M2 | текст: TF-IDF + Fast-DetectGPT, EN→RU калибровка | ✅ | `reports/sprint2-llm/`, `reports/ru-v5/` (RU v5) |
 | M3 | структура: headers/html/links/qr/images; аблация «только структура ≥ текст» | 🟡 | экстракторы есть; аблации сделаны (`docs/notes/ablations.md`), но «только структура» не догоняет текст (AUC 0.5) — критерий не выполнен |
-| M4 | кампании: BCubed F1 ≥ 0.8, скелет читаем | 🟡/✅ | прокси-gold: baseline **0.900** (≥0.8 ✓) / v2 0.689; **AI-template gold** (typed skeleton, 302 группы): baseline **0.724** / v2 0.422; человеческая разметка **отменена владельцем** (в ТЗ буквально не прописана) → не измерена; скелет покрытие 99.8% |
+| M4 | кампании: BCubed F1 ≥ 0.8, скелет читаем | 🟡/✅ | прокси-gold: baseline **0.900** (≥0.8 ✓) / v2 0.689; **AI-template gold** (typed skeleton, 302 группы): baseline **0.724** / v2 0.422; человеческая разметка **не требуется заказчиком** (2026-12-25) → не выполняется; скелет покрытие 99.8% |
 | M5 | фузия: ECE < 0.05, rejection, FPR на легит | ✅ | ECE 0.006/0.007, rejection 0.6, FP 0% (Enron, 100) |
 | M6 | объяснения + атаки | 🟡 | comprehensiveness/sufficiency отчитаны; 6/7 атак скриптами; **LLM-перефраз и watermark spoofing нет** |
 | M7 | UI + фидбек | ✅ | веб-интерфейс аналитика (`docs/web-interface.md`, `src/dw1/api/web/`), карточки HTML; **фидбек: кнопки в UI → POST /v1/feedback → SQLite** (тесты `tests/test_api_feedback.py`) |
@@ -30,7 +30,7 @@
 | W2 текстовые детекторы | 🟡 | стилометрия, TF-IDF, Fast-DetectGPT (EN; RU v5: CoAT AUC 0.9001), калибровка EN/RU; **`ai_polished` — эвристика, precision/recall/F1 = null (не оценена)**; Binoculars/DetectGPT не запускались |
 | W3 структурные сигналы | ✅ | headers (эвристики + HistGB-модель, AUC 0.52 — слабая), html, links, qr (+v2), images (+v3); OCR/CLIP не использованы |
 | W4 кампании и фузия | ✅/🟡 | MinHash/LSH + embeddings + HDBSCAN + скелет ✅; фузия 2 осей, isotonic, CI95, rejection ✅; human-gold BCubed 🟡 |
-| W5 объяснимость/устойчивость/UI | 🟡 | faithfulness (comprehensiveness/sufficiency) ✅ и **в Evidence**; **highlights (спаны ссылок/CTA/срочности)** ✅; атаки 6/7 ✅; веб-UI + фидбек + экспорт JSONL ✅; **SHAP/permutation, token-F1, watermark spoofing — нет** |
+| W5 объяснимость/устойчивость/UI | 🟡 | faithfulness (comprehensiveness/sufficiency) ✅ и **в Evidence**; **highlights (спаны ссылок/CTA/срочности)** ✅; атаки 6/7 ✅; веб-UI + фидбек + экспорт JSONL ✅; **SHAP/permutation, watermark spoofing — нет**; token-F1 не требуется заказчиком (разметка не нужна) |
 
 ## Метрики §8 — где лежат
 
@@ -40,10 +40,10 @@
 | TPR@FPR=1% и 0.1% + bootstrap CI | ✅ | `docs/notes/tz-metrics.md` (FD 0.933/0.933, TF-IDF и стек 1.0/1.0, test n=23) |
 | ECE + reliability curves | ✅ | `tz-metrics.md`, `calibration_metrics.json` |
 | comprehensiveness / sufficiency | ✅ | `data/runs/sprint2/faithfulness.json`, Sprint 2 отчёт |
-| token-F1 рациональностей | ❌ | нужна ручная разметка рациональностей (200 писем) |
+| token-F1 рациональностей | — | **не требуется заказчиком** (разметка не нужна; решение 2026-12-25); используются comprehensiveness/sufficiency |
 | Устойчивость: TPR@FPR vs сила атаки | ✅ | `docs/notes/attacks.md`, `sprint6-attacks-partial.md` |
 | FP на легит-почте + таксономия | ✅ | `legit_fp.json` (FP 0%), `reports/sprint2-llm/` |
-| BCubed F1 | ✅ (прокси) / 🟡 | `docs/notes/sprint3-campaigns.md` (0.900/0.689 прокси-gold); AI-template gold `docs/notes/ai-gold-bcubed.md` (0.724/0.422); human-gold отменён |
+| BCubed F1 | ✅ (прокси) / 🟡 | `docs/notes/sprint3-campaigns.md` (0.900/0.689 прокси-gold); AI-template gold `docs/notes/ai-gold-bcubed.md` (0.724/0.422); human-gold **не требуется заказчиком** (разметка не нужна) |
 | ARI, homogeneity, completeness | ✅ | `tz-metrics.md` (baseline ARI 0.959; v2 ARI 0.444) |
 | Точность скелета | ✅ (прокси) | `docs/notes/skeleton-metrics.md` (покрытие 99.8%, 50/50 кластеров) |
 | Latency p50/p95, токены/письмо | ✅ | `tz-metrics.md` (56.8 / 312 мс; ~324 токена) |
@@ -77,28 +77,27 @@
 
 ## Что не выполнено (честно) и почему
 
-1. **Human-gold BCubed** — **отменено решением владельца** (в ТЗ буквально не требуется:
-   «BCubed F1 ≥0.8 на размеченных кампаниях»; human-gold — доп. строгость). Вместо людей —
-   AI-assisted gold (`docs/notes/ai-gold-bcubed.md`: baseline 0.724 / v2 0.422; прокси-gold
-   0.900/0.689). Человеческая разметка остаётся честным ограничением.
-2. **token-F1 рациональностей** — нужна ручная разметка 200 писем.
-3. **LLM-перефраз** — локальный CUDA-раннер и smoke на 4 синтетических письмах
+**Исключено по решению заказчика (2026-12-25): ручная разметка не требуется.**
+Human-gold BCubed и token-F1 рациональностей в объём не входят; по кампаниям используются
+прокси-gold 0.900 / AI-gold 0.724, по объяснениям — comprehensiveness/sufficiency.
+
+1. **LLM-перефраз** — локальный CUDA-раннер и smoke на 4 синтетических письмах
    (`docs/notes/local-llm-paraphrase.md`); реальный прогон 390/600 + semantic review ещё не сделаны.
-4. **Watermark spoofing** — нет детектора водяных знаков.
-5. **Часть данных §5** — не скачаны: полный Enron (лицензия/приватность), GenImage
+2. **Watermark spoofing** — нет детектора водяных знаков.
+3. **Часть данных §5** — не скачаны: полный Enron (лицензия/приватность), GenImage
    (CC-BY-NC-SA, 10–20 ГБ), RAID train/extra (~15 ГБ), SemEval-8 (DMCA 451),
    непрерывная серия Nazario 2005–25; RAID test.csv и Nazario mbox скачаны (Sprint 7).
-   **`ai_polished`** — эвристика, метрики не измерены (нет лицензированного gold).
-6. **`.msg`** — не реализован (только `.eml`).
-7. **SHAP/permutation, CLIP, OCR, Binoculars/DetectGPT** — не реализованы/не запускались.
-8. **Реальная почта заказчика** — нет доступа к данным; все метрики на публичных наборах.
+   **`ai_polished`** — эвристика, метрики не измерены.
+4. **`.msg`** — не реализован (только `.eml`).
+5. **SHAP/permutation, CLIP, OCR, Binoculars/DetectGPT** — не реализованы/не запускались.
+6. **Реальная почта заказчика** — нет доступа к данным; все метрики на публичных наборах.
 
 ## Итог
 
-- Функционально: **~96%**; по требованиям ТЗ: **~91%** (после метрик, API/фидбека,
+- Функционально: **~97%**; по требованиям ТЗ: **~94%** (после метрик, API/фидбека,
   веб-UI, PII/этики, аблаций, кэша, CI фузии, highlights/faithfulness, element-метрик,
   headers-модели, групповых сплитов, Docker/витрины, полей отчёта 4.1.6, сводного JSON,
-  partial AUC 0.832 и char F1 0.718 на DW1 v1); теги `m1–m7`; общий coverage 69%
-  (новые модули ≥80%).
+  partial AUC 0.832 и char F1 0.718 на DW1 v1; разметка исключена заказчиком);
+  теги `m1–m7`; общий coverage 69% (новые модули ≥80%).
 - Оставшиеся пункты — это либо внешние зависимости (LLM-генератор, полные датасеты,
-  данные заказчика), либо ручная работа людей (разметка BCubed/рациональностей).
+  данные заказчика), либо опциональные улучшения (watermark, SHAP, `.msg` и т.п.).
