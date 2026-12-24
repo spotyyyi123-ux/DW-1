@@ -51,6 +51,12 @@ select = ["E", "F", "I", "UP", "B"]
 "scripts/*" = ["E501"]
 # В ноутбуках импорты живут внутри ячеек (E402 — нормальное поведение Jupyter).
 "*.ipynb" = ["E402"]
+# Код, адаптированный из DoctorWeb1 (разрешение авторов; см. reference/doctorweb1_v1/NOTICE.md),
+# сохранён близко к оригиналу — стилевые правила применяем только к нашему коду.
+"src/dw1/models/span_types.py" = ["E501", "E741", "I001", "UP006", "UP035", "UP037", "UP045"]
+"src/dw1/models/span_text.py" = ["E501", "E741", "I001", "UP006", "UP035", "UP037", "UP045", "F401"]
+"src/dw1/models/features_span.py" = ["E501", "E741", "B905", "I001", "UP006", "UP035", "UP037", "UP045", "F401"]
+"src/dw1/eval/dw1_v1_metrics.py" = ["E501", "E741", "B905", "I001", "UP006", "UP035", "UP037", "UP045", "F401"]
 
 [tool.mypy]
 python_version = "3.10"
@@ -66,3 +72,9 @@ addopts = "-q"
 [[tool.mypy.overrides]]
 module = ["sklearn", "sklearn.*", "pandas", "joblib", "threadpoolctl"]
 ignore_missing_imports = true
+
+# Адаптированные из DoctorWeb1 модули (см. reference/doctorweb1_v1/NOTICE.md):
+# сохраняем оригинальную типизацию, mypy-ошибки в них не блокируют наш код.
+[[tool.mypy.overrides]]
+module = ["dw1.models.features_span", "dw1.models.span_text", "dw1.models.span_types", "dw1.eval.dw1_v1_metrics"]
+ignore_errors = true

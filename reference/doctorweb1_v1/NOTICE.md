@@ -16,3 +16,8 @@
 - **Использование:** бенчмарк для метрик partial-generation ROC-AUC и char-level F1
   и обучение/валидация features-детектора. При публикациях ссылаться на
   `https://github.com/lexndra/DoctorWeb1`.
+- **Модели:** `models/feature_model.json`, `models/calibration.json`,
+  `models/training_params.json` скопированы из `models/` того же репозитория
+  (обучены авторами на train DW1 v1, пороги — на val); код адаптирован в
+  `src/dw1/models/features_span.py`, `span_text.py`, `span_types.py`,
+  `src/dw1/eval/dw1_v1_metrics.py`.

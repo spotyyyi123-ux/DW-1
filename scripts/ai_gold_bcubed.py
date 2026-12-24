@@ -86,10 +86,9 @@ def main() -> int:
         "methods": {},
     }
     for column in ("baseline_cluster", "predicted_cluster"):
-        pred_vec = [str(x) for x in pred.set_index("id").loc[[int(i) if i.isdigit() else i for i in ids], column]] if False else None
-        mapping = dict(zip(pred["id"].astype(str), pred[column].astype(str)))
+        mapping = dict(zip(pred["id"].astype(str), pred[column].astype(str), strict=True))
         pred_vec = [mapping[i] for i in ids]
-        bc = bcubed({i: gold[i] for i in ids}, {i: p for i, p in zip(ids, pred_vec)})
+        bc = bcubed({i: gold[i] for i in ids}, {i: p for i, p in zip(ids, pred_vec, strict=True)})
         ari = adjusted_rand_score(gold_vec, pred_vec)
         h, c, v = homogeneity_completeness_v_measure(gold_vec, pred_vec)
         result["methods"][column] = {

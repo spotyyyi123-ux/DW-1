@@ -44,6 +44,19 @@ $env:PYTHONPATH = 'src'
 .\.venv\Scripts\python.exe scripts\evaluate_dw1_v1.py
 ```
 
-Скрипт обучает/загружает features-детектор (портированный из DoctorWeb1: sentence
-TF-IDF + document LR) и считает метрики на `reference/doctorweb1_v1/test.jsonl`;
-результат — `docs/notes/dw1-v1-metrics.md` и `data/runs/dw1_v1/metrics.json`.
+Скрипт загружает адаптированный features-детектор (веса
+`reference/doctorweb1_v1/models/feature_model.json`, sentence TF-IDF + document LR)
+и считает метрики на `reference/doctorweb1_v1/test.jsonl`; результаты —
+[`dw1-v1-metrics.md`](dw1-v1-metrics.md) и `data/runs/dw1_v1/metrics.json`.
+
+## Результат (на публичном test, 1903 записи)
+
+| Метрика | Значение | Порог | Статус |
+|---|---:|---:|:---:|
+| ROC-AUC | 0.896 | ≥ 0.70 | PASS |
+| F1 (калиброванный порог) | 0.837 | ≥ 0.70 | PASS |
+| FPR human | 0.167 | ≤ 0.20 | PASS |
+| FPR marketing | 0.021 | ≤ 0.20 | PASS |
+| ROC-AUC partial (mixed vs human) | **0.832** | ≥ 0.70 | PASS |
+| char F1 (mixed) | **0.718** | ≥ 0.60 | PASS |
+| zone recall | 0.971 | — | — |
