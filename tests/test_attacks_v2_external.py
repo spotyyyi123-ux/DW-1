@@ -206,6 +206,17 @@ def test_trailing_punctuation_after_url_validates_rewrite():
     assert "https://example.org/pay," in validated["text"]
 
 
+def test_explicit_retry_budget_is_recorded_in_error(tmp_path):
+    request = row()
+    with pytest.raises(ValueError, match="2 validated attempts"):
+        runner.paraphrase_requests(
+            [request],
+            lambda messages, number: "",
+            tmp_path / "budget.jsonl",
+            max_attempts=2,
+        )
+
+
 def test_retry_can_succeed_after_three_rejected_attempts(tmp_path):
     request = row()
     calls = []
@@ -218,6 +229,20 @@ def test_retry_can_succeed_after_three_rejected_attempts(tmp_path):
     rows = runner.paraphrase_requests([request], generate, tmp_path / "late.jsonl")
     assert calls == [0, 1, 2, 3]
     assert rows[0]["text"].startswith("Kindly transfer")
+
+
+def test_direct_mode_preserves_values_without_placeholders(tmp_path):
+    request = row(text="Please send 15 USD to https://example.org/pay today.")
+
+    def generate(messages, number):
+        text = messages[-1]["content"].split("<EMAIL_DATA>\n")[1].split("\n</EMAIL_DATA>")[0]
+        return text.replace("Please send", "Kindly transfer")
+
+    rows = runner.paraphrase_requests(
+        [request], generate, tmp_path / "direct.jsonl", direct=True
+    )
+    assert rows[0]["text"].startswith("Kindly transfer")
+    assert "<DW1_KEEP_" not in rows[0]["text"]
 
 
 def test_unchanged_rewrite_not_an_llm_attack():
