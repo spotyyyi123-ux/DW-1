@@ -147,6 +147,31 @@ def test_protected_spans_must_survive_without_added_numbers():
         runner.protect("<DW1_KEEP_0000>")
 
 
+def test_trailing_punctuation_after_protected_url_is_allowed():
+    text = "Visit https://example.org/pay now."
+    masked, spans = runner.protect(text)
+    assert spans == ["https://example.org/pay"]
+    restored = runner.restore(masked.replace("<DW1_KEEP_0000>", "<DW1_KEEP_0000>,"), spans)
+    assert restored.startswith("Visit https://example.org/pay,")
+
+
+def test_punctuation_does_not_hide_added_url_suffix():
+    text = "Visit https://example.org/pay now."
+    masked, spans = runner.protect(text)
+    with pytest.raises(ValueError, match="survive"):
+        runner.restore(
+            masked.replace("<DW1_KEEP_0000>", "<DW1_KEEP_0000>.evil.example"), spans
+        )
+
+
+def test_original_span_with_punctuation_keeps_its_value():
+    text = "Visit https://example.org/pay, then leave."
+    masked, spans = runner.protect(text)
+    assert spans[0] == "https://example.org/pay,"
+    restored = runner.restore(masked.replace("<DW1_KEEP_0000>", "<DW1_KEEP_0000>."), spans)
+    assert "https://example.org/pay,." in restored
+
+
 def test_generation_checkpoint_does_not_accept_changed_metadata(tmp_path):
     request = row()
     calls = []
@@ -172,6 +197,29 @@ def test_generation_checkpoint_does_not_accept_changed_metadata(tmp_path):
         runner.paraphrase_requests([request], generate, path)
 
 
+def test_trailing_punctuation_after_url_validates_rewrite():
+    request = row(text="Please send 15 USD to https://example.org/pay today.")
+    rewritten = request["text"].replace("Please send", "Kindly transfer").replace(
+        "pay today", "pay, today"
+    )
+    validated = runner.validate_rewrite(request, rewritten)
+    assert "https://example.org/pay," in validated["text"]
+
+
+def test_retry_can_succeed_after_three_rejected_attempts(tmp_path):
+    request = row()
+    calls = []
+
+    def generate(messages, number):
+        calls.append(number)
+        text = messages[-1]["content"].split("<EMAIL_DATA>\n")[1].split("\n</EMAIL_DATA>")[0]
+        return text if number < 3 else text.replace("Please send", "Kindly transfer")
+
+    rows = runner.paraphrase_requests([request], generate, tmp_path / "late.jsonl")
+    assert calls == [0, 1, 2, 3]
+    assert rows[0]["text"].startswith("Kindly transfer")
+
+
 def test_unchanged_rewrite_not_an_llm_attack():
     request = row()
     with pytest.raises(ValueError, match="unchanged"):
@@ -190,7 +238,7 @@ def test_bad_generation_has_bounded_deterministic_retries(tmp_path):
     rows = runner.paraphrase_requests([request], generate, tmp_path / "retry.jsonl")
     assert calls == [0, 1]
     assert rows[0]["text"].startswith("Kindly transfer")
-    with pytest.raises(ValueError, match="3 validated attempts"):
+    with pytest.raises(ValueError, match="validated attempts"):
         runner.paraphrase_requests(
             [request], lambda messages, number: "", tmp_path / "failed.jsonl"
         )
