@@ -1,0 +1,57 @@
+name: Docker
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "Dockerfile"
+      - ".dockerignore"
+      - "docker-compose.yml"
+      - "pyproject.toml"
+      - "README.md"
+      - "src/**"
+      - "tests/test_docker_config.py"
+      - "docs/docker.md"
+      - ".github/workflows/docker.yml"
+  pull_request:
+    paths:
+      - "Dockerfile"
+      - ".dockerignore"
+      - "docker-compose.yml"
+      - "pyproject.toml"
+      - ".github/workflows/docker.yml"
+  workflow_dispatch:
+
+jobs:
+  build-and-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate compose file
+        run: docker compose config -q
+      - name: Build image
+        run: docker build -t dw1:ci .
+      - name: Smoke test container
+        run: |
+          docker run -d --name dw1-ci -p 8000:8000 dw1:ci
+          ready=0
+          for i in $(seq 1 45); do
+            if curl -fsS http://127.0.0.1:8000/v1/ui/status; then ready=1; break; fi
+            sleep 2
+          done
+          if [ "$ready" != "1" ]; then echo "API did not become ready"; docker logs dw1-ci; exit 1; fi
+          curl -fsS http://127.0.0.1:8000/ -o /dev/null
+          curl -fsS http://127.0.0.1:8000/v1/ui/demo -o /dev/null
+          curl -fsS -X POST http://127.0.0.1:8000/v1/feedback \
+            -H 'Content-Type: application/json' \
+            -d '{"message_id":"ci","axis":"intent","verdict":"agree","note":""}'
+          docker logs dw1-ci
+      - name: Container state on failure
+        if: failure()
+        run: |
+          docker ps -a
+          docker logs dw1-ci || true
+      - name: Cleanup
+        if: always()
+        run: docker rm -f dw1-ci || true
