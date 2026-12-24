@@ -54,7 +54,6 @@ python -m uvicorn dw1.api.app:app --host 127.0.0.1 --port 8000
 | `python scripts\smoke.py` | сквозная проверка пайплайна |
 | `python scripts\make_demo.py <eml>... --run sprint1` | демо-карточки писем |
 | `python scripts\make_report.py` | дашборд по артефактам |
-| `python scripts\make_sprint2_site.py` | HTML-отчёт Sprint 2 (`reports/sprint2-site.html`) |
 | `uvicorn dw1.api.app:app` | API (extras `[api]`) |
 
 ## Docker
@@ -85,22 +84,11 @@ python -m mypy src
 
 CI (GitHub Actions) гоняет ruff + mypy + pytest на каждый push.
 
-## Статус
+## Статус и метрики
 
-- **Sprint 1** — закрыт, тег `m1`: сквозной пайплайн, кластеризация кампаний, бейзлайн.
-- **Sprint 2** — закрыт, тег `m2`: Fast-DetectGPT (EN), 7 атак устойчивости,
-  кампании v2 + images/QR, калиброванная фузия, **FP 0% на легит-почте**.
-- **Sprint 3** — закрыт, тег `m3`: Qwen vs GPT-Neo (RU — ограничение), скоры Fast-DetectGPT
-  на письмах, атаки на 600, BCubed F1 кампаний (прокси-gold), сравнение детекторов.
-- **Sprint 4** — закрыт ретроспективно, тег `m4`: внешняя валидация (перенос между доменами
-  AUC 0.500), ансамбль TF-IDF+Fast-DetectGPT (AUC 1.000), отчёт/шпаргалка.
-- **Sprint 5** — закрыт ретроспективно, тег `m5`: RU v3, QR v2 (33/36), Images v2 (AUC 0.877),
-  инфраструктура human-gold.
-- **Sprint 6** — закрыт, тег `m6`: RU v5 (CoAT AUC **0.9001**), Images v3 (resize25 **0.857**),
-  атаки v2 локально (390 писем), лидерборд, сайт.
-
-Готовность по ТЗ: `docs/notes/tz-readiness.md`; API + фидбек (SQLite) — `/v1/feedback`;
-PII-маскировка — `src/dw1/pii.py`; этика — `docs/notes/ethics.md`.
+Проект прошёл 7 спринтов (теги `m1–m7`); итоговый отчёт — [`docs/notes/final-report.md`](docs/notes/final-report.md),
+матрица готовности — [`docs/notes/tz-readiness.md`](docs/notes/tz-readiness.md).
+API + фидбек (SQLite) — `/v1/feedback`; PII-маскировка — `src/dw1/pii.py`; этика — [`docs/notes/ethics.md`](docs/notes/ethics.md).
 
 Ключевые метрики:
 
@@ -127,22 +115,22 @@ PII-маскировка — `src/dw1/pii.py`; этика — `docs/notes/ethics
 ```
 ├── src/dw1/          # пайплайн: ingest, extractors (9), models (fusion, llm_detectors),
 │                     #   campaigns, explain, eval, api
-├── tests/            # 72+ тестов + фикстуры писем
+├── tests/            # тесты + фикстуры писем
 ├── scripts/          # демо, отчёты, калибровка, обучение моделей, атаки, внешний Colab-ноутбук
-├── docs/             # SPEC (ТЗ), SPRINT-1/2/3, TEAM, lit, datasets, отчёты задач
-├── reports/          # артефакты: HTML-отчёты Sprint 2/3, калибровка Fast-DetectGPT
+├── docs/             # SPEC (ТЗ), lit, datasets, docker, web-interface, notes (метрики/отчёты)
+├── site/             # витрина проекта (nginx в docker compose)
+├── reports/          # HTML-отчёт за 18.12.2026, итоговый сайт (в git — только ключевые)
 ├── data/             # данные и артефакты прогонов (в git — только datasheet и splits)
-├── AGENTS.md         # инструкции для DSH-агентов
+├── Dockerfile · docker-compose.yml · .dockerignore
 └── README.md
 ```
 
 ## Документация
 
 - [SPEC.md](docs/SPEC.md) — ТЗ, архитектура, контракты, метрики;
-- [SPRINT-2.md](docs/SPRINT-2.md) — закрытый спринт; [SPRINT-3.md](docs/SPRINT-3.md) — план;
-- [sprint2-report.md](docs/sprint2-report.md) — отчёт Sprint 2 (текст + шпаргалка);
-- [TEAM.md](docs/TEAM.md) — роли и регламент; [lit.md](docs/lit.md) — литература;
-- [datasets.md](docs/datasets.md) — датасеты и лицензии;
+- [lit.md](docs/lit.md) — литература; [datasets.md](docs/datasets.md) — датасеты и лицензии;
+- [web-interface.md](docs/web-interface.md) — веб-интерфейс; [docker.md](docs/docker.md) — Docker;
+- [notes/final-report.md](docs/notes/final-report.md) — итоговый отчёт;
+- [notes/tz-readiness.md](docs/notes/tz-readiness.md) — готовность по ТЗ;
 - [notes/llm-detectors.md](docs/notes/llm-detectors.md) — Fast-DetectGPT;
-- [notes/attacks.md](docs/notes/attacks.md) — устойчивость к атакам;
-- [task3-campaigns-images.md](docs/task3-campaigns-images.md) — кампании v2 и images/QR.
+- [notes/attacks.md](docs/notes/attacks.md) — устойчивость к атакам.
