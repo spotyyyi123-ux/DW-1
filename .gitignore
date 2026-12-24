@@ -29,3 +29,8 @@ node_modules/
 dist/
 
 data/sprint2/
+
+# Local CUDA LLM setup (machine-specific, not for git)
+.hf-cache/
+.wheels/
+.pip-cache/

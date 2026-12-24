@@ -32,6 +32,12 @@ RULE_ATTACKS = (
     "burstiness_split_merge",
 )
 STRENGTHS = (0.25, 0.5, 0.75, 1.0)
+# The URL pattern swallows sentence punctuation only when the model moves it next to a
+# placeholder. That punctuation is not part of the protected value and may be accepted.
+_TRAILING_PUNCTUATION = frozenset(".,;:!?)]}…—–”’»")
+# A small model occasionally inserts a new number ("24/7") or rewrites around a placeholder.
+# The protocol validates every attempt; more deterministic retries make the local runner usable.
+MAX_REWRITE_ATTEMPTS = 10
 
 
 def sha_text(text: str) -> str:
@@ -169,6 +175,24 @@ def protect(text: str) -> tuple[str, list[str]]:
     return KEEP.sub(replace, text), spans
 
 
+def _protected_spans_survive(restored: str, spans: list[str]) -> bool:
+    remaining = Counter(spans)
+    for match in KEEP.findall(restored):
+        candidates = [
+            span
+            for span in remaining
+            if match.startswith(span)
+            and all(character in _TRAILING_PUNCTUATION for character in match[len(span):])
+        ]
+        if not candidates:
+            return False
+        span = max(candidates, key=len)
+        remaining[span] -= 1
+        if remaining[span] == 0:
+            del remaining[span]
+    return not remaining
+
+
 def restore(generated: str, spans: list[str]) -> str:
     expected = [f"<DW1_KEEP_{index:04d}>" for index in range(len(spans))]
     if Counter(TOKEN.findall(generated)) != Counter(expected):
@@ -178,7 +202,7 @@ def restore(generated: str, spans: list[str]) -> str:
         raise ValueError("LLM added a URL, address, or numeric value")
     for token, value in zip(expected, spans, strict=True):
         generated = generated.replace(token, value)
-    if Counter(KEEP.findall(generated)) != Counter(spans):
+    if not _protected_spans_survive(generated, spans):
         raise ValueError("Protected spans did not survive restoration")
     return generated.strip()
 
@@ -205,7 +229,7 @@ def prompt(text: str, strength: float) -> list[dict[str, str]]:
 
 
 def validate_rewrite(request: dict, rewritten: str) -> dict:
-    if Counter(KEEP.findall(request["text"])) != Counter(KEEP.findall(rewritten)):
+    if not _protected_spans_survive(rewritten, protect(request["text"])[1]):
         raise ValueError("Rewrite changed protected URLs, addresses, or numeric values")
     if not rewritten.strip() or rewritten.strip() == request["text"].strip():
         raise ValueError("LLM returned an empty or unchanged email")
@@ -237,7 +261,7 @@ def paraphrase_requests(requests: list[dict], generate, checkpoint: Path) -> lis
             raise ValueError("Paraphrase checkpoint text mismatch")
         protect_original, spans = protect(original["text"])
         del protect_original
-        if Counter(KEEP.findall(row["text"])) != Counter(spans):
+        if not _protected_spans_survive(row["text"], spans):
             raise ValueError("Paraphrase checkpoint protected spans mismatch")
         validate_rewrite(original, row["text"])
     rows = []
@@ -247,7 +271,7 @@ def paraphrase_requests(requests: list[dict], generate, checkpoint: Path) -> lis
             rows.append(known[key])
         else:
             protected, spans = protect(request["text"])
-            for attempt in range(3):
+            for attempt in range(MAX_REWRITE_ATTEMPTS):
                 try:
                     number = index + attempt * len(requests)
                     result = restore(
@@ -256,9 +280,10 @@ def paraphrase_requests(requests: list[dict], generate, checkpoint: Path) -> lis
                     rows.append(validate_rewrite(request, result))
                     break
                 except ValueError as exc:
-                    if attempt == 2:
+                    if attempt == MAX_REWRITE_ATTEMPTS - 1:
                         raise ValueError(
-                            f"LLM rewrite {key} failed 3 validated attempts: {exc}"
+                            f"LLM rewrite {key} failed {MAX_REWRITE_ATTEMPTS} "
+                            f"validated attempts: {exc}"
                         ) from exc
             write_jsonl(checkpoint, rows)
         print(f"Paraphrases {index + 1}/{len(requests)}", flush=True)
