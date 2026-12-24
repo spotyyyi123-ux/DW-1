@@ -67,6 +67,8 @@ docker compose up --build                       # с data/ и reports/ из ре
 ```
 
 - Веб-интерфейс: http://127.0.0.1:8000/ · healthcheck: `/v1/ui/status`.
+- Витрина проекта: http://127.0.0.1:8080/ (сервис `showcase`, nginx) — «как всё работает»,
+  живой интерфейс, ключевые метрики и ссылки на отчёты.
 - `docker compose` монтирует `./data` (модели, campaign_index) и `./reports` (вкладка «Метрики»)
   только на чтение, а SQLite Evidence/фидбека пишет в именованный volume `dw1-state`.
 - Полный образ: `python:3.12-slim`, extras `[api,images,ru]`, non-root пользователь `dw1`,

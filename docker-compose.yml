@@ -19,5 +19,14 @@ services:
       - dw1-state:/app/state
     restart: unless-stopped
 
+  showcase:
+    image: nginx:1.27-alpine
+    container_name: dw1-showcase
+    ports:
+      - "8080:80"
+    volumes:
+      - ./site:/usr/share/nginx/html:ro
+    restart: unless-stopped
+
 volumes:
   dw1-state:

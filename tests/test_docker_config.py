@@ -32,3 +32,8 @@ def test_compose_runs_api_with_volumes():
     assert "/app/data" in joined and "/app/reports" in joined and "/app/state" in joined
     assert service["environment"]["DW1_API_DB"] == "/app/state/feedback.db"
     assert "dw1-state" in compose["volumes"]
+    showcase = compose["services"]["showcase"]
+    assert "8080:80" in showcase["ports"]
+    showcase_volumes = " ".join(showcase["volumes"])
+    assert "/usr/share/nginx/html" in showcase_volumes
+    assert "./site" in showcase_volumes

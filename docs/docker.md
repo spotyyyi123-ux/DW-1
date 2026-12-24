@@ -27,6 +27,11 @@ docker run --rm -p 8000:8000 `
 docker compose up --build
 ```
 
+`docker compose` поднимает два сервиса:
+- **api** (порт 8000) — FastAPI + веб-интерфейс аналитика: http://localhost:8000/
+- **showcase** (nginx, порт 8080) — витрина проекта «как всё работает», живой интерфейс,
+  метрики и ссылки на отчёты: http://localhost:8080/
+
 ## Что внутри образа
 
 - `python:3.12-slim`, extras `pip install -e ".[api,images,ru]"` (FastAPI/uvicorn, OpenCV/pyzbar,
