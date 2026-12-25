@@ -235,7 +235,7 @@ code {{ background: #eef3fa; border-radius: 6px; padding: 1px 6px; font-size: 13
 <body>
 <main>
   <h1>DW-1 — детекция AI-assisted фишинга</h1>
-  <p class="muted">Отчёт для проверяющего · {datetime.now():%d.%m.%Y %H:%M} · данные и артефакты: D:\\dw1</p>
+  <p class="muted">Отчёт для проверяющего · {datetime.now():%d.%m.%Y %H:%M} · данные и артефакты: каталог data/</p>
 
   <h2>Как это работает</h2>
   <div class="card">

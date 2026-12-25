@@ -31,7 +31,7 @@
 
 `features_span_v1` — адаптированный из `lexndra/DoctorWeb1` детектор
 (sentence TF-IDF + document LR); модель и калибровка:
-`reference/doctorweb1_v1/models/`. Метрики — [`notes/dw1-v1-metrics.md`](notes/dw1-v1-metrics.md).
+`reference/doctorweb1_v1/models/`. Метрики — [`notes/dw1-v1-metrics.md`](dw1-v1-metrics.md).
 
 ## Порог вердикта из настроек
 

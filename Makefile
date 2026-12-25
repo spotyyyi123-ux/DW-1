@@ -28,9 +28,6 @@ lint:
 eval:
 ifeq ($(ABLA_CURVATURE),1)
 	PYTHONPATH=src $(PY) scripts/evaluate_sprint7_curvature.py --scores "$(CURVATURE_SCORES)" --benchmark "$(CURVATURE_BENCH)" --models "$(CURVATURE_MODELS)" --out "$(CURVATURE_OUT)"
-else ifeq ($(HUMAN_GOLD),1)
-	$(if $(and $(strip $(REVIEW_PACKAGE)),$(strip $(EMBEDDINGS)),$(strip $(ANNOTATIONS)),$(strip $(REVIEWERS))),,$(error HUMAN_GOLD=1 requires REVIEW_PACKAGE, EMBEDDINGS, ANNOTATIONS and REVIEWERS))
-	PYTHONPATH=src $(PY) -m dw1.eval.campaign_review --human-gold --package "$(REVIEW_PACKAGE)" --embeddings "$(EMBEDDINGS)" --annotations "$(ANNOTATIONS)" --reviewers $(REVIEWERS) $(if $(ADJUDICATED_BY),--adjudicated-by "$(ADJUDICATED_BY)") $(if $(ADJUDICATION_RECORD),--adjudication-record "$(ADJUDICATION_RECORD)") --out "$(EVAL_OUT)" --report "$(CAMPAIGN_REPORT)"
 else ifeq ($(DATA_AUDIT),1)
 	$(PY) scripts/evaluate_sprint7_data.py $(foreach path,$(DATA_RAW_ROOTS),--raw-root "$(path)")
 else ifeq ($(ATTACKS_V2),1)
@@ -72,11 +69,11 @@ else
 	$(if $(CAMPAIGNS),$(PY) -m dw1.eval.campaigns --campaigns $(CAMPAIGNS) --annotations $(ANNOTATIONS) --out data/runs/$(RUN),$(PY) -m dw1.eval.harness --run $(RUN))
 endif
 else
-	$(PY) -m dw1.eval.campaign_review --package "$(REVIEW_PACKAGE)" --embeddings "$(EMBEDDINGS)" --annotations "$(ANNOTATIONS)" --reviewers $(REVIEWERS) $(if $(ADJUDICATED_BY),--adjudicated-by "$(ADJUDICATED_BY)") $(if $(filter 1,$(HUMAN_GOLD)),--human-gold) $(if $(ADJUDICATION_RECORD),--adjudication-record "$(ADJUDICATION_RECORD)") --out "$(EVAL_OUT)" --report "$(CAMPAIGN_REPORT)"
+	$(PY) -m dw1.eval.campaign_review --package "$(REVIEW_PACKAGE)" --embeddings "$(EMBEDDINGS)" --annotations "$(ANNOTATIONS)" --reviewers $(REVIEWERS) $(if $(ADJUDICATED_BY),--adjudicated-by "$(ADJUDICATED_BY)") $(if $(ADJUDICATION_RECORD),--adjudication-record "$(ADJUDICATION_RECORD)") --out "$(EVAL_OUT)" --report "$(CAMPAIGN_REPORT)"
 endif
 endif
 
-EVAL_OUT ?= $(if $(filter 1,$(HUMAN_GOLD)),data/runs/sprint4/campaigns/human-eval,data/runs/sprint3/campaigns/eval)
+EVAL_OUT ?= data/runs/sprint3/campaigns/eval
 CURVATURE_SCORES ?= data/runs/sprint3/email_scores.parquet
 CURVATURE_BENCH ?= data/sprint2/bench_licensed.zip
 CURVATURE_MODELS ?= data/runs/sprint7/models/models.json
@@ -99,7 +96,7 @@ IMAGE_V3_BASELINE ?= data/runs/sprint5/images/predictions.parquet
 IMAGE_V3_OUT ?= data/runs/sprint6/images
 IMAGE_EVAL_OUT ?= data/runs/sprint5/images
 VISUAL_EVAL_OUT ?= data/runs/sprint5/validation
-CAMPAIGN_REPORT ?= $(if $(filter 1,$(HUMAN_GOLD)),docs/notes/sprint4-human-bcubed.md,docs/notes/sprint3-campaigns.md)
+CAMPAIGN_REPORT ?= docs/notes/sprint3-campaigns.md
 
 attacks:
 	$(PY) scripts/attacks.py --benchmark data/sprint2/bench --out data/runs/sprint2/attacks

@@ -22,15 +22,17 @@ RUN apt-get update \
 # Код и метаданные: extras [api] (FastAPI/uvicorn), [images] (OpenCV/pyzbar), [ru] (onnxruntime).
 COPY pyproject.toml README.md ./
 COPY src ./src
-COPY scripts ./scripts
-COPY docs ./docs
-COPY tests ./tests
-# features-детектор и референс-бенчмарк DoctorWeb1 (нужны для полей отчёта/вердикта)
-COPY reference ./reference
 RUN pip install --no-cache-dir -e ".[api,images,ru]" \
     && useradd --create-home --uid 10001 dw1 \
     && mkdir -p /app/data /app/reports /app/state \
     && chown -R dw1:dw1 /app
+
+# Остальные каталоги — после установки зависимостей (быстрее пересборка).
+COPY --chown=10001:10001 scripts ./scripts
+COPY --chown=10001:10001 docs ./docs
+COPY --chown=10001:10001 tests ./tests
+# features-детектор и референс-бенчмарк DoctorWeb1 (нужны для полей отчёта/вердикта)
+COPY --chown=10001:10001 reference ./reference
 
 USER dw1
 EXPOSE 8000

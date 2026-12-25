@@ -77,7 +77,7 @@ docker compose up --build                       # с data/ и reports/ из ре
 ## Тесты и CI
 
 ```powershell
-python -m pytest      # 72+ теста
+python -m pytest      # все тесты
 python -m ruff check src tests
 python -m mypy src
 ```
@@ -139,6 +139,7 @@ API + фидбек (SQLite) — `/v1/feedback`; PII-маскировка — `sr
 ## Документация
 
 - [SPEC.md](docs/SPEC.md) — ТЗ, архитектура, контракты, метрики;
+- [HANDOVER.md](docs/HANDOVER.md) — передача заказчику: что входит, как проверить, матрица приёмки;
 - [lit.md](docs/lit.md) — литература; [datasets.md](docs/datasets.md) — датасеты и лицензии;
 - [web-interface.md](docs/web-interface.md) — веб-интерфейс; [docker.md](docs/docker.md) — Docker;
 - [notes/final-report.md](docs/notes/final-report.md) — итоговый отчёт;

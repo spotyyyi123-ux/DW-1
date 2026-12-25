@@ -132,7 +132,7 @@ th {{ background:#f5f7fa; }}
 .bad {{ color:#b91c1c; font-weight:bold; }}
 </style></head><body><main>
 <h1>DW-1 — Sprint 6 «Максимизация метрик»<span class="badge">В РАБОТЕ · тег m6 позже</span></h1>
-<p class="muted">Отчёт для проверяющего · {datetime.now():%d.%m.%Y} · репозиторий D:\\dw1</p>
+<p class="muted">Отчёт для проверяющего · {datetime.now():%d.%m.%Y} · репозиторий проекта</p>
 
 <h2>Итоги по задачам</h2>
 <div class="grid">

@@ -184,7 +184,7 @@ iframe {{ width: 100%; height: 420px; border: 1px solid #dce2ea; border-radius: 
 <body>
 <main>
   <h1>DW-1 — Sprint 3 «Доказательная база»<span class="badge">ЗАКРЫТ · тег m3</span></h1>
-  <p class="muted">Отчёт для проверяющего · {datetime.now():%d.%m.%Y} · репозиторий D:\\dw1</p>
+  <p class="muted">Отчёт для проверяющего · {datetime.now():%d.%m.%Y} · репозиторий проекта</p>
 
   <h2>Как это работает</h2>
   <div class="card">

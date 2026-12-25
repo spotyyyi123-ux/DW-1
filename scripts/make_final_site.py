@@ -99,7 +99,7 @@ code {{ background:#f1f5f9; padding:1px 5px; border-radius:4px; }}
 pre {{ background:#0f172a; color:#e2e8f0; padding:14px; border-radius:8px; overflow:auto; }}
 ul {{ margin:8px 0; }}
 </style></head><body><main>
-<p style="color:#6b7280;font-size:13px">Отчёт для проверяющего · {datetime.now():%d.%m.%Y} · репозиторий D:\\dw1</p>
+<p style="color:#6b7280;font-size:13px">Отчёт для проверяющего · {datetime.now():%d.%m.%Y} · репозиторий проекта</p>
 {''.join(parts)}
 </main></body></html>"""
 

@@ -17,30 +17,30 @@
 
 | Компонент | Значение |
 |---|---|
-| Корень проекта | `D:\dw1` — git-репозиторий, remote `origin` = GitHub `spotyyyi123-ux/DW-1`, ветка `w2/local-llm-paraphrase` |
-| Python | 3.12.14 (встроенный рантайм DSH), venv `D:\dw1\.venv` |
+| Корень проекта | `<repo>` — git-репозиторий, remote `origin` = GitHub `spotyyyi123-ux/DW-1`, ветка `w2/local-llm-paraphrase` |
+| Python | 3.12.14 (встроенный рантайм DSH), venv `<repo>\.venv` |
 | PyTorch | 2.9.1+cu128, CUDA работает: `torch.cuda.is_available() == True`, capability 8.9 |
 | Transformers | 4.57.6 |
 | Модель | `Qwen/Qwen2.5-1.5B-Instruct` |
 | Ревизия модели | `989aa7980e4cf806f80c7fef2b1adb7bc71aa306` (40-char commit) |
-| Кэш модели | `D:\dw1\.hf-cache` — задаёт переменную `HF_HOME` |
+| Кэш модели | `<repo>\.hf-cache` — задаёт переменную `HF_HOME` |
 | Вес `model.safetensors` | SHA-256 `dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee` проверен |
 
 Проверка GPU:
 
 ```powershell
-& D:\dw1\.venv\Scripts\python.exe -c "import torch; print(torch.__version__, torch.cuda.is_available(), torch.cuda.get_device_name(0))"
+& .venv\Scripts\python.exe -c "import torch; print(torch.__version__, torch.cuda.is_available(), torch.cuda.get_device_name(0))"
 ```
 
 Ожидаемо: `2.9.1+cu128 True NVIDIA GeForce RTX 4060`.
 
 ## Запуск
 
-Из `D:\dw1`. На машине нет системного Python, поэтому используется venv.
+Из `<repo>`. На машине нет системного Python, поэтому используется venv.
 
 ```powershell
-cd D:\dw1
-$env:HF_HOME = 'D:\dw1\.hf-cache'
+cd <repo>
+$env:HF_HOME = '<repo>\.hf-cache'
 $env:HF_HUB_OFFLINE = '1'
 $env:TRANSFORMERS_OFFLINE = '1'
 
@@ -105,8 +105,8 @@ span'ов проверяется после генерации. Режим `plac
 Проверка тестов:
 
 ```powershell
-cd D:\dw1
-$env:PYTHONPATH = 'D:\dw1\src'
+cd <repo>
+$env:PYTHONPATH = '<repo>\src'
 .\.venv\Scripts\python.exe -m pytest -q tests\test_attacks_v2_inputs.py tests\test_attacks_v2_external.py
 ```
 
@@ -138,6 +138,4 @@ Sprint 6, чем пересобирать манифест.
   или больший объём ручной перегенерации. Текущий прогон — инженерный smoke-test.
 - `run_attacks_v2.py` не заменяет `scripts/attacks_v2.py score`: для финальных метрик
   нужны `models.json`, веса, одобренный `semantic_review.jsonl` и отдельный local scoring.
-- Git установлен как переносимый MinGit 2.56.1.2 (без администратора):
-  `C:\Users\Sergey\AppData\Local\Programs\MinGit\cmd\git.exe`. Для удобства можно добавить
-  `...\MinGit\cmd` в `PATH` или вызывать git по полному пути.
+- Git — переносимый MinGit (без администратора); при необходимости добавьте его каталог `cmd` в `PATH` или вызывайте git по полному пути.
