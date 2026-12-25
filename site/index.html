@@ -162,9 +162,9 @@
       <div class="card metric"><b>0.929 / 0.857 / 0.897</b><span>Images v3 AUC: clean / resize25 / crop80</span><span class="tag">QR 33/36</span></div>
       <div class="card metric"><b>0.900 / 0.689</b><span>BCubed F1: baseline / LSH+HDBSCAN (proxy-gold)</span><span class="tag warn">AI-gold: 0.724 / 0.422</span></div>
       <div class="card metric"><b>56.8 / 312.4 мс</b><span>латентность p50 / p95; ~324 токена на письмо</span><span class="tag">SOC-бюджет</span></div>
-      <div class="card metric"><b>≥ 0.967</b><span>provenance TPR под скриптовыми атаками; intent −13.4 п.п.</span><span class="tag warn">LLM-перефраз / watermark — ограничения</span></div>
-      <div class="card metric"><b>0.832 / 0.718</b><span>DW1 v1 public test: partial AUC / char F1 (features-детектор)</span><span class="tag ok">пороги ≥0.70 / ≥0.60 — PASS</span></div>
-      <div class="card metric"><b>0.896 / 0.837</b><span>DW1 v1: ROC-AUC / F1; FPR human 0.167, marketing 0.021</span><span class="tag ok">все пороги приёмки PASS</span></div>
+      <div class="card metric"><b>≥ 0.967</b><span>provenance TPR под скриптовыми атаками; intent −13.4 п.п.</span><span class="tag warn">LLM-перефраз — ограничение</span></div>
+      <div class="card metric"><b>0.832 / 0.718</b><span>Бенчмарк B1 (public test): partial AUC / char F1 (features-детектор)</span><span class="tag ok">пороги ≥0.70 / ≥0.60 — PASS</span></div>
+      <div class="card metric"><b>0.896 / 0.837</b><span>Бенчмарк B1: ROC-AUC / F1; FPR human 0.167, marketing 0.021</span><span class="tag ok">все пороги приёмки PASS</span></div>
       <div class="card metric"><b>verdict · threshold · zones</b><span>отчёт 4.1.6: бинарный вердикт по порогу из настроек, символьные границы, русские объяснения</span><span class="tag">docs/report.md</span></div>
     </div>
   </section>
@@ -177,7 +177,7 @@
       <a class="card" href="/reports/final-site.html" target="_blank" rel="noopener"><h3>Итоговый сайт</h3><p>Готовность по ТЗ, итоговые числа, ограничения.</p></a>
       <div class="card" style="cursor:default"><h3>Внутренние материалы</h3><p>История спринтов и внутренние заметки — в ветке <code>archive/internal</code>.</p></div>
       <a class="card" href="/reports/ai-gold-bcubed.md" target="_blank" rel="noopener"><h3>AI-assisted gold BCubed</h3><p>Проверка кампаний на шаблонном gold (не люди): 0.724 / 0.422.</p></a>
-      <a class="card" href="/reports/dw1-v1-metrics.md" target="_blank" rel="noopener"><h3>DW1 v1 — метрики</h3><p>partial AUC 0.832, char F1 0.718, AUC 0.896, F1 0.837 — все пороги приёмки PASS.</p></a>
+      <a class="card" href="/reports/bench-v1-metrics.md" target="_blank" rel="noopener"><h3>Внешний бенчмарк B1 — метрики</h3><p>partial AUC 0.832, char F1 0.718, AUC 0.896, F1 0.837 — все пороги приёмки PASS.</p></a>
       <a class="card" href="/reports/report-fields.md" target="_blank" rel="noopener"><h3>Поля отчёта 4.1.6</h3><p>verdict по порогу из настроек, threshold, zones с символьными границами, method, русские объяснения.</p></a>
     </div>
   </section>

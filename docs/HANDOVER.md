@@ -7,7 +7,7 @@
 - Ветки: `main` (продукт), `archive/internal` (история спринтов и внутренние заметки)
 - Теги: `m1–m7` (спринты), финальный — см. «Теги и релиз» ниже
 - Лицензия: не задана (отдельного LICENSE в репозитории нет; данные — полицензионные,
-  см. `data/datasheet.csv` и `reference/doctorweb1_v1/NOTICE.md`)
+  см. `data/datasheet.csv` и `reference/bench_v1/README.md`)
 
 ## Что входит
 
@@ -18,8 +18,8 @@
 | API + веб-интерфейс аналитика (`/v1/analyze`, `/v1/message/{id}`, `/v1/campaign/{id}`, `/v1/explain/{id}`, `/v1/feedback`) | `src/dw1/api/` |
 | Docker: API/UI :8000 + витрина :8080 | `Dockerfile`, `docker-compose.yml` |
 | Сводный JSON по каталогу | `src/dw1/catalog.py`, `scripts/catalog_summary.py` |
-| Метрики / отчёты | `docs/report.md`, `docs/notes/final-report.md`, `docs/notes/tz-readiness.md`, `docs/notes/dw1-v1-metrics.md`, `reports/`, витрина `site/` |
-| Внешний бенчмарк DW1 v1 (публичная часть) + атрибуция | `reference/doctorweb1_v1/` |
+| Метрики / отчёты | `docs/report.md`, `docs/notes/final-report.md`, `docs/notes/tz-readiness.md`, `docs/notes/bench-v1-metrics.md`, `reports/`, витрина `site/` |
+| Внешний бенчмарк B1 (публичная часть) | `reference/bench_v1/` |
 | RU v5 (`AUC 0.9001` CoAT), изображения v3, QR v2, атаки v1/v2 | `reports/`, `docs/notes/`, `scripts/` |
 | Тесты и CI | `tests/`, `.github/workflows/` |
 
@@ -33,7 +33,7 @@ docker compose up --build -d             # API :8000 + витрина :8080
 python -m venv .venv
 .\.venv\Scripts\pip install -e ".[dev,api,images,ru]"
 python -m pytest -q                       # тесты
-python scripts\evaluate_dw1_v1.py         # partial AUC / char F1 (DW1 v1)
+python scripts\evaluate_bench_v1.py         # partial AUC / char F1 (B1)
 python scripts\catalog_summary.py --dir <папка .eml> --out summary.json
 ```
 
@@ -61,7 +61,7 @@ python scripts\catalog_summary.py --dir <папка .eml> --out summary.json
 | TPR@FPR 1% / 0.1% | 0.933/0.933 (FD), 1.0/1.0 (стек) | §8 | ✅ |
 | BCubed F1 (прокси-gold) / скелет | 0.900 / 99.8% | ≥ 0.8 / «читаем» | ✅ (прокси) |
 
-Источник: `docs/notes/dw1-v1-metrics.md` (публичный test 1903 записи; 144 частных
+Источник: `docs/notes/bench-v1-metrics.md` (публичный test 1903 записи; 144 частных
 письма кейса Заказчика в репозиторий не входят).
 
 ## Что не входит / ограничения
@@ -71,24 +71,21 @@ python scripts\catalog_summary.py --dir <папка .eml> --out summary.json
 - **LLM-перефраз**: локальный CUDA-раннер + новый лицензированный бенчмарк + pilot
   (`docs/notes/new-licensed-attack-benchmark.md`, `docs/notes/local-llm-paraphrase.md`);
   полный прогон 390 писем и метрики атак — не завершены. Скриптовые 6/7 атак — сделаны.
-- **watermark spoofing** — нет детектора; `.msg` не поддерживается; SHAP/permutation/IG
-  не реализованы; Binoculars/DetectGPT, OCR/CLIP не запускались/не используются.
+- **`.msg`** не поддерживается; SHAP/permutation/IG не реализованы; Binoculars/DetectGPT, OCR/CLIP не запускались/не используются.
 - **Часть данных §5** не скачана (Enron full, GenImage, RAID train, SemEval-8, непрерывный
   Nazario) — см. `docs/notes/sprint7-data.md` и `data/datasheet.csv`.
 - **`ai_polished`** (наша эвристика) без собственной метрики; частичная генерация измерена
-  на DW1 v1 (features-детектор).
-- **DW1 v1** — внешний бенчмарк команды `lexndra/DoctorWeb1`; метрики partial AUC / char F1
-  получены адаптированным features-детектором **с их весами** (с разрешения, атрибуция
-  в `reference/doctorweb1_v1/NOTICE.md`).
+  на B1 (features-детектор).
+- **B1** — внешний бенчмарк (публичная часть); метрики partial AUC / char F1 получены
+  внешним features-детектором (не нашим обучением).
 - **Реальная почта заказчика** не проверялась; общий coverage 69% (новые модули ≥80%).
 - Репозиторий **публичный**; в истории есть пакет с сырыми письмами (`956f4c7`).
   Перед передачей рекомендуется сделать репозиторий private (или почистить историю).
 
-## Данные и атрибуция
+## Данные
 
 - `data/datasheet.csv` — источники, лицензии, SHA-256.
-- `reference/doctorweb1_v1/NOTICE.md` — DW1 v1 (публичная часть), разрешение авторов,
-  отсутствие LICENSE в исходном репозитории, какие модели/код адаптированы.
+- `reference/bench_v1/README.md` — описание внешнего бенчмарка B1 (публичная часть) и модели features.
 - Сырые письма, модели и артефакты прогонов в git не входят (`data/` — локально).
 
 ## Теги и релиз

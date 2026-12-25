@@ -1,4 +1,4 @@
-# Отчёт DW-1 (JSON) — поля, порог и сводка по каталогу
+﻿# Отчёт DW-1 (JSON) — поля, порог и сводка по каталогу
 
 `/v1/analyze`, `/v1/ui/demo` и CLI `python -m dw1 <file.eml>` возвращают Evidence JSON v1
 **плюс** поля отчёта приёмки (п. 4.1.6). Две оси (`ai_provenance`, `intent`) и
@@ -19,7 +19,7 @@
 | `threshold_source` | `env` / `calibration` / `default` |
 | `ai_zones_detected` | элементы письма с признаками ИИ (`body_text`, …) |
 | `zones` | зоны: `element`, `length`, `text_ai_probability`, `sentence_scores`, **`ai_char_intervals`** — символьные границы `[start, end)` |
-| `method` | `dw1-evidence-v1 + features_span_v1 (DoctorWeb1-adapted)` |
+| `method` | `dw1-evidence-v1 + features_span_v1` |
 | `explanation` | объяснение по-русски (индекс, порог, вердикт, число фрагментов) |
 | `reasons` | причины по-русски: оси, топ-вклады признаков, контр-свидетельства |
 | `feature_contributions` | вклад признаков документной модели (логит) |
@@ -29,9 +29,9 @@
 | `assessment_status` | `ok` / `insufficient_data` |
 | `axes` | `ai_provenance` и `intent` (label, confidence, calibrated_confidence) |
 
-`features_span_v1` — адаптированный из `lexndra/DoctorWeb1` детектор
-(sentence TF-IDF + document LR); модель и калибровка:
-`reference/doctorweb1_v1/models/`. Метрики — [`notes/dw1-v1-metrics.md`](dw1-v1-metrics.md).
+`features_span_v1` — внешний features-детектор (sentence TF-IDF + document LR);
+модель и калибровка:
+`reference/bench_v1/models/`. Метрики — [`notes/bench-v1-metrics.md`](bench-v1-metrics.md).
 
 ## Порог вердикта из настроек
 
@@ -67,7 +67,7 @@ python scripts\catalog_summary.py --dir samples --limit 10
   "verdict": "Написано человеком (Human-Written)",
   "threshold": 0.3319,
   "zones": [{"element": "body_text", "ai_char_intervals": [[54, 107]], "sentence_scores": [{"start": 54, "end": 107, "prob": 0.18}]}],
-  "method": "dw1-evidence-v1 + features_span_v1 (DoctorWeb1-adapted)",
+  "method": "dw1-evidence-v1 + features_span_v1",
   "language": "en",
   "assessment_status": "ok"
 }
@@ -75,5 +75,6 @@ python scripts\catalog_summary.py --dir samples --limit 10
 
 ## Тесты
 
-`tests/test_report.py`, `tests/test_catalog.py`; метрики DW1 v1 —
+`tests/test_report.py`, `tests/test_catalog.py`; метрики B1 —
 `tests/test_features_span.py`, `tests/test_reference_dataset.py`.
+

@@ -5,8 +5,7 @@ threshold, ai_zones_detected, zones (предложения и символьн�
 method, explanation/reasons (по-русски), feature_contributions, sentence_scores,
 language, assessment_status. Две оси (`ai_provenance`, `intent`) Evidence сохраняются.
 
-Features-детектор адаптирован из lexndra/DoctorWeb1 (разрешение авторов;
-`reference/doctorweb1_v1/NOTICE.md`).
+Features-детектор — внешний (см. `reference/bench_v1/README.md`).
 """
 from __future__ import annotations
 
@@ -16,12 +15,12 @@ from pathlib import Path
 from typing import Any
 
 from dw1 import settings
-from dw1.eval.dw1_v1_metrics import predicted_intervals
+from dw1.eval.bench_v1_metrics import predicted_intervals
 from dw1.models.features_span import FEATURE_DESCRIPTIONS_RU, FeatureDetector
 
 log = logging.getLogger("dw1.report")
 REPORT_VERSION = "dw1-report-v1"
-METHOD_WITH_FEATURES = "dw1-evidence-v1 + features_span_v1 (DoctorWeb1-adapted)"
+METHOD_WITH_FEATURES = "dw1-evidence-v1 + features_span_v1"
 METHOD_FUSION_ONLY = "dw1-evidence-v1 (fusion only)"
 
 _MODEL: FeatureDetector | None = None

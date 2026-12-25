@@ -1,13 +1,13 @@
-"""Тесты адаптированного features-детектора и метрик DW1 v1."""
+"""Тесты внешнего features-детектора и метрик B1."""
 
 from pathlib import Path
 
-from dw1.eval.dw1_v1_metrics import char_prf, predicted_intervals, thresholds_for
+from dw1.eval.bench_v1_metrics import char_prf, predicted_intervals, thresholds_for
 from dw1.models.features_span import DOC_FEATURES, FeatureDetector
 from dw1.models.span_text import normalize_text, sentence_spans, span_ai_fraction
 
 ROOT = Path(__file__).resolve().parents[1]
-MODEL = ROOT / "reference" / "doctorweb1_v1" / "models" / "feature_model.json"
+MODEL = ROOT / "reference" / "bench_v1" / "models" / "feature_model.json"
 
 
 def test_model_scores_text_and_gives_contributions():

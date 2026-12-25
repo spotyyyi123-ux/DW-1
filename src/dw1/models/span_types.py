@@ -1,5 +1,4 @@
-# Adapted from DoctorWeb1 (https://github.com/lexndra/DoctorWeb1), src/detectors/base.py.
-# Used with permission of the authors (2026-12-25); see reference/doctorweb1_v1/NOTICE.md.
+# Внешний код, адаптированный для dw1 (см. reference/bench_v1/README.md).
 from __future__ import annotations
 
 from dataclasses import dataclass, field

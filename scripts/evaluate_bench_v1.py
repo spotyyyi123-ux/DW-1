@@ -1,13 +1,13 @@
-"""Оценка features-детектора (адаптирован из DoctorWeb1) на DW1 v1 test.
+"""Оценка внешнего features-детектора на B1 test.
 
 Метрики приёмки: ROC-AUC, F1 на калиброванном пороге (по языку), FPR на письмах
 человека, FPR на легитимных рассылках, partial ROC-AUC (human vs mixed),
 char-F1 (микро по не-пробельным символам) на mixed, char-F1 на всех AI,
 zone recall; bootstrap-CI для AUC.
 
-Модель и калибровка: reference/doctorweb1_v1/models/{feature_model,calibration}.json
-(адаптированные веса проекта DoctorWeb1; см. NOTICE.md).
-Выход: data/runs/dw1_v1/metrics.json + docs/notes/dw1-v1-metrics.md.
+Модель и калибровка: reference/bench_v1/models/{feature_model,calibration}.json
+(внешние веса; см. reference/bench_v1/README.md).
+Выход: data/runs/bench_v1/metrics.json + docs/notes/bench-v1-metrics.md.
 """
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from dw1.eval.dw1_v1_metrics import (  # noqa: E402
+from dw1.eval.bench_v1_metrics import (  # noqa: E402
     bootstrap_auc_ci,
     char_prf,
     fpr_at,
@@ -33,10 +33,10 @@ from dw1.eval.dw1_v1_metrics import (  # noqa: E402
 from dw1.models.features_span import FeatureDetector  # noqa: E402
 from dw1.models.span_text import overlap  # noqa: E402
 
-DATA = ROOT / "reference" / "doctorweb1_v1"
+DATA = ROOT / "reference" / "bench_v1"
 MODELS = DATA / "models"
-OUT = ROOT / "data" / "runs" / "dw1_v1" / "metrics.json"
-MD = ROOT / "docs" / "notes" / "dw1-v1-metrics.md"
+OUT = ROOT / "data" / "runs" / "bench_v1" / "metrics.json"
+MD = ROOT / "docs" / "notes" / "bench-v1-metrics.md"
 
 CRITERIA = {
     "roc_auc": 0.7,
@@ -75,7 +75,7 @@ def main() -> int:
     mixed = np.array([row["label_name"] == "mixed" for row in test])
 
     m: dict = {
-        "method": "features (sentence TF-IDF + document LR; adapted from DoctorWeb1)",
+        "method": "features (sentence TF-IDF + document LR)",
         "n_test": len(test),
         "threshold": float(calibration["doc_threshold"]),
         "threshold_by_lang": calibration.get("doc_threshold_by_lang"),
@@ -153,11 +153,11 @@ def main() -> int:
 
     ci = m["roc_auc_ci95"]
     lines = [
-        "# Метрики DW1 v1 (публичная часть теста) — features-детектор",
+        "# Метрики B1 (публичная часть теста) — features-детектор",
         "",
         "Детектор: sentence TF-IDF (word 1–2, char 2–4) + document LR, адаптирован из",
-        "`lexndra/DoctorWeb1` (разрешение авторов; см. `reference/doctorweb1_v1/NOTICE.md`).",
-        "Данные: `reference/doctorweb1_v1/test.jsonl` (1903 публичных записи; 144 частных",
+        "Внешний детектор; см. `reference/bench_v1/README.md`.",
+        "Данные: `reference/bench_v1/test.jsonl` (1903 публичных записи; 144 частных",
         "письма кейса Заказчика в репозиторий не входят и здесь не оцениваются).",
         "",
         "| Метрика (табл. 3 ТЗ) | Значение | Требование | Статус |",
@@ -199,12 +199,12 @@ def main() -> int:
         )
     lines += [
         "",
-        "Примечания: `features` — адаптированная модель с весами `reference/doctorweb1_v1/models/feature_model.json`",
+        "Примечания: `features` — адаптированная модель с весами `reference/bench_v1/models/feature_model.json`",
         "(не переобучалась под наш бенчмарк; калибровка порогов из `calibration.json`, подобрана на их val).",
-        "Char-F1 — микро-P/R/F1 по непробельным символам против `ai_char_intervals` (определение DoctorWeb1).",
+        "Char-F1 — микро-P/R/F1 по непробельным символам против `ai_char_intervals`.",
         "Частная часть теста (144 письма кейса Заказчика) в публичный набор не входит.",
         "",
-        "Полные метрики: `data/runs/dw1_v1/metrics.json`.",
+        "Полные метрики: `data/runs/bench_v1/metrics.json`.",
     ]
     MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(json.dumps({"criteria": checks, "char_partial": m["char_partial"]}, ensure_ascii=False, indent=2))

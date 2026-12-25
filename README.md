@@ -107,7 +107,7 @@ API + фидбек (SQLite) — `/v1/feedback`; PII-маскировка — `sr
 | QR v2 | 33/36 (0.917) |
 | BCubed F1 кампаний (прокси-gold) | baseline 0.900, LSH+HDBSCAN 0.689 |
 | TPR@FPR=1% / 0.1% (письма, стек) | 1.000 / 1.000; Fast-DetectGPT 0.933 / 0.933 |
-| DW1 v1 (public test 1903), features-детектор | AUC 0.896, F1 0.837, FPR 0.167 / 0.021, **partial AUC 0.832**, **char F1 0.718** — пороги приёмки PASS |
+| Бенчмарк B1 (public test 1903), features-детектор | AUC 0.896, F1 0.837, FPR 0.167 / 0.021, **partial AUC 0.832**, **char F1 0.718** — пороги приёмки PASS |
 | Latency p50 / p95 (CPU) | 56.8 / 312 мс; ~324 токена/письмо |
 | Кампании | 20 304 письма → 427 кластеров |
 
@@ -120,7 +120,7 @@ API + фидбек (SQLite) — `/v1/feedback`; PII-маскировка — `sr
 ├── scripts/          # демо, отчёты, калибровка, обучение моделей, атаки, внешний Colab-ноутбук
 ├── docs/             # SPEC (ТЗ), lit, datasets, docker, web-interface, notes (метрики/отчёты)
 ├── site/             # витрина проекта (nginx в docker compose)
-├── reference/        # DW1 v1 (публичная часть, атрибуция DoctorWeb1) + модель features
+├── reference/        # B1 (публичная часть) + модель features
 ├── reports/          # HTML-отчёт за 18.12.2026, итоговый сайт (в git — только ключевые)
 ├── data/             # данные и артефакты прогонов (в git — только datasheet и splits)
 ├── Dockerfile · docker-compose.yml · .dockerignore · .env.example
@@ -147,5 +147,5 @@ API + фидбек (SQLite) — `/v1/feedback`; PII-маскировка — `sr
 - [notes/llm-detectors.md](docs/notes/llm-detectors.md) — Fast-DetectGPT;
 - [notes/attacks.md](docs/notes/attacks.md) — устойчивость к атакам;
 - [report.md](docs/report.md) — поля отчёта, вердикт, сводный JSON;
-- [notes/dw1-v1-dataset.md](docs/notes/dw1-v1-dataset.md) и [notes/dw1-v1-metrics.md](docs/notes/dw1-v1-metrics.md) — внешний бенчмарк DW1 v1 и метрики;
+- [notes/bench-v1-dataset.md](docs/notes/bench-v1-dataset.md) и [notes/bench-v1-metrics.md](docs/notes/bench-v1-metrics.md) — внешний бенчмарк B1 и метрики;
 - [notes/ethics.md](docs/notes/ethics.md) — этика и dual-use.

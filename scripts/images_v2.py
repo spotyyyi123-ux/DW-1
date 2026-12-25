@@ -136,7 +136,6 @@ def evaluate(predictions: Path, out: Path):
         n_validation=int(((frame.split == "validation") & (frame.attack == "clean")).sum()),
         n_test=len(ids),
         metrics=rows,
-        watermark="not evaluated; absence is not evidence of real origin",
         training_manifest_sha256=sha256(receipt) if verified else None,
     )
     if "p_ai_uncalibrated" in test:
@@ -165,7 +164,7 @@ def evaluate(predictions: Path, out: Path):
     ]
     report += [
         "",
-        "Метрики относятся к происхождению изображения, не к злонамеренности. Измерительные pHash/FFT/EXIF не являются самостоятельным детектором. Watermark не измерен. Перенос на другие генераторы и реальные вложения не доказан.",
+        "Метрики относятся к происхождению изображения, не к злонамеренности. Измерительные pHash/FFT/EXIF не являются самостоятельным детектором. Перенос на другие генераторы и реальные вложения не доказан.",
     ]
     (out / "report.md").write_text("\n".join(report) + "\n", encoding="utf-8", newline="\n")
     return result

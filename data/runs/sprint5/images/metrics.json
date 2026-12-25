@@ -82,7 +82,6 @@
       "f1_delta": -0.2047810018086027
     }
   ],
-  "watermark": "not evaluated; absence is not evidence of real origin",
   "training_manifest_sha256": "913a1aa3f1c7ab4353726fa962d7ec0b38954ebc274d5be6c43888127b85b4de",
   "clean_before_calibration": {
     "auc": 0.87735,

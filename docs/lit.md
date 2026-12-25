@@ -155,7 +155,6 @@ Leveraging Large Language Models for Advanced Phishing Email Generation and Dete
 - **arXiv:2410.14259** (WWW'25) — *Beyond Binary: Fine-Grained LLM-Generated Text Detection via Role
   Recognition* — позлементное/ролевое определение происхождения текста; опора для нашей идеи
   per-element provenance.
-- **Обзор watermarking arXiv:2504.03765** — основа раздела «applicability watermark-детекторов».
 - **SemEval-2024 Task 8** — сабтаск на смешанный human-machine текст (обоснование класса `ai_polished`).
 
 ---

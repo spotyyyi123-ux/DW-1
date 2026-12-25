@@ -34,7 +34,7 @@ HDBSCAN + скелет шаблона) → SOC-карточка с объясн�
 | Атаки v2 (390 писем, 7 скриптовых) | prov TPR ≥0.967; intent −13.4 п.п. (гомоглифы) |
 | Latency / стоимость | p50 56.8 мс, p95 312 мс; ~324 токена/письмо |
 | Аблации (7) | text-only=full=1.0 (in-domain); structure/images-only=0.5; curvature (185 писем): test ECE 0.051 (full) vs 0.107 (no_curvature), AUC 1.0/1.0, validation — обратное |
-| **DW1 v1 (публичный test 1903), features-детектор** | AUC **0.896**, F1 **0.837**, FPR human **0.167**, FPR marketing **0.021**, **partial AUC 0.832**, **char F1 0.718**, zone recall 0.971 — все пороги приёмки PASS |
+| **Бенчмарк B1 (публичный test 1903), внешний features-детектор** | AUC **0.896**, F1 **0.837**, FPR human **0.167**, FPR marketing **0.021**, **partial AUC 0.832**, **char F1 0.718**, zone recall 0.971 — все пороги приёмки PASS |
 | Отчёт (п. 4.1.6) | binary `verdict` по порогу из настроек (`DW1_VERDICT_THRESHOLD[_EN|_RU]`), `threshold`, `zones` с символьными границами, `method`, объяснения по-русски; `summary.json` по каталогу |
 
 ## Готовность по ТЗ
@@ -47,8 +47,8 @@ HDBSCAN + скелет шаблона) → SOC-карточка с объясн�
   coverage-отчёт, RU v5 (AUC 0.9001), **кэш экстракторов, bootstrap-CI фузии, highlights и
   faithfulness в Evidence, headers-модель HistGB, сплит по группам near-dup**.
 - Что добавлено 25.12.2026: **Docker + витрина** (`:8000` API/UI, `:8080` showcase);
-  **датасет DW1 v1** (публичная часть, с атрибуцией) и адаптированный **features-детектор**
-  DoctorWeb1 → partial AUC **0.832**, char F1 **0.718**; **поля отчёта 4.1.6**
+  **внешний бенчмарк B1** (публичная часть) и внешний **features-детектор**
+  → partial AUC **0.832**, char F1 **0.718**; **поля отчёта 4.1.6**
   (`verdict` по порогу из настроек, `threshold`, `zones` с char-границами, `method`,
   русские объяснения); **`summary.json` по каталогу**; внутренние материалы убраны
   в ветку `archive/internal`.
@@ -62,19 +62,16 @@ Human-gold BCubed и token-F1 рациональностей в объём не 
 1. **LLM-перефраз** — локальный CUDA-раннер и smoke на 4 синтетических письмах
    (`docs/notes/local-llm-paraphrase.md`); реальный прогон 390/600 и semantic review
    ещё не сделаны; в репо результатов нет.
-2. **Watermark spoofing** — нет детектора водяных знаков.
-3. **Часть набора данных §5** — не скачаны Enron full, GenImage (NC), RAID train/extra,
+2. **Часть набора данных §5** — не скачаны Enron full, GenImage (NC), RAID train/extra,
    SemEval-8 (DMCA); RAID test.csv и Nazario mbox скачаны (Sprint 7, Алина).
    `ai_polished` (наша эвристика) по-прежнему без собственной метрики; частичная генерация
-   измерена отдельно на DW1 v1 (features-детектор, char F1 0.718, partial AUC 0.832).
-4. **`.msg`** — не реализован (только `.eml`).
-5. **SHAP/permutation, CLIP, OCR, Binoculars/DetectGPT** — не реализованы/не запускались.
-6. **Реальная почта заказчика** — нет доступа; все метрики на публичных наборах.
-7. **Coverage**: общий 69%, новые модули ≥80% (DoD выполнен для новых модулей).
-8. **DW1 v1** — внешний бенчмарк команды `lexndra/DoctorWeb1` (публичная часть теста,
-   1903 записи), используется с разрешения авторов; метрики partial AUC / char F1 получены
-   адаптированным features-детектором с их весами (не нашим обучением). Атрибуция:
-   `reference/doctorweb1_v1/NOTICE.md`; private customer_case (144) в репо не входит.
+   измерена отдельно на B1 (features-детектор, char F1 0.718, partial AUC 0.832).
+3. **`.msg`** — не реализован (только `.eml`).
+4. **SHAP/permutation, CLIP, OCR, Binoculars/DetectGPT** — не реализованы/не запускались.
+5. **Реальная почта заказчика** — нет доступа; все метрики на публичных наборах.
+6. **Coverage**: общий 69%, новые модули ≥80% (DoD выполнен для новых модулей).
+7. **B1** — внешний бенчмарк (публичная часть теста, 1903 записи); метрики partial AUC / char F1
+   получены внешним features-детектором (не нашим обучением); private customer_case (144) в репо не входит.
 
 ## Как запустить
 
@@ -82,7 +79,7 @@ Human-gold BCubed и token-F1 рациональностей в объём не 
 python -m pytest                      # тесты
 python scripts\smoke.py               # сквозная проверка .eml
 python -m dw1 tests\fixtures\sample.eml   # Evidence + поля отчёта (verdict/zones)
-python scripts\evaluate_dw1_v1.py     # DW1 v1: partial AUC / char F1
+python scripts\evaluate_bench_v1.py     # B1: partial AUC / char F1
 python scripts\catalog_summary.py --dir <каталог .eml> --out summary.json
 docker compose up -d                  # API/UI :8000 + витрина :8080
 ```

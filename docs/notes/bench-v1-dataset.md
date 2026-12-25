@@ -1,8 +1,7 @@
-# Датасет DW1 v1 (публичная часть) — описание
+# Датасет B1 (публичная часть) — описание
 
-Внешний референс-бенчмарк команды `lexndra/DoctorWeb1`, перенесённый в проект с
-разрешения авторов (см. [`NOTICE.md`](../../reference/doctorweb1_v1/NOTICE.md)).
-Файлы: `reference/doctorweb1_v1/{train,val,test}.jsonl` + `manifest.json` + `schema.json`.
+Внешний референс-бенчмарк B1 (публичная часть), используемый в проекте.
+Файлы: `reference/bench_v1/{train,val,test}.jsonl` + `manifest.json` + `schema.json`.
 
 | Сплит | Записей | human | ai | mixed | где mixed с интервалами |
 |---|---:|---:|---:|---:|---:|
@@ -27,7 +26,7 @@ partial_append / variation / external_ai / external_mixed), `generator_model`,
 
 ## Метрики, которые считаются на этом наборе
 
-(определения — как в `src/evaluation/tz_metrics.py` проекта DoctorWeb1, с атрибуцией):
+(определения метрик):
 
 - `roc_auc_partial` — ROC-AUC на подмножестве **human vs mixed** (частично
   сгенерированные), порог приёмки ≥ 0.70;
@@ -41,13 +40,13 @@ partial_append / variation / external_ai / external_mixed), `generator_model`,
 
 ```powershell
 $env:PYTHONPATH = 'src'
-.\.venv\Scripts\python.exe scripts\evaluate_dw1_v1.py
+.\.venv\Scripts\python.exe scripts\evaluate_bench_v1.py
 ```
 
-Скрипт загружает адаптированный features-детектор (веса
-`reference/doctorweb1_v1/models/feature_model.json`, sentence TF-IDF + document LR)
-и считает метрики на `reference/doctorweb1_v1/test.jsonl`; результаты —
-[`dw1-v1-metrics.md`](dw1-v1-metrics.md) и `data/runs/dw1_v1/metrics.json`.
+Скрипт загружает внешний features-детектор (веса
+`reference/bench_v1/models/feature_model.json`, sentence TF-IDF + document LR)
+и считает метрики на `reference/bench_v1/test.jsonl`; результаты —
+[`bench-v1-metrics.md`](bench-v1-metrics.md) и `data/runs/bench_v1/metrics.json`.
 
 ## Результат (на публичном test, 1903 записи)
 

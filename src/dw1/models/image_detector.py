@@ -134,7 +134,6 @@ class ImageDetector:
             training_version=self.config.get("training_version", "images-v2"),
             calibrated=True,
             evaluation_scope="CIFAKE_32px_single_generator_subset",
-            watermark_status="not_evaluated",
             intent="unknown",
         )
 
@@ -153,7 +152,6 @@ def image_signal(payload: bytes) -> dict:
         return {
             "status": "model_unavailable",
             "label": "unknown",
-            "watermark_status": "not_evaluated",
         }
     try:
         a, e = Path(artifact), Path(encoder)

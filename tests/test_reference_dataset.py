@@ -1,11 +1,11 @@
-"""Проверка целостности перенесённого датасета DW1 v1 (публичная часть)."""
+"""Проверка целостности перенесённого датасета B1 (публичная часть)."""
 
 import hashlib
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "reference" / "doctorweb1_v1"
+DATA = ROOT / "reference" / "bench_v1"
 
 
 def _sha(path: Path) -> str:

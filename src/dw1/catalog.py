@@ -60,7 +60,7 @@ def summarize_directory(directory: str | Path, *, limit: int | None = None) -> d
     return {
         "directory": str(root),
         "report_version": "dw1-report-v1",
-        "method": "dw1-evidence-v1 + features_span_v1 (DoctorWeb1-adapted)",
+        "method": "dw1-evidence-v1 + features_span_v1",
         "threshold_by_lang": threshold_by_lang,
         "threshold_source": (
             "env" if threshold_by_lang and report_threshold_from_env() else "calibration"

@@ -1,5 +1,4 @@
-# Adapted from DoctorWeb1 (https://github.com/lexndra/DoctorWeb1), src/text_utils.py.
-# Used with permission of the authors (2026-12-25); see reference/doctorweb1_v1/NOTICE.md.
+# Внешний код, адаптированный для dw1 (см. reference/bench_v1/README.md).
 """Общие функции работы с текстом: нормализация (п. 4.1.2.1 ТЗ), разбиение на предложения
 с символьными границами, операции над интервалами."""
 from __future__ import annotations

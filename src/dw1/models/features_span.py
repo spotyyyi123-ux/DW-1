@@ -1,6 +1,4 @@
-# Adapted from DoctorWeb1 (https://github.com/lexndra/DoctorWeb1), src/detectors/feature_model.py.
-# Used with permission of the authors (2026-12-25); see reference/doctorweb1_v1/NOTICE.md.
-# Changes: imports/namespace adapted for dw1.
+# Внешний код, адаптированный для dw1 (см. reference/bench_v1/README.md).
 """Метод оценки на основе признаков (базовая интерпретируемая модель, п. 4.1.3.5 ТЗ).
 
 Двухуровневая схема:

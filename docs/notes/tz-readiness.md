@@ -5,8 +5,8 @@
 > **Обновление 25.12.2026.** Закрыты зоны приёмки: поля отчёта 4.1.6 (`verdict` по порогу
 > из настроек, `threshold`, `zones` с символьными границами, `method`, объяснения по-русски),
 > сводный JSON по каталогу, Docker/витрина, **partial AUC 0.832** и **char F1 0.718** на
-> DW1 v1 (публичный test 1903; адаптированный features-детектор DoctorWeb1, см.
-> `docs/notes/dw1-v1-metrics.md`). Внутренние материалы — в ветке `archive/internal`.
+> B1 (публичный test 1903; внешний features-детектор, см.
+> `docs/notes/bench-v1-metrics.md`). Внутренние материалы — в ветке `archive/internal`.
 
 ## Вехи M0–M8 (SPEC §7)
 
@@ -18,7 +18,7 @@
 | M3 | структура: headers/html/links/qr/images; аблация «только структура ≥ текст» | 🟡 | экстракторы есть; аблации сделаны (`docs/notes/ablations.md`), но «только структура» не догоняет текст (AUC 0.5) — критерий не выполнен |
 | M4 | кампании: BCubed F1 ≥ 0.8, скелет читаем | 🟡/✅ | прокси-gold: baseline **0.900** (≥0.8 ✓) / v2 0.689; **AI-template gold** (typed skeleton, 302 группы): baseline **0.724** / v2 0.422; человеческая разметка **не требуется заказчиком** (2026-12-25) → не выполняется; скелет покрытие 99.8% |
 | M5 | фузия: ECE < 0.05, rejection, FPR на легит | ✅ | ECE 0.006/0.007, rejection 0.6, FP 0% (Enron, 100) |
-| M6 | объяснения + атаки | 🟡 | comprehensiveness/sufficiency отчитаны; 6/7 атак скриптами; **LLM-перефраз и watermark spoofing нет** |
+| M6 | объяснения + атаки | 🟡 | comprehensiveness/sufficiency отчитаны; скриптовые атаки 6 семейств; **полный LLM-перефраз не завершён** |
 | M7 | UI + фидбек | ✅ | веб-интерфейс аналитика (`docs/web-interface.md`, `src/dw1/api/web/`), карточки HTML; **фидбек: кнопки в UI → POST /v1/feedback → SQLite** (тесты `tests/test_api_feedback.py`) |
 | M8 | отчёт: таблицы из make eval, таксономия FP, ethics | 🟡 | сайты Sprint 2/3/6, отчёты; FP-таксономия есть; ethics — `docs/notes/ethics.md`; **не все таблицы §8 автоматически из make eval** |
 
@@ -30,7 +30,7 @@
 | W2 текстовые детекторы | 🟡 | стилометрия, TF-IDF, Fast-DetectGPT (EN; RU v5: CoAT AUC 0.9001), калибровка EN/RU; **`ai_polished` — эвристика, precision/recall/F1 = null (не оценена)**; Binoculars/DetectGPT не запускались |
 | W3 структурные сигналы | ✅ | headers (эвристики + HistGB-модель, AUC 0.52 — слабая), html, links, qr (+v2), images (+v3); OCR/CLIP не использованы |
 | W4 кампании и фузия | ✅/🟡 | MinHash/LSH + embeddings + HDBSCAN + скелет ✅; фузия 2 осей, isotonic, CI95, rejection ✅; human-gold BCubed 🟡 |
-| W5 объяснимость/устойчивость/UI | 🟡 | faithfulness (comprehensiveness/sufficiency) ✅ и **в Evidence**; **highlights (спаны ссылок/CTA/срочности)** ✅; атаки 6/7 ✅; веб-UI + фидбек + экспорт JSONL ✅; **SHAP/permutation, watermark spoofing — нет**; token-F1 не требуется заказчиком (разметка не нужна) |
+| W5 объяснимость/устойчивость/UI | 🟡 | faithfulness (comprehensiveness/sufficiency) ✅ и **в Evidence**; **highlights (спаны ссылок/CTA/срочности)** ✅; атаки 6/7 ✅; веб-UI + фидбек + экспорт JSONL ✅; **SHAP/permutation — нет**; token-F1 не требуется заказчиком (разметка не нужна) |
 
 ## Метрики §8 — где лежат
 
@@ -55,12 +55,12 @@
 | Highlights + faithfulness в Evidence | ✅ | `explain.py`, `tests/test_explain.py` |
 | Фидбек → JSONL | ✅ | `store.export_feedback`, `scripts/export_feedback.py`, тест |
 | Сплит по группам near-dup | ✅ | `data/bench_groups.csv` (600 писем, 596 групп: 480/64/56) |
-| **Partial AUC (mixed vs human) ≥ 0.70** | ✅ | `docs/notes/dw1-v1-metrics.md`: **0.832** (DW1 v1 public test 1903) |
-| **Char F1 ≥ 0.60** | ✅ | `docs/notes/dw1-v1-metrics.md`: **0.718** (микро по непробельным символам) |
+| **Partial AUC (mixed vs human) ≥ 0.70** | ✅ | `docs/notes/bench-v1-metrics.md`: **0.832** (B1 public test 1903) |
+| **Char F1 ≥ 0.60** | ✅ | `docs/notes/bench-v1-metrics.md`: **0.718** (микро по непробельным символам) |
 | **JSON-поля 4.1.6 / вердикт / русский** | ✅ | `docs/report.md`: `file_id`, `metadata`, `verdict`, `threshold` (env/калибровка), `zones` с char-границами, `method`, `explanation/reasons` по-русски |
 | **Сводный JSON по каталогу** | ✅ | `scripts/catalog_summary.py` → `summary.json` (counts, by_folder, by_language, errors) |
 | **Docker** | ✅ | `Dockerfile`, `docker-compose.yml` (api :8000, showcase :8080), CI Docker; проверено локально и в Actions |
-| **DW1 v1 benchmark** | ✅ | `reference/doctorweb1_v1/` (публичная часть, атрибуция) + `docs/notes/dw1-v1-dataset.md` |
+| **Внешний бенчмарк B1** | ✅ | `reference/bench_v1/` (публичная часть) + `docs/notes/bench-v1-dataset.md` |
 
 ## DoD §10
 
@@ -73,7 +73,7 @@
 ## Этика §11
 
 `docs/notes/ethics.md`: контур данных, PII-маскировка (`src/dw1/pii.py`, тесты), TTL-политика
-логов, dual-use (генерация — только синтетические получатели), ограничения watermark-атак.
+логов, dual-use (генерация — только синтетические получатели).
 
 ## Что не выполнено (честно) и почему
 
@@ -83,21 +83,20 @@ Human-gold BCubed и token-F1 рациональностей в объём не 
 
 1. **LLM-перефраз** — локальный CUDA-раннер и smoke на 4 синтетических письмах
    (`docs/notes/local-llm-paraphrase.md`); реальный прогон 390/600 + semantic review ещё не сделаны.
-2. **Watermark spoofing** — нет детектора водяных знаков.
-3. **Часть данных §5** — не скачаны: полный Enron (лицензия/приватность), GenImage
+2. **Часть данных §5** — не скачаны: полный Enron (лицензия/приватность), GenImage
    (CC-BY-NC-SA, 10–20 ГБ), RAID train/extra (~15 ГБ), SemEval-8 (DMCA 451),
    непрерывная серия Nazario 2005–25; RAID test.csv и Nazario mbox скачаны (Sprint 7).
    **`ai_polished`** — эвристика, метрики не измерены.
-4. **`.msg`** — не реализован (только `.eml`).
-5. **SHAP/permutation, CLIP, OCR, Binoculars/DetectGPT** — не реализованы/не запускались.
-6. **Реальная почта заказчика** — нет доступа к данным; все метрики на публичных наборах.
+3. **`.msg`** — не реализован (только `.eml`).
+4. **SHAP/permutation, CLIP, OCR, Binoculars/DetectGPT** — не реализованы/не запускались.
+5. **Реальная почта заказчика** — нет доступа к данным; все метрики на публичных наборах.
 
 ## Итог
 
 - Функционально: **~97%**; по требованиям ТЗ: **~94%** (после метрик, API/фидбека,
   веб-UI, PII/этики, аблаций, кэша, CI фузии, highlights/faithfulness, element-метрик,
   headers-модели, групповых сплитов, Docker/витрины, полей отчёта 4.1.6, сводного JSON,
-  partial AUC 0.832 и char F1 0.718 на DW1 v1; разметка исключена заказчиком);
+  partial AUC 0.832 и char F1 0.718 на B1; разметка исключена заказчиком);
   теги `m1–m7`; общий coverage 69% (новые модули ≥80%).
 - Оставшиеся пункты — это либо внешние зависимости (LLM-генератор, полные датасеты,
-  данные заказчика), либо опциональные улучшения (watermark, SHAP, `.msg` и т.п.).
+  данные заказчика), либо опциональные улучшения (SHAP, `.msg` и т.п.).

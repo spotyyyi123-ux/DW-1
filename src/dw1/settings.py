@@ -77,12 +77,12 @@ def _path_env(name: str, default: Path) -> Path:
 def features_model_path() -> Path:
     return _path_env(
         "DW1_FEATURES_MODEL",
-        ROOT / "reference" / "doctorweb1_v1" / "models" / "feature_model.json",
+        ROOT / "reference" / "bench_v1" / "models" / "feature_model.json",
     )
 
 
 def features_calibration_path() -> Path:
     return _path_env(
         "DW1_FEATURES_CALIBRATION",
-        ROOT / "reference" / "doctorweb1_v1" / "models" / "calibration.json",
+        ROOT / "reference" / "bench_v1" / "models" / "calibration.json",
     )
